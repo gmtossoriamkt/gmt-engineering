@@ -169,6 +169,13 @@ try:
 except ImportError:
     err('нет scripts/build_dist.py')
 
+# ключ IndexNow
+keys = [f for f in glob.glob(REPO + '/*.txt') if re.fullmatch(r'[0-9a-f]{32}', os.path.basename(f)[:-4])]
+if len(keys) != 1:
+    err(f'ключ IndexNow: в корне должен быть ровно один файл <32 hex>.txt, найдено {len(keys)}')
+elif open(keys[0]).read().strip() != os.path.basename(keys[0])[:-4]:
+    err('ключ IndexNow: содержимое файла не совпадает с именем')
+
 # отрисовка
 if '--render' in sys.argv:
     import threading, functools, http.server
