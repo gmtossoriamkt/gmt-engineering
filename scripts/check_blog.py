@@ -93,6 +93,8 @@ for f in pages:
             err(f'{r}: нет TechArticle в JSON-LD')
         else:
             a = ta[0]
+            if a.get('image') != f'{SITE}/assets/og/{slug}.png':
+                err(f'{r}: в TechArticle нет image = обложка статьи')
             if a.get('headline') != h1:
                 err(f'{r}: headline ≠ H1')
             dp, dm = a.get('datePublished', ''), a.get('dateModified', '')

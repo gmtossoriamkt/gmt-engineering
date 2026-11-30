@@ -59,7 +59,7 @@ def build(A, tpl=None):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "TechArticle", "headline": A['h1'], "description": A['desc'],
          "datePublished": A['date'], "dateModified": A.get('date_modified', A['date']),
-         "inLanguage": "ru", "mainEntityOfPage": url,
+         "inLanguage": "ru", "mainEntityOfPage": url, "image": og,
          "author": {"@type": "Organization", "name": "Инженерная команда ГМТ Инжиниринг"},
          "publisher": {"@type": "Organization", "name": "ГМТ Инжиниринг",
                        "legalName": "ООО «Глобальные Медицинские Технологии»", "url": SITE + "/"}},
