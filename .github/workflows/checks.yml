@@ -9,14 +9,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
+          node-version: '22'
+      - name: Install Playwright
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
       - name: check_blog
-        run: python3 scripts/check_blog.py
+        run: node scripts/check_blog.js --render
       - name: build_dist
         run: |
-          python3 scripts/build_dist.py dist
+          node scripts/build_dist.js dist
           for p in scripts factcheck CLAUDE.md content-plan.csv .claude .github .git; do
             if [ -e "dist/$p" ]; then echo "::error::В dist попало служебное: $p"; exit 1; fi
           done

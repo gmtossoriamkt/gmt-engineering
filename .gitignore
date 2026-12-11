@@ -1,6 +1,5 @@
 dist/
-__pycache__/
-*.pyc
+node_modules/
 _og_tmp.html
 .claude/*
 !.claude/skills/

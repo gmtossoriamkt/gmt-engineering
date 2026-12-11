@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+// Проверка страниц, карточек, sitemap и служебной сборки сайта ГМТ.
+// node scripts/check_blog.js [--render] [/<url> ...]
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const { createReadStream } = require('node:fs');
+const ROOT = path.resolve(__dirname, '..'), SITE = 'https://gmt-engineering.ru';
+const LABELS = { razrabotka:'Разработка и испытания', po:'Прошивки и ПО', sert:'Сертификация и метрология', lokal:'Локализация и госзакупки', eaes:'ЕАЭС и экспорт', otrasli:'Отрасли', trendy:'Тренды' };
+const errors=[];
+const err=s=>errors.push(s);
+function walk(dir, base='') {
+  const out=[];
+  for (const e of fs.readdirSync(dir,{withFileTypes:true})) {
+    const rel=base?`${base}/${e.name}`:e.name;
+    if (e.name.startsWith('.') || ['node_modules','dist'].includes(e.name)) continue;
+    if (e.isDirectory()) out.push(...walk(path.join(dir,e.name),rel)); else out.push(rel);
+  }
+  return out;
+}
+function decode(s) { return s.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp|mdash|ndash|hellip|copy|reg);/gi,(_,x)=>{
+  if(x[0]==='#') return String.fromCodePoint(x[1].toLowerCase()==='x'?parseInt(x.slice(2),16):parseInt(x.slice(1),10));
+  return ({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:'\u00a0',mdash:'—',ndash:'–',hellip:'…',copy:'©',reg:'®'})[x.toLowerCase()]||_;
+}); }
+function plain(s) { return decode(s.replace(/<[^>]*>/g,'')).replace(/\s+/g,' ').trim(); }
+const files=walk(ROOT), pages=files.filter(p=>p.endsWith('/index.html')||p==='index.html').map(p=>path.join(ROOT,p));
+const articles=files.filter(p=>/^blog\/[^/]+\/index\.html$/.test(p)).map(p=>path.join(ROOT,p));
+function rel(f){return path.relative(ROOT,f).replaceAll('\\','/');}
+function pageUrl(f){const d=path.posix.dirname(rel(f));return `${SITE}/${d==='.'?'':`${d}/`}`;}
+function exists(urlPath){const clean=urlPath.split(/[?#]/)[0].replace(/^\//,'');const candidate=path.join(ROOT,clean);return fs.existsSync(candidate)||fs.existsSync(path.join(candidate,'index.html'));}
+const artDates=new Map();
+for(const file of pages){
+  const t=fs.readFileSync(file,'utf8'), r=rel(file), url=pageUrl(file);
+  for(const m of t.matchAll(/(?:href|content|src)="(?:https:\/\/gmt-engineering\.ru)?(\/[^"]*)"/g)) if(!exists(m[1])) err(`${r}: битая ссылка ${m[1]}`);
+  if(/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(t)||/noindex/i.test(t)) err(`${r}: meta noindex`);
+  const canonical=t.match(/<link rel="canonical" href="([^"]+)"/);
+  if(!canonical||canonical[1]!==url) err(`${r}: canonical ${canonical?.[1]||'отсутствует'} ≠ ${url}`);
+  const ogUrl=t.match(/<meta property="og:url" content="([^"]+)"/);
+  if(ogUrl&&ogUrl[1]!==url) err(`${r}: og:url ${ogUrl[1]} ≠ ${url}`);
+  const withoutWrapped=t.replace(/<div class="tbl">\s*<table/g,'');
+  if(/<table\b/i.test(withoutWrapped)) err(`${r}: <table> без обёртки <div class="tbl">`);
+  const graphs=[];
+  for(const m of t.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)){
+    try {const d=JSON.parse(m[1]);graphs.push(...(d['@graph']||[d]));}catch(e){err(`${r}: JSON-LD не парсится: ${e.message}`);}
+  }
+  const visibleFaq=[...t.matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map(m=>plain(m[1]));
+  for(const g of graphs.filter(g=>g['@type']==='FAQPage')) if(JSON.stringify(g.mainEntity?.map(q=>q.name)||[])!==JSON.stringify(visibleFaq)) err(`${r}: FAQPage в JSON-LD не совпадает с видимым FAQ`);
+  if(articles.includes(file)){
+    const slug=path.basename(path.dirname(file)), h1=plain(t.match(/<h1>([\s\S]*?)<\/h1>/)?.[1]||'');
+    const ta=graphs.find(g=>g['@type']==='TechArticle');
+    if(!ta) err(`${r}: нет TechArticle`);
+    else {
+      if(ta.image!==`${SITE}/assets/og/${slug}.png`) err(`${r}: в TechArticle нет image для обложки`);
+      if(ta.headline!==h1) err(`${r}: headline ≠ H1`);
+      const dp=ta.datePublished||'', dm=ta.dateModified||'';
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(dp)||!/^\d{4}-\d{2}-\d{2}$/.test(dm)||dm<dp) err(`${r}: даты TechArticle ${dp} / ${dm}`);
+      artDates.set(slug,dp);
+    }
+    if(!graphs.some(g=>g['@type']==='FAQPage')) err(`${r}: нет FAQPage в JSON-LD`);
+    const title=plain(t.match(/<title>([\s\S]*?)<\/title>/)?.[1]||''), desc=decode(t.match(/<meta name="description" content="([^"]*)"/)?.[1]||'');
+    if(title.length>60) err(`${r}: title ${title.length} > 60`);
+    if(desc.length>155) err(`${r}: description ${desc.length} > 155`);
+    if(!t.includes(`<meta property="og:image" content="${SITE}/assets/og/${slug}.png">`)) err(`${r}: og:image должен ссылаться на обложку ${slug}.png`);
+    const image=path.join(ROOT,'assets','og',`${slug}.png`);
+    if(!fs.existsSync(image)) err(`${r}: нет assets/og/${slug}.png`);
+    else {const b=fs.readFileSync(image);if(b.length<24||b.toString('hex',0,8)!=='89504e470d0a1a0a'||b.readUInt32BE(16)!==1200||b.readUInt32BE(20)!==630)err(`${r}: обложка должна быть PNG 1200×630`);}
+  }
+}
+const today=new Date().toISOString().slice(0,10), sm=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8');
+const locs=[...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+if(locs.length!==new Set(locs).size) err('sitemap.xml: дубли адресов');
+const want=new Set(pages.map(pageUrl));
+for(const u of [...want].filter(x=>!locs.includes(x))) err(`sitemap.xml: нет ${u}`);
+for(const u of locs.filter(x=>!want.has(x))) err(`sitemap.xml: лишний адрес ${u}`);
+for(const m of sm.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) if(!/^\d{4}-\d{2}-\d{2}$/.test(m[2])||m[2]>today)err(`sitemap.xml: lastmod ${m[2]} у ${m[1]}`);
+const blog=fs.readFileSync(path.join(ROOT,'blog/index.html'),'utf8');
+const cards=[...blog.matchAll(/<a class="post" href="\/blog\/([^/\"]+)\/" data-tags="([^\"]*)"><span class="rub">([^<]*)<\/span>/g)].map(m=>({slug:m[1],tags:m[2],rub:m[3]}));
+for(const c of cards){
+  const tags=c.tags.split(/\s+/).filter(Boolean);
+  if(!tags.length||tags.length>2||tags.some(x=>!LABELS[x]))err(`blog/index.html: data-tags «${c.tags}» у ${c.slug}`);
+  if(tags.length&&LABELS[tags[0]]!==c.rub)err(`blog/index.html: плашка у ${c.slug} не соответствует ${tags[0]}`);
+  if(artDates.has(c.slug)){const page=fs.readFileSync(path.join(ROOT,'blog',c.slug,'index.html'),'utf8'),rub=page.match(/<div class="meta"><span>([^<]*)<\/span>/)?.[1];if(rub&&rub!==c.rub)err(`blog/${c.slug}: рубрика статьи ≠ карточке`);}
+}
+const seen=cards.map(c=>c.slug);
+for(const slug of artDates.keys())if(!seen.includes(slug))err(`blog/index.html: нет карточки статьи ${slug}`);
+const dates=seen.filter(s=>artDates.has(s)).map(s=>artDates.get(s));
+if(JSON.stringify(dates)!==JSON.stringify([...dates].sort((a,b)=>b.localeCompare(a))))err('blog/index.html: карточки не по убыванию даты');
+const home=fs.readFileSync(path.join(ROOT,'index.html'),'utf8'), homeSlugs=[...home.matchAll(/<a class="lpost" href="\/blog\/([^/\"]+)\/"/g)].map(m=>m[1]);
+const newest=[...artDates].sort((a,b)=>b[1].localeCompare(a[1])).slice(0,3).map(x=>x[0]);
+if(homeSlugs.length!==3)err(`index.html: в «Свежих статьях» ${homeSlugs.length} карточек вместо 3`);
+else if([...homeSlugs].sort().join('|')!==[...newest].sort().join('|'))err(`index.html: «Свежие статьи» не соответствуют трём новым статьям`);
+const { shouldSkip }=require('./build_dist.js');
+for(const p of ['CLAUDE.md','content-plan.csv','factcheck','scripts','.claude','.github','.gitignore','package.json','package-lock.json'])if(fs.existsSync(path.join(ROOT,p))&&!shouldSkip(p))err(`build_dist: служебное «${p}» попадёт на сайт`);
+const keys=fs.readdirSync(ROOT).filter(n=>/^[0-9a-f]{32}\.txt$/.test(n));
+if(keys.length!==1)err(`ключ IndexNow: ожидался один <32 hex>.txt, найдено ${keys.length}`);
+else if(fs.readFileSync(path.join(ROOT,keys[0]),'utf8').trim()!==keys[0].slice(0,-4))err('ключ IndexNow: имя файла и содержимое не совпадают');
+
+async function render(){
+  let chromium;try{({chromium}=require('playwright'));}catch{err('для --render установите Playwright: npm install --no-save playwright; npx playwright install chromium');return;}
+  const only=process.argv.slice(2).filter(x=>x.startsWith('/'));
+  const server=http.createServer((req,res)=>{let p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(p.endsWith('/'))p+='index.html';const file=path.resolve(ROOT,`.${p}`);if(!file.startsWith(ROOT+path.sep)||!fs.existsSync(file)){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'application/octet-stream');createReadStream(file).pipe(res);});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;
+  try{browser=await chromium.launch({headless:true});for(const vp of [{width:1440,height:900},{width:390,height:844}]){const page=await browser.newPage({viewport:vp}),js=[];page.on('pageerror',e=>js.push(String(e)));for(const f of pages){const u=pageUrl(f).slice(SITE.length);if(only.length&&!only.includes(u))continue;try{const response=await page.goto(`http://127.0.0.1:${server.address().port}${u}`,{waitUntil:'load'});await page.waitForTimeout(80);const width=await page.evaluate(()=>document.documentElement.scrollWidth);if(response.status()!==200)err(`${u}: ответ ${response.status()}`);if(width>vp.width)err(`${u}: горизонтальная прокрутка при ${vp.width}px (ширина ${width})`);}catch(e){err(`${u}: ошибка рендера ${e.message}`);}}for(const e of new Set(js))err(`ошибка JS при ${vp.width}px: ${e}`);await page.close();}}catch(e){err(`render: ${e.message}`);}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+}
+(async()=>{if(process.argv.includes('--render'))await render();for(const e of errors)console.error('ОШИБКА:',e);console.log(`check_blog: страниц ${pages.length}, статей ${articles.length}, ошибок ${errors.length}`);process.exitCode=errors.length?1:0;})();
