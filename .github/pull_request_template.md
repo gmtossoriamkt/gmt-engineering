@@ -21,11 +21,11 @@
 
 - [ ] blog/<slug>/index.html (новая)
 - [ ] assets/og/<slug>.png
-- [ ] blog/index.html, index.html, sitemap.xml (scripts/add_blog_card.py)
+- [ ] blog/index.html, index.html, sitemap.xml (scripts/add_blog_card.js)
 - [ ] Обратные ссылки:
 - [ ] content-plan.csv
 
-Проверки: `python3 scripts/check_blog.py --render` — 0 ошибок; скриншоты 1440/390 просмотрены.
+Проверки: `node scripts/check_blog.js --render` — 0 ошибок; скриншоты 1440/390 просмотрены.
 
 ## Переобход в Вебмастере
 

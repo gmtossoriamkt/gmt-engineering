@@ -1,0 +1,15 @@
+{
+  "name": "gmt-engineering-static-site-tools",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node scripts/check_blog.js",
+    "check:render": "node scripts/check_blog.js --render",
+    "build:dist": "node scripts/build_dist.js dist"
+  },
+  "devDependencies": {
+    "playwright": "1.65.0"
+  }
+}
