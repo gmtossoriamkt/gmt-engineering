@@ -25,7 +25,7 @@
 {"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Разработка корпусов и прототипов", "description": "Корпуса для электронных приборов и прототипы: конструкция под условия эксплуатации и IP, 3D-печать, фрезеровка, литьё, КД для серии.", "url": "https://gmt-engineering.ru/uslugi/korpusa-prototipy/", "serviceType": "Разработка корпусов и прототипов", "areaServed": "RU", "provider": {"@type": "Organization", "name": "ГМТ Инжиниринг", "legalName": "ООО «Глобальные Медицинские Технологии»", "url": "https://gmt-engineering.ru/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://gmt-engineering.ru/"}, {"@type": "ListItem", "position": 2, "name": "Корпуса и прототипы", "item": "https://gmt-engineering.ru/uslugi/korpusa-prototipy/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно заказать только корпус под готовую плату?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Нужны модель или чертёж платы, требования к условиям эксплуатации и способу крепления. Если для корпуса понадобится изменить плату — например, перенести разъёмы, — согласуем это с вами до начала работ."}}, {"@type": "Question", "name": "Какие способы изготовления прототипа вы используете?", "acceptedAnswer": {"@type": "Answer", "text": "Выбираем под задачу: 3D-печать — для быстрой проверки формы и сборки, фрезеровка — когда нужны точные детали из конструкционных материалов, литьё в силиконовые формы — для небольшой партии корпусов, близких к серийным."}}, {"@type": "Question", "name": "Когда нужна пресс-форма для литья под давлением?", "acceptedAnswer": {"@type": "Answer", "text": "Как правило, при серийном выпуске, когда стоимость формы окупается тиражом. До этого корпус проверяют на прототипах, чтобы не переделывать дорогую оснастку. Решение принимаем вместе с вами по ожидаемому объёму выпуска."}}, {"@type": "Question", "name": "Учитываете требования к защите от пыли и влаги?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Степень защиты (код IP по ГОСТ 14254-2015) фиксируем в ТЗ и закладываем в конструкцию: уплотнения, разъёмы, крепёж, вентиляцию. Подтверждается она испытаниями."}}, {"@type": "Question", "name": "Что вы передаёте по итогам?", "acceptedAnswer": {"@type": "Answer", "text": "3D-модели и чертежи деталей, сборочный чертёж, спецификацию и, если нужно, комплект конструкторской документации для производства. Точный состав фиксируем в договоре."}}]}]}
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
-<script src="/assets/sticky-header.js?v=20261127" defer></script>
+<script src="/assets/sticky-header.js?v=20261215" defer></script>
 </head>
 <body>
 
@@ -40,7 +40,7 @@
         <li><a href="/blog/">Блог</a></li>
         <li><a href="/kontakty/">Контакты</a></li>
       </ul></nav>
-      <button class="menu-btn" type="button" aria-label="Открыть меню" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="contactpill">
       <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
@@ -51,11 +51,15 @@
     </div>
     <a class="btn btn-cta" href="#contact">Оценить проект</a>
   </div>
-  <div class="mnav"><ul>
-    <li><a href="/uslugi/razrabotka-pribora/">Прибор под ключ</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
-    <li><a href="tel:+79853169104"><b>+7 985 316-91-04</b></a></li>
-    <li><a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></li>
-  </ul></div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/" aria-current="page">Корпуса и прототипы</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li></ul></details>
+    </div>
+  </nav>
   <div class="pagehead">
     <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><span>Корпуса и прототипы</span></nav>
     <h1>Разработка корпусов и прототипов приборов</h1>

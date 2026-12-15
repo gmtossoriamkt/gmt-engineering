@@ -26,7 +26,7 @@
 {"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Сертификация или декларирование: как вывести прибор на рынок ЕАЭС в 2026", "description": "Что нужно прибору для рынка ЕАЭС: сертификат или декларация ТР ТС, какие регламенты применимы, схемы 1с–6д, регистрация, знак EAC и изменения 2026 года.", "datePublished": "2026-10-27", "dateModified": "2026-11-30", "inLanguage": "ru", "mainEntityOfPage": "https://gmt-engineering.ru/blog/sertifikaciya-ili-deklarirovanie/", "image": "https://gmt-engineering.ru/assets/og/sertifikaciya-ili-deklarirovanie.png", "author": {"@type": "Organization", "name": "Инженерная команда ГМТ Инжиниринг"}, "publisher": {"@type": "Organization", "name": "ГМТ Инжиниринг", "legalName": "ООО «Глобальные Медицинские Технологии»", "url": "https://gmt-engineering.ru/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://gmt-engineering.ru/"}, {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://gmt-engineering.ru/blog/"}, {"@type": "ListItem", "position": 3, "name": "Сертификация или декларирование"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли получить сертификат, если по регламенту достаточно декларации?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Технические регламенты ТР ТС 004/2011 и ТР ТС 020/2011 позволяют вместо декларирования пройти сертификацию по решению изготовителя или импортёра. Обычно так поступают, когда сертификат требуют заказчики или дистрибьюторы."}}, {"@type": "Question", "name": "Кто может быть заявителем, если прибор производится за рубежом?", "acceptedAnswer": {"@type": "Answer", "text": "Заявителем может быть только лицо, зарегистрированное в государстве — члене ЕАЭС: изготовитель, уполномоченное им лицо или импортёр. Иностранный изготовитель без представителя в Союзе подать документы сам не может."}}, {"@type": "Question", "name": "Сколько действуют сертификат и декларация?", "acceptedAnswer": {"@type": "Answer", "text": "Срок зависит от схемы и регламента. На серийную продукцию документы, как правило, оформляют на срок до 5 лет, на партию — без ограничения срока, но только для этой партии. Точный срок указывается в самом документе."}}, {"@type": "Question", "name": "Нужен ли отдельный документ на каждый регламент?", "acceptedAnswer": {"@type": "Answer", "text": "Прибор должен соответствовать всем регламентам, которые на него распространяются, и подтвердить это по каждому из них. На практике соответствие нескольким регламентам часто оформляют одним документом, если по ним совпадает форма подтверждения. Если по одному регламенту нужна сертификация, а по другому — декларация, документов будет два."}}, {"@type": "Question", "name": "Распространяется ли ТР ТС 004/2011 на прибор с питанием 12 или 24 вольта?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, если прибор работает от постоянного напряжения ниже 75 В. Регламент распространяется на оборудование с номинальным напряжением от 50 до 1000 В переменного тока и от 75 до 1500 В постоянного тока. При этом сетевой блок питания такого прибора — отдельное изделие, и на него регламент распространяется."}}, {"@type": "Question", "name": "Нужно ли сертифицировать медицинский прибор по ТР ТС?", "acceptedAnswer": {"@type": "Answer", "text": "Медицинские изделия выводятся на рынок через государственную регистрацию, а не через сертификацию по ТР ТС. Из ТР ТС 020/2011 они прямо исключены. Регистрацию ведёт наш Инженерный центр — med-local.ru."}}]}]}
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
-<script src="/assets/sticky-header.js?v=20261127" defer></script>
+<script src="/assets/sticky-header.js?v=20261215" defer></script>
 </head>
 <body>
 
@@ -41,7 +41,7 @@
         <li><a href="/blog/" aria-current="page">Блог</a></li>
         <li><a href="/kontakty/">Контакты</a></li>
       </ul></nav>
-      <button class="menu-btn" type="button" aria-label="Открыть меню" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="contactpill">
       <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
@@ -52,11 +52,15 @@
     </div>
     <a class="btn btn-cta" href="/#contact">Оценить проект</a>
   </div>
-  <div class="mnav"><ul>
-    <li><a href="/#services">Направления</a></li><li><a href="/#industries">Отрасли</a></li><li><a href="/#steps">Этапы работы</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
-    <li><a href="tel:+79853169104"><b>+7 985 316-91-04</b></a></li>
-    <li><a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></li>
-  </ul></div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li></ul></details>
+    </div>
+  </nav>
   <div class="pagehead">
     <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/blog/">Блог</a><span aria-hidden="true">/</span><span>Сертификация или декларирование</span></nav>
     <h1>Сертификация или декларирование: как вывести прибор на рынок ЕАЭС в 2026</h1>

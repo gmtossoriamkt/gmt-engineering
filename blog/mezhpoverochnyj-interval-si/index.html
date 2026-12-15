@@ -26,7 +26,7 @@
 {"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Межповерочный интервал: как его обосновать при утверждении типа", "description": "Межповерочный интервал СИ: кто его устанавливает по 102-ФЗ и приказу № 2907, как обосновать на испытаниях, когда Росстандарт его сокращает.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "ru", "mainEntityOfPage": "https://gmt-engineering.ru/blog/mezhpoverochnyj-interval-si/", "image": "https://gmt-engineering.ru/assets/og/mezhpoverochnyj-interval-si.png", "author": {"@type": "Organization", "name": "Инженерная команда ГМТ Инжиниринг"}, "publisher": {"@type": "Organization", "name": "ГМТ Инжиниринг", "legalName": "ООО «Глобальные Медицинские Технологии»", "url": "https://gmt-engineering.ru/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://gmt-engineering.ru/"}, {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://gmt-engineering.ru/blog/"}, {"@type": "ListItem", "position": 3, "name": "Межповерочный интервал"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Может ли владелец прибора сам удлинить межповерочный интервал?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Интервал для СИ в сфере государственного регулирования устанавливает Росстандарт при утверждении типа (ч. 1 ст. 12 Закона № 102-ФЗ, п. 2 приложения № 1 к приказу Минпромторга № 2907). Владелец может поверять прибор чаще: по п. 6 Порядка проведения поверки (приказ № 2510) на внеочередную поверку в добровольном порядке СИ можно представлять без ограничения числа раз."}}, {"@type": "Question", "name": "От какой даты считается интервал?", "acceptedAnswer": {"@type": "Answer", "text": "От даты поверки. По п. 4 Порядка проведения поверки (приказ Минпромторга № 2510) результаты поверки действительны в течение интервала между поверками, а датой поверки считается дата окончания выполнения операций по методике поверки."}}, {"@type": "Question", "name": "Может ли изготовитель увеличить интервал у уже утверждённого типа?", "acceptedAnswer": {"@type": "Answer", "text": "В приложении № 1 к приказу № 2907 отдельного основания для увеличения интервала по заявлению изготовителя нет: названы сокращение при низкой надёжности и установление единых интервалов для однотипных СИ. Поэтому интервал разумно обосновать сразу, на испытаниях. Если всё же нужен другой интервал для действующего типа — порядок стоит заранее обсудить с испытателем и Росстандартом."}}, {"@type": "Question", "name": "Чем интервал поверки отличается от интервала калибровки?", "acceptedAnswer": {"@type": "Answer", "text": "Интервал поверки для СИ в сфере государственного регулирования устанавливается при утверждении типа и обязателен. Калибровка по ст. 18 Закона № 102-ФЗ — добровольная процедура для СИ вне этой сферы, и единый нормативный интервал для неё не установлен: на практике его определяет владелец, например по рекомендациям РМГ 74-2004."}}, {"@type": "Question", "name": "Где посмотреть интервал, установленный для типа?", "acceptedAnswer": {"@type": "Answer", "text": "В сведениях об утверждённом типе в Федеральном информационном фонде по обеспечению единства измерений — в ФГИС «Аршин» на fgis.gost.ru. Туда же по п. 14 приложения № 1 к приказу № 2907 вносятся установленные и изменённые интервалы."}}]}]}
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
-<script src="/assets/sticky-header.js?v=20261127" defer></script>
+<script src="/assets/sticky-header.js?v=20261215" defer></script>
 </head>
 <body>
 
@@ -41,7 +41,7 @@
         <li><a href="/blog/" aria-current="page">Блог</a></li>
         <li><a href="/kontakty/">Контакты</a></li>
       </ul></nav>
-      <button class="menu-btn" type="button" aria-label="Открыть меню" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="contactpill">
       <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
@@ -52,11 +52,15 @@
     </div>
     <a class="btn btn-cta" href="/#contact">Оценить проект</a>
   </div>
-  <div class="mnav"><ul>
-    <li><a href="/#services">Направления</a></li><li><a href="/#industries">Отрасли</a></li><li><a href="/#steps">Этапы работы</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
-    <li><a href="tel:+79853169104"><b>+7 985 316-91-04</b></a></li>
-    <li><a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></li>
-  </ul></div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li></ul></details>
+    </div>
+  </nav>
   <div class="pagehead">
     <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/blog/">Блог</a><span aria-hidden="true">/</span><span>Межповерочный интервал</span></nav>
     <h1>Межповерочный интервал: как его обосновать при утверждении типа</h1>

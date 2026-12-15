@@ -26,7 +26,7 @@
 {"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Протоколы испытаний: какие нужны прибору и как не переплатить", "description": "Какие протоколы испытаний нужны прибору для ТР ТС 020 и 004: ЭМС, электробезопасность, климатика и IP — стандарты по типам приборов и как не переплатить.", "datePublished": "2026-11-09", "dateModified": "2026-11-30", "inLanguage": "ru", "mainEntityOfPage": "https://gmt-engineering.ru/blog/protokoly-ispytanij-pribora/", "image": "https://gmt-engineering.ru/assets/og/protokoly-ispytanij-pribora.png", "author": {"@type": "Organization", "name": "Инженерная команда ГМТ Инжиниринг"}, "publisher": {"@type": "Organization", "name": "ГМТ Инжиниринг", "legalName": "ООО «Глобальные Медицинские Технологии»", "url": "https://gmt-engineering.ru/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://gmt-engineering.ru/"}, {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://gmt-engineering.ru/blog/"}, {"@type": "ListItem", "position": 3, "name": "Протоколы испытаний"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Кто может выдать протокол испытаний для декларации или сертификата?", "acceptedAnswer": {"@type": "Answer", "text": "Испытательная лаборатория, аккредитованная на нужные испытания и включённая в единый реестр органов по оценке соответствия ЕАЭС. По схемам декларирования 1д и 2д допускаются и протоколы собственной лаборатории заявителя. Аккредитацию и область аккредитации лаборатории проверяют в реестре Росаккредитации на fsa.gov.ru."}}, {"@type": "Question", "name": "По какому стандарту ЭМС испытывать измерительный прибор?", "acceptedAnswer": {"@type": "Answer", "text": "Для электрического оборудования для измерения, управления и лабораторного применения есть специальный стандарт — ГОСТ Р МЭК 61326-1-2014. Он объединяет требования и к помехоэмиссии, и к помехоустойчивости. Применимость к конкретному прибору проверяют по перечню стандартов к ТР ТС 020/2011."}}, {"@type": "Question", "name": "Обязательны ли климатические испытания?", "acceptedAnswer": {"@type": "Answer", "text": "Отдельные воздействия внешней среды могут входить в испытания на безопасность по стандарту на вид оборудования — ТР ТС 004/2011 требует безопасности в предусмотренных условиях эксплуатации. Полные климатические испытания, подтверждающие заявленное исполнение, как правило, проводят по техническим условиям на прибор или по требованию заказчика, например в тендерной документации."}}, {"@type": "Question", "name": "Можно ли испытать одну модель за всю линейку?", "acceptedAnswer": {"@type": "Answer", "text": "Часто да, если модели отличаются несущественно с точки зрения испытаний: испытывают типового представителя и обосновывают распространение результатов на остальные исполнения. Это нужно заранее согласовать с лабораторией и органом по сертификации: решают состав различий и схема подтверждения."}}, {"@type": "Question", "name": "Что делать, если прибор не прошёл испытания ЭМС?", "acceptedAnswer": {"@type": "Answer", "text": "Найти источник проблемы по результатам измерений, доработать схему, трассировку, фильтрацию или экранирование и повторить испытания по непройденным видам. Чтобы этого избежать, полезно провести предварительные измерения на этапе разработки."}}]}]}
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
-<script src="/assets/sticky-header.js?v=20261127" defer></script>
+<script src="/assets/sticky-header.js?v=20261215" defer></script>
 </head>
 <body>
 
@@ -41,7 +41,7 @@
         <li><a href="/blog/" aria-current="page">Блог</a></li>
         <li><a href="/kontakty/">Контакты</a></li>
       </ul></nav>
-      <button class="menu-btn" type="button" aria-label="Открыть меню" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="contactpill">
       <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
@@ -52,11 +52,15 @@
     </div>
     <a class="btn btn-cta" href="/#contact">Оценить проект</a>
   </div>
-  <div class="mnav"><ul>
-    <li><a href="/#services">Направления</a></li><li><a href="/#industries">Отрасли</a></li><li><a href="/#steps">Этапы работы</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
-    <li><a href="tel:+79853169104"><b>+7 985 316-91-04</b></a></li>
-    <li><a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></li>
-  </ul></div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li></ul></details>
+    </div>
+  </nav>
   <div class="pagehead">
     <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/blog/">Блог</a><span aria-hidden="true">/</span><span>Протоколы испытаний</span></nav>
     <h1>Протоколы испытаний: какие нужны прибору и как не переплатить</h1>

@@ -26,7 +26,7 @@
 {"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Взрывозащита Ex: как сертифицировать прибор для опасных производств", "description": "Как сертифицировать прибор для взрывоопасных зон по ТР ТС 012/2011: уровни взрывозащиты, маркировка Ex, виды защиты, схемы, типичные ошибки конструкции.", "datePublished": "2026-11-03", "dateModified": "2026-11-03", "inLanguage": "ru", "mainEntityOfPage": "https://gmt-engineering.ru/blog/sertifikaciya-vzryvozashchity/", "image": "https://gmt-engineering.ru/assets/og/sertifikaciya-vzryvozashchity.png", "author": {"@type": "Organization", "name": "Инженерная команда ГМТ Инжиниринг"}, "publisher": {"@type": "Organization", "name": "ГМТ Инжиниринг", "legalName": "ООО «Глобальные Медицинские Технологии»", "url": "https://gmt-engineering.ru/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://gmt-engineering.ru/"}, {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://gmt-engineering.ru/blog/"}, {"@type": "ListItem", "position": 3, "name": "Сертификация взрывозащиты"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли задекларировать взрывозащищённый прибор?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. По ТР ТС 012/2011 оборудование для работы во взрывоопасных средах подлежит подтверждению соответствия только в форме сертификации — по схемам 1с, 3с или 4с."}}, {"@type": "Question", "name": "Сколько действует сертификат по ТР ТС 012/2011?", "acceptedAnswer": {"@type": "Answer", "text": "Сертификат на серийно выпускаемое оборудование выдаётся на срок не более 5 лет. Для партии и единичного изделия срок действия регламентом не устанавливается."}}, {"@type": "Question", "name": "Какой вид взрывозащиты выбрать для электронного прибора?", "acceptedAnswer": {"@type": "Answer", "text": "Для датчиков и измерительных приборов с малым энергопотреблением чаще всего выбирают искробезопасную цепь «i»: она позволяет обходиться без тяжёлого корпуса. Если энергии в цепях много, применяют взрывонепроницаемую оболочку «d», герметизацию компаундом «m» или сочетание видов защиты. Выбор делают на этапе ТЗ по зоне установки и энергопотреблению."}}, {"@type": "Question", "name": "Подходит ли сертификат ATEX или IECEx для России?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, сертификат ATEX или IECEx не заменяет сертификат соответствия ТР ТС 012/2011. Но протоколы испытаний и документация по зарубежной сертификации облегчают оценку в аккредитованном органе."}}, {"@type": "Question", "name": "Можно ли менять конструкцию после сертификации?", "acceptedAnswer": {"@type": "Answer", "text": "Изменения, которые затрагивают взрывозащиту — схему искробезопасных цепей, компоненты, корпус, кабельные вводы, — влияют на соответствие сертификату. Как правило, их согласуют с органом по сертификации до внедрения, иначе прибор может перестать соответствовать сертифицированному образцу."}}]}]}
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
-<script src="/assets/sticky-header.js?v=20261127" defer></script>
+<script src="/assets/sticky-header.js?v=20261215" defer></script>
 </head>
 <body>
 
@@ -41,7 +41,7 @@
         <li><a href="/blog/" aria-current="page">Блог</a></li>
         <li><a href="/kontakty/">Контакты</a></li>
       </ul></nav>
-      <button class="menu-btn" type="button" aria-label="Открыть меню" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="contactpill">
       <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
@@ -52,11 +52,15 @@
     </div>
     <a class="btn btn-cta" href="/#contact">Оценить проект</a>
   </div>
-  <div class="mnav"><ul>
-    <li><a href="/#services">Направления</a></li><li><a href="/#industries">Отрасли</a></li><li><a href="/#steps">Этапы работы</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
-    <li><a href="tel:+79853169104"><b>+7 985 316-91-04</b></a></li>
-    <li><a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></li>
-  </ul></div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li></ul></details>
+    </div>
+  </nav>
   <div class="pagehead">
     <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/blog/">Блог</a><span aria-hidden="true">/</span><span>Сертификация взрывозащиты</span></nav>
     <h1>Взрывозащита Ex: как сертифицировать прибор для опасных производств</h1>
