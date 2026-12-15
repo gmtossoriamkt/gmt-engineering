@@ -8,7 +8,7 @@
   var GENERIC = 'Не удалось отправить заявку. Позвоните нам: +7 985 316-91-04 или напишите на ' + MAIL;
   var MESSAGES = {
     no_consent_pd: 'Нужно согласие на обработку персональных данных',
-    no_contact: 'Укажите телефон',
+    no_contact: 'Проверьте контактные данные. Если отправка не проходит, выберите звонок и укажите телефон.',
     bad_phone: 'Проверьте номер телефона',
     bad_email: 'Проверьте адрес почты',
     too_large: 'Слишком длинное описание задачи — сократите его или пришлите на ' + MAIL,
@@ -37,7 +37,42 @@
     el.textContent = text;
   }
 
+  function bindContact(form) {
+    var phoneWrap = form.querySelector('[data-lead-phone]');
+    var emailWrap = form.querySelector('[data-lead-email]');
+    if (!phoneWrap || !emailWrap) return;
+    var phone = phoneWrap.querySelector('input');
+    var email = emailWrap.querySelector('input');
+    function update() {
+      var selected = form.querySelector('input[name="contact_way"]:checked');
+      var byEmail = selected && selected.value === 'Почта';
+      phoneWrap.style.display = byEmail ? 'none' : '';
+      emailWrap.style.display = byEmail ? '' : 'none';
+      phone.disabled = !!byEmail;
+      phone.required = !byEmail;
+      email.disabled = !byEmail;
+      email.required = !!byEmail;
+    }
+    form.addEventListener('change', function (e) {
+      if (e.target.name === 'contact_way') update();
+    });
+    update();
+  }
+
+  function bindClicks() {
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (/^tel:/i.test(href)) goal('phone_click');
+      else if (/^mailto:/i.test(href)) goal('email_click');
+      else if (a.hostname === 'max.ru' || a.hostname.endsWith('.max.ru')) goal('max_click');
+      else if (a.hostname === location.hostname && (a.pathname === '/kontakty/' || a.pathname === '/kontakty')) goal('contacts_click');
+    });
+  }
+
   function bind(form) {
+    bindContact(form);
     form.addEventListener('submit', function (e) {
       if (!window.fetch || !window.FormData) return;
       e.preventDefault();
@@ -70,6 +105,6 @@
     });
   }
 
-  function init() { Array.prototype.forEach.call(document.querySelectorAll('form[data-lead]'), bind); }
+  function init() { bindClicks(); Array.prototype.forEach.call(document.querySelectorAll('form[data-lead]'), bind); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
