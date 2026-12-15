@@ -26,6 +26,12 @@
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
 <script src="/assets/sticky-header.js?v=20261215" defer></script>
+<style>
+#posts .post[hidden], .blog-more[hidden] { display:none !important }
+.blog-more { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; margin:24px 0 8px }
+.blog-more button { cursor:pointer }
+.blog-more span { color:#526578; font-size:14px }
+</style>
 </head>
 <body>
 
@@ -110,6 +116,10 @@
     <a class="post" href="/blog/razrabotka-proshivki/" data-tags="po"><span class="rub">Прошивки и ПО</span><h2>Разработка прошивки для прибора: полный гайд по firmware под ключ</h2><p>Из чего состоит firmware, как идут этапы разработки, когда нужна RTOS и как принять код у подрядчика, чтобы прибор можно было сопровождать.</p><span class="foot"><span>26 октября 2026 · 12 мин</span><b>Читать →</b></span></a>
     <a class="post" href="/blog/razrabotka-pribora-pod-klyuch/" data-tags="razrabotka"><span class="rub">Разработка и испытания</span><h2>Разработка прибора под ключ: от идеи до серии — полный маршрут</h2><p>Шесть этапов от технического задания до опытной партии: что получает заказчик на каждом шаге и где проекты теряют время.</p><span class="foot"><span>21 октября 2026 · 10 мин</span><b>Читать →</b></span></a>
   </div>
+  <div class="blog-more" id="blog-more" hidden>
+    <button class="btn btn-cta" type="button" aria-expanded="false" aria-controls="posts">Показать все статьи</button>
+    <span role="status" aria-live="polite"></span>
+  </div>
   <p class="empty" id="empty">В этой рубрике статьи скоро появятся.</p>
 </main>
 
@@ -140,18 +150,51 @@
 </footer>
 
 <script>
-(function(){
-  var btns=document.querySelectorAll('.chips button'),posts=document.querySelectorAll('#posts .post'),empty=document.getElementById('empty');
-  // рубрики без статей не показываем — кнопка появится сама с первой статьёй рубрики
-  btns.forEach(function(b){var f=b.dataset.f;if(f==='all')return;var n=0;
-    posts.forEach(function(p){if((' '+p.dataset.tags+' ').indexOf(' '+f+' ')>-1)n++});
-    if(!n)b.hidden=true;});
-  btns.forEach(function(b){b.addEventListener('click',function(){
-    var f=b.dataset.f,shown=0;
-    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    posts.forEach(function(p){var ok=f==='all'||(' '+p.dataset.tags+' ').indexOf(' '+f+' ')>-1;p.style.display=ok?'':'none';if(ok)shown++});
-    empty.style.display=shown?'none':'block';
-  })});
+(function () {
+  var filters = Array.from(document.querySelectorAll('.chips button'));
+  var posts = Array.from(document.querySelectorAll('#posts .post'));
+  var more = document.getElementById('blog-more');
+  var button = more.querySelector('button');
+  var status = more.querySelector('[role="status"]');
+  var empty = document.getElementById('empty');
+  var filter = 'all', expanded = false, limit = 5;
+
+  function matches(post) {
+    return filter === 'all' || post.dataset.tags.split(' ').indexOf(filter) !== -1;
+  }
+  function render() {
+    var matching = posts.filter(matches);
+    var visible = expanded ? matching.length : Math.min(limit, matching.length);
+    var index = 0;
+    posts.forEach(function (post) {
+      var match = matches(post);
+      post.hidden = !match || index >= visible;
+      if (match) index++;
+    });
+    more.hidden = matching.length <= limit;
+    button.setAttribute('aria-expanded', String(expanded));
+    button.textContent = expanded ? 'Свернуть список' : 'Показать все статьи';
+    status.textContent = 'Показано ' + visible + ' из ' + matching.length;
+    empty.style.display = matching.length ? 'none' : 'block';
+    return matching;
+  }
+  filters.forEach(function (button) {
+    var tag = button.dataset.f;
+    if (tag !== 'all' && !posts.some(function (post) { return post.dataset.tags.split(' ').indexOf(tag) !== -1; })) button.hidden = true;
+    button.addEventListener('click', function () {
+      filter = tag;
+      expanded = false;
+      filters.forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });
+      render();
+    });
+  });
+  button.addEventListener('click', function () {
+    expanded = !expanded;
+    var matching = render();
+    var target = expanded ? matching[limit] : document.getElementById('posts');
+    if (target) target.scrollIntoView({ block:'start', behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  render();
 })();
 </script>
 </body>
