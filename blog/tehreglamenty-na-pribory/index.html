@@ -26,7 +26,7 @@
 {"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Какие техрегламенты ТР ТС действуют на электронные приборы: полная карта", "description": "Карта техрегламентов ЕАЭС для электронных приборов: ТР ТС 004, 020, 010, 012, 032, ТР ЕАЭС 037 — когда применяются и какая форма оценки соответствия нужна.", "datePublished": "2026-10-28", "dateModified": "2026-11-23", "inLanguage": "ru", "mainEntityOfPage": "https://gmt-engineering.ru/blog/tehreglamenty-na-pribory/", "image": "https://gmt-engineering.ru/assets/og/tehreglamenty-na-pribory.png", "author": {"@type": "Organization", "name": "Инженерная команда ГМТ Инжиниринг"}, "publisher": {"@type": "Organization", "name": "ГМТ Инжиниринг", "legalName": "ООО «Глобальные Медицинские Технологии»", "url": "https://gmt-engineering.ru/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://gmt-engineering.ru/"}, {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://gmt-engineering.ru/blog/"}, {"@type": "ListItem", "position": 3, "name": "Техрегламенты на приборы"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Распространяются ли на один прибор несколько техрегламентов одновременно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, и это обычная ситуация. Например, сетевой лабораторный прибор, как правило, подпадает под ТР ТС 004/2011 и ТР ТС 020/2011, а при наличии механических узлов — под ТР ТС 010/2011. Соответствие подтверждают по каждому применимому регламенту, а знак EAC наносят только после оформления всех документов."}}, {"@type": "Question", "name": "Если прибор подпадает под ТР ТС 010/2011, нужен ли ещё ТР ТС 004/2011?", "acceptedAnswer": {"@type": "Answer", "text": "С изменениями, вступившими в силу 11 декабря 2022 года, ТР ТС 004/2011 не применяется к оборудованию, на которое распространяются ТР ТС 010/2011, 011/2011 или 012/2011, за исключением кабелей, проводов и шнуров. Требования электробезопасности к такому оборудованию проверяют в рамках ТР ТС 010/2011."}}, {"@type": "Question", "name": "Какая форма оценки для приборов во взрывоопасных зонах?", "acceptedAnswer": {"@type": "Answer", "text": "Оборудование и Ex-компоненты для работы во взрывоопасных средах по ТР ТС 012/2011 подлежат подтверждению соответствия только в форме сертификации. Декларирование для них не предусмотрено."}}, {"@type": "Question", "name": "Распространяется ли ТР ТС 032/2013 на датчик давления?", "acceptedAnswer": {"@type": "Answer", "text": "Регламент распространяется на оборудование, работающее под избыточным давлением, — сосуды, котлы, трубопроводы, арматуру, предохранительные устройства и их элементы — в пределах установленных в нём параметров давления, объёма и диаметра. Применимость к конкретному прибору определяют по области применения регламента и его исключениям; электронная часть прибора при этом отдельно проверяется по ТР ТС 020/2011."}}, {"@type": "Question", "name": "Где найти актуальный список техрегламентов ЕАЭС?", "acceptedAnswer": {"@type": "Answer", "text": "Перечень технических регламентов с текстами, изменениями и перечнями стандартов опубликован на сайте Евразийской экономической комиссии eec.eaeunion.org в разделе технического регулирования. Действующие редакции стоит сверять перед каждой подачей документов."}}]}]}
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
-<script src="/assets/sticky-header.js?v=20261127" defer></script>
+<script src="/assets/sticky-header.js?v=20261215" defer></script>
 </head>
 <body>
 
@@ -41,7 +41,7 @@
         <li><a href="/blog/" aria-current="page">Блог</a></li>
         <li><a href="/kontakty/">Контакты</a></li>
       </ul></nav>
-      <button class="menu-btn" type="button" aria-label="Открыть меню" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="contactpill">
       <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
@@ -52,11 +52,15 @@
     </div>
     <a class="btn btn-cta" href="/#contact">Оценить проект</a>
   </div>
-  <div class="mnav"><ul>
-    <li><a href="/#services">Направления</a></li><li><a href="/#industries">Отрасли</a></li><li><a href="/#steps">Этапы работы</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
-    <li><a href="tel:+79853169104"><b>+7 985 316-91-04</b></a></li>
-    <li><a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></li>
-  </ul></div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li></ul></details>
+    </div>
+  </nav>
   <div class="pagehead">
     <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/blog/">Блог</a><span aria-hidden="true">/</span><span>Техрегламенты на приборы</span></nav>
     <h1>Какие техрегламенты ТР ТС действуют на электронные приборы: полная карта</h1>

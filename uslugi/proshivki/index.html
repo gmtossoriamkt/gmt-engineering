@@ -25,7 +25,7 @@
 {"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Разработка встраиваемого ПО (прошивок)", "description": "Прошивки для микроконтроллеров: драйверы, измерения, протоколы связи, загрузчик и обновление по воздуху, тестирование. Передаём исходный код.", "url": "https://gmt-engineering.ru/uslugi/proshivki/", "serviceType": "Разработка встраиваемого ПО (прошивок)", "areaServed": "RU", "provider": {"@type": "Organization", "name": "ГМТ Инжиниринг", "legalName": "ООО «Глобальные Медицинские Технологии»", "url": "https://gmt-engineering.ru/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://gmt-engineering.ru/"}, {"@type": "ListItem", "position": 2, "name": "Разработка прошивок", "item": "https://gmt-engineering.ru/uslugi/proshivki/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно заказать только прошивку под нашу плату?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Нужны схема платы, образцы и описание того, что должно делать устройство. Если в ходе работы найдём аппаратные проблемы, сообщим и предложим доработку."}}, {"@type": "Question", "name": "Доработаете прошивку, написанную другим разработчиком?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Начинаем с разбора исходного кода: структура, известные ошибки, возможность сборки. По итогам предлагаем доработку или переписывание проблемных модулей."}}, {"@type": "Question", "name": "Передаёте исходный код?", "acceptedAnswer": {"@type": "Answer", "text": "Да, условия передачи исходного кода и прав на него фиксируем в договоре до начала работ. Передаём код с историей изменений и инструкцией по сборке и прошивке."}}, {"@type": "Question", "name": "Делаете обновление прошивки по воздуху?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если это позволяет аппаратная часть: закладываем загрузчик, проверку целостности образа и возможность отката к предыдущей версии при сбое обновления."}}, {"@type": "Question", "name": "Как вы тестируете прошивку?", "acceptedAnswer": {"@type": "Answer", "text": "Модульные тесты для логики и обработки данных, проверка на стенде с реальной платой, проверка граничных режимов: пропадание питания, обрыв связи, некорректные данные. Результаты оформляем протоколом."}}]}]}
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
-<script src="/assets/sticky-header.js?v=20261127" defer></script>
+<script src="/assets/sticky-header.js?v=20261215" defer></script>
 </head>
 <body>
 
@@ -40,7 +40,7 @@
         <li><a href="/blog/">Блог</a></li>
         <li><a href="/kontakty/">Контакты</a></li>
       </ul></nav>
-      <button class="menu-btn" type="button" aria-label="Открыть меню" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="contactpill">
       <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
@@ -51,11 +51,15 @@
     </div>
     <a class="btn btn-cta" href="#contact">Оценить проект</a>
   </div>
-  <div class="mnav"><ul>
-    <li><a href="/uslugi/razrabotka-pribora/">Прибор под ключ</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
-    <li><a href="tel:+79853169104"><b>+7 985 316-91-04</b></a></li>
-    <li><a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></li>
-  </ul></div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/" aria-current="page">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li></ul></details>
+    </div>
+  </nav>
   <div class="pagehead">
     <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><span>Разработка прошивок</span></nav>
     <h1>Разработка прошивок для микроконтроллеров</h1>

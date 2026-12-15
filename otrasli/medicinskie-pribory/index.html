@@ -25,7 +25,7 @@
 {"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Медицинский инжиниринг и разработка медицинских приборов", "description": "Медицинский инжиниринг: электроника, прошивки, ПО и корпуса приборов с учётом МЭК 60601, ISO 14971 и МЭК 62304. Разработку ведёт команда ГМТ.", "url": "https://gmt-engineering.ru/otrasli/medicinskie-pribory/", "serviceType": "Медицинский инжиниринг, разработка медицинских приборов", "areaServed": "RU", "provider": {"@type": "Organization", "name": "ГМТ Инжиниринг", "legalName": "ООО «Глобальные Медицинские Технологии»", "url": "https://gmt-engineering.ru/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://gmt-engineering.ru/"}, {"@type": "ListItem", "position": 2, "name": "Медицинские приборы", "item": "https://gmt-engineering.ru/otrasli/medicinskie-pribory/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чем разработка медицинского прибора отличается от обычной электроники?", "acceptedAnswer": {"@type": "Answer", "text": "Требованиями к безопасности пациента и оператора, электромагнитной совместимости, управлению рисками и документированию разработки. Их нужно закладывать с ТЗ: от них зависят схема питания и изоляции, конструкция корпуса, архитектура ПО и состав документации."}}, {"@type": "Question", "name": "Вы регистрируете медицинские изделия?", "acceptedAnswer": {"@type": "Answer", "text": "Разработку ведём мы, а регистрацию в Росздравнадзоре, подготовку регистрационного досье и сопровождение испытаний — наш Инженерный центр med-local.ru. Так прибор с самого начала проектируется под требования регистрации."}}, {"@type": "Question", "name": "Как класс риска влияет на разработку?", "acceptedAnswer": {"@type": "Answer", "text": "В России медицинские изделия делятся на классы потенциального риска 1, 2а, 2б и 3. Чем выше класс, тем больше испытаний и документов требуется для регистрации. Предварительно класс определяем на этапе ТЗ — от этого зависят объём работ и сроки."}}, {"@type": "Question", "name": "Можно доработать прибор, который уже разработан, под требования регистрации?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Начинаем с аудита: схема, плата, ПО и документация на соответствие требованиям безопасности и ЭМС. По итогам — список доработок и оценка того, что дешевле: доработать или переделать узел."}}, {"@type": "Question", "name": "Что нужно, чтобы начать?", "acceptedAnswer": {"@type": "Answer", "text": "Описание назначения прибора: что он измеряет или делает, кто и где им пользуется, контактирует ли с пациентом. Если есть прототип или документация — их тоже. NDA подписываем до передачи технической информации."}}]}]}
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
-<script src="/assets/sticky-header.js?v=20261127" defer></script>
+<script src="/assets/sticky-header.js?v=20261215" defer></script>
 </head>
 <body>
 
@@ -40,7 +40,7 @@
         <li><a href="/blog/">Блог</a></li>
         <li><a href="/kontakty/">Контакты</a></li>
       </ul></nav>
-      <button class="menu-btn" type="button" aria-label="Открыть меню" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="contactpill">
       <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
@@ -51,11 +51,15 @@
     </div>
     <a class="btn btn-cta" href="#contact">Оценить проект</a>
   </div>
-  <div class="mnav"><ul>
-    <li><a href="/uslugi/razrabotka-pribora/">Прибор под ключ</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
-    <li><a href="tel:+79853169104"><b>+7 985 316-91-04</b></a></li>
-    <li><a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></li>
-  </ul></div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/" aria-current="page">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li></ul></details>
+    </div>
+  </nav>
   <div class="pagehead">
     <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><span>Медицинские приборы</span></nav>
     <h1>Медицинский инжиниринг и разработка медицинских приборов</h1>
