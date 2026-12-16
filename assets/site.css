@@ -36,6 +36,7 @@ svg{display:block}
 .menu-btn{display:none;background:var(--panel-2);border:0;border-radius:50%;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer;color:#fff;margin-left:auto}
 .mnav{display:none;position:relative;z-index:3;margin:0 16px 8px;background:var(--panel);border-radius:var(--r-lg);padding:18px 24px}
 .mnav ul{list-style:none;display:flex;flex-direction:column;gap:14px;font-weight:500}
+.mnav a[href^="tel:"],.mnav a[href^="https://max.ru/"]{display:none}
 .shell.open .mnav{display:block}
 .pagehead{position:relative;z-index:2;padding:40px 48px 56px}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--soft);margin-bottom:20px}
