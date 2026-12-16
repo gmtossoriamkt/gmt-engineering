@@ -25,6 +25,16 @@ function main() {
   if (!tpl || !fs.existsSync(tpl)) throw new Error('new_article: не найден шаблон статьи');
   const oldSlug = path.basename(path.dirname(tpl)), url = `${SITE}/blog/${A.slug}/`, og = `${SITE}/assets/og/${A.slug}.png`;
   let t = fs.readFileSync(tpl, 'utf8');
+  // Ссылка на услугу относится к теме новой статьи, а не к шаблону.
+  const services = {
+    'proshivki':'Разработка прошивок', 'prikladnoe-po':'Прикладное ПО',
+    'skhemotekhnika':'Схемотехника и платы', 'korpusa-prototipy':'Корпуса и прототипы',
+    'dorabotka-pribora':'Доработка прибора', 'razrabotka-pribora':'Разработка прибора под ключ'
+  };
+  const key = A.cta_href.match(/^\/uslugi\/([^/]+)\//)?.[1];
+  const service = Object.hasOwn(services, key) ? key : 'razrabotka-pribora';
+  t = t.replace(/(<a class="article-service" [^>]*href=")[^"]+">[^<]*<\/a>/,
+    (_, prefix) => prefix + '/uslugi/' + service + '/">' + services[service] + ' →</a>');
   const subs = [
     [/<title>.*?<\/title>/s, `<title>${esc(A.title)}</title>`, 'title'],
     [/<meta name="description" content=".*?">/s, `<meta name="description" content="${esc(A.desc)}">`, 'description'],

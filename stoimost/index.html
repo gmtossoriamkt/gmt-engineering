@@ -26,6 +26,24 @@
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
 <script src="/assets/sticky-header.js?v=20261215" defer></script>
+<style>
+#estimate{scroll-margin-top:112px}
+#estimate-form{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+#estimate-form>div{min-width:0;border-radius:24px;background:var(--bg);padding:clamp(18px,3vw,36px)}
+#estimate-form .result{background:var(--navy);color:white;display:flex;flex-direction:column;gap:20px;align-items:start}
+#estimate-form label,#estimate-form legend{font-size:15px;font-weight:600;display:block}
+#estimate-form input:not([type=checkbox]),#estimate-form select{display:block;font:inherit;font-size:16px;font-weight:400;color:var(--navy);padding:12px;border:1px solid var(--line);border-radius:12px;width:100%;background:white;margin:6px 0 16px}
+#estimate-form fieldset{border:0;margin-bottom:20px;min-width:0}
+#estimate-form legend{margin-bottom:8px}
+#estimate-form fieldset label{display:inline-flex;align-items:center;font-weight:500;gap:8px;margin:4px 4px 4px 0;background:white;border:1px solid var(--line);padding:9px 12px;border-radius:14px;cursor:pointer}
+#estimate-form label:has(:checked){background:#dcf6f4;border-color:var(--cyan-text)}
+#estimate-form input[type=checkbox]{width:17px;height:17px;accent-color:var(--cyan-text)}
+#estimate-form output{white-space:pre-line;overflow-wrap:anywhere;font-size:18px}
+#estimate-form small{color:var(--soft);font-size:14px}
+#estimate-form .btn{margin-top:auto;white-space:normal;line-height:1.3;width:100%;padding:12px}
+@media(max-width:850px){#estimate-form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script src="/assets/estimate.js" defer></script>
 </head>
 <body>
 
@@ -54,10 +72,10 @@
   <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
     <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
     <div class="mnav-groups">
-      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li></ul></details>
-      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li><li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></details>
       <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
-      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/" aria-current="page">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/" aria-current="page">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/materialy/">Материалы</a></li></ul></details>
     </div>
   </nav>
   <div class="pagehead">
@@ -69,6 +87,22 @@
 </div>
 
 <main class="wrap page">
+  <section class="sec" id="estimate" hidden>
+    <h2 class="h2s">Рассчитайте бюджет разработки</h2>
+    <p class="subs">Выберите прибор и стадию проекта. Мы предложим этапы, а вы сможете изменить список и перенести его в заявку.</p>
+    <form id="estimate-form">
+      <div>
+        <label>Тип прибора<select name="device"><option>Измерительный прибор</option><option>Контроллер</option><option>IoT-устройство</option><option>Лабораторное оборудование</option><option>Другой прибор</option></select></label>
+        <label>Стадия проекта<select name="stage"><option>Идея</option><option>Есть техническое задание</option><option>Есть прототип</option><option>Серийное изделие</option></select></label>
+        <label>Планируемый тираж, шт.<input name="batch" type="number" min="1" max="100000000" inputmode="numeric" placeholder="Пока неизвестен"></label>
+        <fieldset><legend>Предлагаемые работы</legend><label><input type="checkbox" name="works" value="Архитектура и ТЗ">Архитектура и ТЗ</label><label><input type="checkbox" name="works" value="Схема и плата">Схема и плата</label><label><input type="checkbox" name="works" value="Прошивка">Прошивка</label><label><input type="checkbox" name="works" value="Приложение">Приложение</label><label><input type="checkbox" name="works" value="Корпус">Корпус</label><label><input type="checkbox" name="works" value="Испытания">Испытания</label><label><input type="checkbox" name="works" value="Документация для серии">Документация для серии</label></fieldset>
+        <p style="margin-bottom:16px">Если знаете трудоёмкость и ставку, укажите их для расчёта. Оба поля необязательны.</p>
+        <label>Всего часов на проект<input type="number" name="hours" min="0.1" step="0.1" max="1000000" inputmode="decimal"></label>
+        <label>Ваша ставка, ₽/ч<input type="number" name="rate" min="1" max="10000000" step="0.01" inputmode="decimal"></label>
+      </div>
+      <div class="result"><h3>Ваш проект</h3><output aria-live="polite"></output><small>Сумма по вашим данным учитывает только труд инженеров. Изготовление, комплектующие и услуги лабораторий оплачиваются отдельно. Смету ГМТ подготовим после обсуждения задачи.</small><button class="btn btn-cta" type="submit">Перенести в заявку ↓</button><small>Вы сможете дополнить описание перед отправкой.</small></div>
+    </form>
+  </section>
   <section class="sec">
     <div class="summary"><strong>Коротко</strong>Стоимость разработки прибора складывается из этапов: техническое задание, схемотехника и плата, прошивка и ПО, корпус и прототипы, испытания и документация. Цена каждого этапа зависит от сложности прибора и требований к результату, поэтому мы не публикуем прайс, а даём смету по этапам после разбора задачи. Ниже — из чего складывается смета, от чего зависят сроки и что нужно, чтобы получить оценку.</div>
   </section>
@@ -188,13 +222,13 @@
     </div>
     <nav aria-label="Услуги"><ul>
       <li><a href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и печатные платы</a></li><li><a href="/uslugi/proshivki/">Разработка прошивок</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО к прибору</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li>
-    </ul></nav>
+    <li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></nav>
     <nav aria-label="Направления"><ul>
       <li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li>
-    </ul></nav>
+    <li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></nav>
     <nav aria-label="Меню в подвале"><ul>
       <li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
-    </ul></nav>
+    <li><a href="/materialy/">Материалы</a></li></ul></nav>
     <div style="display:flex;flex-direction:column;gap:8px">
       <a href="tel:+79853169104" style="color:#fff;font-weight:600;font-size:17px">+7 985 316-91-04</a>
       <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">MAX: написать</a>
