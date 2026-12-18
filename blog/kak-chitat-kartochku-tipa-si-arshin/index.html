@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как читать карточку СИ в Аршине — ГМТ Инжиниринг</title>
+<meta name="description" content="Как найти тип СИ в ФГИС «Аршин», проверить номер, изготовителя и описание типа, а поверку отдельного прибора — по заводскому номеру.">
+<link rel="canonical" href="https://gmt-engineering.ru/blog/kak-chitat-kartochku-tipa-si-arshin/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как читать карточку типа СИ в ФГИС «Аршин»">
+<meta property="og:description" content="Пошагово разбираем, как найти запись об утверждённом типе СИ в ФГИС «Аршин», сопоставить модель, изготовителя и исполнение с документами, а поверку конкретного экземпляра проверить отдельно.">
+<meta property="og:url" content="https://gmt-engineering.ru/blog/kak-chitat-kartochku-tipa-si-arshin/">
+<meta property="og:image" content="https://gmt-engineering.ru/assets/og/kak-chitat-kartochku-tipa-si-arshin.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="ГМТ Инжиниринг">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gmt-engineering.ru/assets/og/kak-chitat-kartochku-tipa-si-arshin.png">
+<meta name="theme-color" content="#102B3F">
+<link rel="preload" href="/assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261216">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Как читать карточку типа СИ в ФГИС «Аршин»","description":"Как найти тип СИ в ФГИС «Аршин», проверить номер, изготовителя и описание типа, а поверку отдельного прибора — по заводскому номеру.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"ru","mainEntityOfPage":"https://gmt-engineering.ru/blog/kak-chitat-kartochku-tipa-si-arshin/","image":"https://gmt-engineering.ru/assets/og/kak-chitat-kartochku-tipa-si-arshin.png","author":{"@type":"Organization","name":"Инженерная команда ГМТ Инжиниринг"},"publisher":{"@type":"Organization","name":"ГМТ Инжиниринг","legalName":"ООО «Глобальные Медицинские Технологии»","url":"https://gmt-engineering.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://gmt-engineering.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://gmt-engineering.ru/blog/"},{"@type":"ListItem","position":3,"name":"Как читать карточку типа СИ в ФГИС «Аршин»"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Если модель находится в «Аршине», можно ли применять прибор в любой сфере?","acceptedAnswer":{"@type":"Answer","text":"Нет. Нужно учитывать назначение измерения и требования сферы применения. Для измерений в сфере государственного регулирования важны применимые положения 102-ФЗ, утверждённый тип и поверка конкретного экземпляра."}},{"@type":"Question","name":"Можно ли искать только по торговому названию?","acceptedAnswer":{"@type":"Answer","text":"Можно начать поиск так, но результат нужно подтвердить по номеру типа, изготовителю, обозначению модели и исполнению."}},{"@type":"Question","name":"Почему карточка есть, а поверка не находится?","acceptedAnswer":{"@type":"Answer","text":"Это разные сведения. Проверьте заводской номер и правильность ввода; если расхождение сохраняется, запросите разъяснение у продавца или поверочной организации."}},{"@type":"Question","name":"Достаточно ли старого бумажного свидетельства об утверждении типа?","acceptedAnswer":{"@type":"Answer","text":"Сопоставьте копию с актуальными сведениями и документами, опубликованными в ФГИС «Аршин». Если данные расходятся, уточните их у изготовителя или компетентной организации."}},{"@type":"Question","name":"Что делать, если описание типа расходится с паспортом?","acceptedAnswer":{"@type":"Answer","text":"Не делайте вывод только по совпавшему названию. Зафиксируйте различия модели, исполнения, изготовителя и характеристик, затем запросите документы у поставщика или изготовителя."}}]}]}
+</script>
+<script src="/assets/cookie-consent.js" defer></script>
+<script src="/assets/sticky-header.js?v=20261215" defer></script>
+</head>
+<body>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="navpill">
+      <a class="logo" href="/" aria-label="ГМТ Инжиниринг — на главную"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <nav aria-label="Основное меню"><ul>
+        <li><a href="/#services">Направления</a></li>
+        <li><a href="/#industries">Отрасли</a></li>
+        <li><a href="/#steps">Этапы работы</a></li>
+        <li><a href="/blog/" aria-current="page">Блог</a></li>
+        <li><a href="/kontakty/">Контакты</a></li>
+      </ul></nav>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="contactpill">
+      <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
+      <a class="ic ic-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" title="Написать в MAX"><img src="/assets/max.png" width="26" height="26" alt=""></a>
+      <a class="ic" href="mailto:info@gmt-engineering.ru" aria-label="Написать на почту" title="info@gmt-engineering.ru">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+    <a class="btn btn-cta" href="/#contact">Оценить проект</a>
+  </div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li><li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/materialy/">Материалы</a></li></ul></details>
+    </div>
+  </nav>
+  <div class="pagehead">
+    <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/blog/">Блог</a><span aria-hidden="true">/</span><span>Как читать карточку типа СИ в ФГИС «Аршин»</span></nav>
+    <h1>Как читать карточку типа СИ в ФГИС «Аршин»</h1>
+    <div class="meta"><span>Сертификация и метрология</span><span>14 декабря 2026</span><span>8 минут</span><span>Инженерная команда ГМТ Инжиниринг</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="article">
+    <article class="prose">
+<div class="summary"><strong>Коротко</strong>Карточка во ФГИС «Аршин» описывает утверждённый тип средства измерений: наименование, обозначение и связанные документы. Найдите запись по регистрационному номеру типа или точной модели, затем сравните изготовителя и исполнение с паспортом и маркировкой прибора. Запись об утверждённом типе не подтверждает поверку конкретного экземпляра: её проверяют отдельно по заводскому номеру. Для применения в сфере государственного регулирования учитывают требования Федерального закона № 102-ФЗ и назначение измерений.</div>
+<h2 id="poisk">Где искать тип СИ</h2>
+<p>ФГИС «Аршин» — федеральный информационный фонд по обеспечению единства измерений. В <a href="https://fgis.gost.ru/fundmetrology/cm/mits">реестре утверждённых типов средств измерений</a> ищут запись о типе и связанные с ней сведения. Карточка относится к типу или модели, но не автоматически к любому прибору с похожим коммерческим названием.</p>
+<p>Если в паспорте или документах поставщика указан регистрационный номер типа, начните поиск с него. Если номера нет, используйте точное обозначение модели и изготовителя. Совпадения по одному торговому названию недостаточно: у разных производителей, модификаций или исполнений могут быть разные записи и документы.</p>
+<p>Статья 12 Федерального закона от 26.06.2008 № 102-ФЗ «Об обеспечении единства измерений» устанавливает правила утверждения типа средств измерений и включения соответствующих сведений в Федеральный информационный фонд. Это правовая основа проверки записи, но конкретные поля и доступные документы следует смотреть непосредственно в карточке и приложенных материалах.</p>
+<h2 id="proverka">Как проверить карточку: пошаговый маршрут</h2>
+<ol>
+<li><strong>Сверьте регистрационный номер.</strong> Не перепутайте номер типа в реестре с заводским номером отдельного экземпляра. Первый идентифицирует утверждённый тип; второй помогает найти сведения о конкретном приборе.</li>
+<li><strong>Сопоставьте обозначение и исполнение.</strong> Проверьте модель, модификацию и перечисленные варианты исполнения. Уточните, что именно ваша версия входит в описание типа, а не только похожа по названию.</li>
+<li><strong>Сравните изготовителя.</strong> Сопоставьте сведения карточки с паспортом, маркировкой и документами на поставку. Если название юридического лица или производственная площадка отличаются, попросите изготовителя объяснить связь между данными и подтвердить применимость документации.</li>
+<li><strong>Откройте описание типа.</strong> Сверьте назначение, измеряемые величины, диапазоны, характеристики точности, условия применения и варианты исполнения с паспортом конкретной модификации. Не переносите характеристики одной версии на другую без подтверждения.</li>
+<li><strong>Изучите связанные документы.</strong> Если к записи приложены описание типа, методика поверки или иные документы, откройте нужную редакцию и проверьте, что она относится к найденному типу. Само наличие методики не доказывает, что экземпляр уже прошёл поверку.</li>
+<li><strong>Зафиксируйте расхождения.</strong> Сохраните ссылку или реквизиты найденной записи и выпишите, что именно не совпало: модель, исполнение, изготовитель, диапазон или документ. Перед закупкой запросите подтверждение у поставщика или изготовителя.</li>
+<li><strong>Проверьте поверку отдельно.</strong> Перейдите к сведениям о результатах поверки и ищите по заводскому номеру и другим доступным реквизитам. Сверьте идентификацию экземпляра, дату и результат. Если запись не находится, сначала проверьте ввод номера и маркировку, затем обратитесь за разъяснением к продавцу или поверочной организации.</li>
+</ol>
+<h2 id="razlichiya">Карточка типа и поверка экземпляра — разные проверки</h2>
+<div class="tbl"><table><thead><tr><th>Что проверяем</th><th>На какой вопрос отвечает</th><th>Что сопоставить</th></tr></thead><tbody><tr><td>Карточка типа</td><td>Есть ли сведения об утверждённом типе и связанных документах</td><td>Номер типа, наименование, изготовитель, исполнение</td></tr><tr><td>Сведения о поверке</td><td>Каков результат поверки конкретного экземпляра</td><td>Заводской номер, тип СИ, дата и результат</td></tr><tr><td>Паспорт и маркировка</td><td>Как идентифицируется сам прибор</td><td>Модель, исполнение, изготовитель, заводской номер</td></tr></tbody></table></div>
+<p>В статье 9 Федерального закона № 102-ФЗ описаны требования к средствам измерений, применяемым в сфере государственного регулирования обеспечения единства измерений, включая утверждение типа и поверку в предусмотренных законом случаях. Конкретную обязанность нужно оценивать с учётом того, где и для какой цели проводят измерение. Нельзя заключать, что любой прибор с найденной карточкой автоматически подходит для любого применения.</p>
+<p>Сверить нормы можно по текстам закона: <a href="https://www.consultant.ru/document/cons_doc_LAW_77904/5b78dbdda74f46f14eaa8083107b6010d578cfd2/">статья 12 102-ФЗ</a> и <a href="https://www.consultant.ru/document/cons_doc_LAW_77904/d672b2bc12ea6fd5a1e348296701bc6da1be6060/">статья 9 102-ФЗ</a>. Реестровые сведения проверяйте в официальной <a href="https://fgis.gost.ru/fundmetrology/cm/mits">ФГИС «Аршин»</a>.</p>
+<h2 id="primer">Условный пример: похожее название не подтверждает совпадение</h2>
+<p>Условный пример. В закупочной спецификации указан датчик давления «ДП-100», а на паспорте поставленного прибора обозначение «ДП-100М», другой изготовитель и отдельный заводской номер. В реестре нашлась карточка «ДП-100», но в описании перечислено только базовое исполнение. Одного похожего названия недостаточно, чтобы подтвердить соответствие: нужно выяснить, включена ли модификация в утверждённый тип и применимы ли документы к этому изготовителю и исполнению. После идентификации типа поверку конкретного экземпляра проверяют отдельно по заводскому номеру.</p>
+<p>Такой порядок полезен и при разработке нового прибора: до подготовки комплекта документов зафиксируйте обозначения моделей, варианты исполнения, измеряемые величины и идентификационные данные. Подробнее о процессе — в материале <a href="/blog/utverzhdenie-tipa-si/">об утверждении типа СИ</a>.</p>
+<h2 id="faq">Частые вопросы</h2>
+<div class="faq">
+        <details><summary>Если модель находится в «Аршине», можно ли применять прибор в любой сфере?</summary><p>Нет. Нужно учитывать назначение измерения и требования сферы применения. Для измерений в сфере государственного регулирования важны применимые положения 102-ФЗ, утверждённый тип и поверка конкретного экземпляра.</p></details>
+        <details><summary>Можно ли искать только по торговому названию?</summary><p>Можно начать поиск так, но результат нужно подтвердить по номеру типа, изготовителю, обозначению модели и исполнению.</p></details>
+        <details><summary>Почему карточка есть, а поверка не находится?</summary><p>Это разные сведения. Проверьте заводской номер и правильность ввода; если расхождение сохраняется, запросите разъяснение у продавца или поверочной организации.</p></details>
+        <details><summary>Достаточно ли старого бумажного свидетельства об утверждении типа?</summary><p>Сопоставьте копию с актуальными сведениями и документами, опубликованными в ФГИС «Аршин». Если данные расходятся, уточните их у изготовителя или компетентной организации.</p></details>
+        <details><summary>Что делать, если описание типа расходится с паспортом?</summary><p>Не делайте вывод только по совпавшему названию. Зафиксируйте различия модели, исполнения, изготовителя и характеристик, затем запросите документы у поставщика или изготовителя.</p></details>
+      </div>
+<h2>Разберём запись для вашего прибора</h2>
+<p>Передайте обозначение типа, изготовителя и доступные документы — поможем определить, какие сведения следует сопоставить и что уточнить до закупки или разработки прибора.</p>
+<div class="cta"><p><strong>Проверим наличие и статус типа СИ по вашему прибору</strong></p><a class="btn btn-cta" href="/#contact">Обсудить прибор</a></div>
+    </article>
+
+    <aside class="toc" aria-label="Содержание">
+      <b>Содержание</b>
+      <ol>
+        <li><a href="#poisk">Где искать тип СИ</a></li>
+        <li><a href="#proverka">Как проверить карточку</a></li>
+        <li><a href="#razlichiya">Тип СИ и поверка</a></li>
+        <li><a href="#primer">Условный пример</a></li>
+        <li><a href="#faq">Частые вопросы</a></li>
+      </ol>
+      <a class="btn btn-cta" href="/#contact">Проверить мой прибор</a>
+    <a class="article-service" style="display:block;text-align:center;color:var(--cyan-text);margin-top:16px;text-decoration:underline" href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ →</a>
+    </aside>
+  </div>
+
+  <section class="related">
+    <h2>Читайте также</h2>
+    <div class="rel">
+      <a href="/blog/utverzhdenie-tipa-si/">Утверждение типа СИ<span>Что учитывать при подготовке прибора</span></a>
+      <a href="/blog/mezhpoverochnyj-interval-si/">Межповерочный интервал СИ<span>Как читать сведения о поверке</span></a>
+      <a href="/uslugi/razrabotka-pribora/">Разработка прибора<span>Инженерная проработка проекта</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:420px;display:flex;flex-direction:column;gap:14px">
+      <a class="logo" href="/"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <span>Разработка приборов и электроники под ключ</span>
+      <span>ООО «Глобальные Медицинские Технологии»<br>ОГРН 1247700287834 · ИНН 9710131540</span>
+    </div>
+    <nav aria-label="Услуги"><ul>
+      <li><a href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и печатные платы</a></li><li><a href="/uslugi/proshivki/">Разработка прошивок</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО к прибору</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li>
+    <li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></nav>
+    <nav aria-label="Направления"><ul>
+      <li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li>
+    <li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></nav>
+    <nav aria-label="Меню в подвале"><ul>
+      <li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
+    <li><a href="/materialy/">Материалы</a></li></ul></nav>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <a href="tel:+79853169104" style="color:#fff;font-weight:600;font-size:17px">+7 985 316-91-04</a>
+      <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">MAX: написать</a>
+      <a href="mailto:info@gmt-engineering.ru">info@gmt-engineering.ru</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Настройки cookie</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
