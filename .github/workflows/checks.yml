@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -18,6 +20,13 @@ jobs:
           npx playwright install --with-deps chromium
       - name: check_blog
         run: node scripts/check_blog.js --render
+      - name: Проверка очереди на копии сайта
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git diff --quiet "$BASE_SHA" -- drafts scripts/queue.js scripts/test_queue.js scripts/check_live_article.js .github/workflows/deploy-dist.yml; then
+            node scripts/test_queue.js
+          fi
       - name: build_dist
         run: |
           node scripts/build_dist.js dist

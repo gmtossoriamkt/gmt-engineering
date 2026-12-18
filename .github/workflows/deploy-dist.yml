@@ -1,14 +1,23 @@
 name: deploy-dist
 
-# На каждый пуш в main: проверка → сборка dist без служебных файлов → публикация в ветку timeweb-dist.
-# Timeweb App Platform выкладывает сайт из ветки timeweb-dist (настройка приложения: ветка timeweb-dist, директория /).
-# Пока в Timeweb стоит ветка main, этот workflow ничего на сайте не меняет.
+# Timeweb выкладывает ветку timeweb-dist. Очередь выпускается в том же процессе.
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 8 * * 1-5'
+    - cron: '23 8 * * 1-5'
   workflow_dispatch:
     inputs:
+      preview_queue:
+        description: 'Проверить очередь целиком без публикации'
+        type: boolean
+        default: false
+      publish_queue:
+        description: 'Выпустить статью, если настал её срок'
+        type: boolean
+        default: false
       indexnow_all:
         description: 'Отправить в IndexNow все адреса из sitemap.xml'
         type: boolean
@@ -16,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: deploy-dist
@@ -27,17 +37,74 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Подготовка запуска
+        id: mode
+        env:
+          PREVIEW: ${{ inputs.preview_queue }}
+          PUBLISH: ${{ inputs.publish_queue }}
+        run: |
+          if [ "$PREVIEW" = true ]; then
+            echo "preview=1" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$PUBLISH" = true ]; then
+            echo "queue=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Проверка срока и количества статей
+        id: plan
+        if: steps.mode.outputs.queue == '1'
+        run: node scripts/queue.js
+      - name: Установка Chromium
+        if: steps.mode.outputs.preview == '1' || steps.plan.outputs.slug != '' || steps.plan.outputs.today != ''
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Проверка очереди на копии сайта
+        if: steps.mode.outputs.preview == '1'
+        run: node scripts/test_queue.js
+      - name: Выпуск статьи
+        id: release
+        if: steps.plan.outputs.slug != ''
+        run: |
+          node scripts/queue.js --publish
+          if git diff --quiet; then exit 0; fi
+          git add blog assets/og index.html sitemap.xml content-plan.csv
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "blog: выпуск из очереди"
+          git push origin HEAD:refs/heads/main
+      - name: Определение версии для выкладки
+        id: version
+        if: steps.mode.outputs.preview != '1'
+        env:
+          QUEUE: ${{ steps.mode.outputs.queue }}
+          NEW_SLUG: ${{ steps.release.outputs.slug }}
+          TODAY_SLUG: ${{ steps.plan.outputs.today }}
+          EVENT_BEFORE: ${{ github.event.before }}
+        run: |
+          version=$(git rev-parse HEAD)
+          before="$EVENT_BEFORE"
+          if [ "$QUEUE" = 1 ]; then
+            slug="${NEW_SLUG:-$TODAY_SLUG}"
+            if [ -z "$slug" ]; then exit 0; fi
+            if [ -z "$NEW_SLUG" ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ] && [ "$GITHUB_EVENT_NAME" = schedule ]; then
+              live=$(curl -fsS -m 10 "https://gmt-engineering.ru/version.txt?nocache=$RANDOM" || true)
+              if [ "$live" = "$version" ]; then exit 0; fi
+            fi
+            echo "article=$slug" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -z "$before" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null; then before="$version~1"; fi
+          echo "before=$before" >> "$GITHUB_OUTPUT"
+          echo "sha=$version" >> "$GITHUB_OUTPUT"
       - name: check_blog
+        if: steps.version.outputs.sha != ''
         run: node scripts/check_blog.js
       - name: build_dist
         run: |
           node scripts/build_dist.js dist
-          printf '%s' "${GITHUB_SHA}" > dist/version.txt
-          for p in scripts factcheck CLAUDE.md content-plan.csv .claude .github .git; do
+          printf '%s' "${{ steps.version.outputs.sha }}" > dist/version.txt
+          for p in scripts factcheck drafts CLAUDE.md content-plan.csv .claude .github .git; do
             if [ -e "dist/$p" ]; then echo "::error::В dist попало служебное: $p"; exit 1; fi
           done
           echo "dist: $(find dist -type f | wc -l) файлов, $(du -sh dist | cut -f1)"
@@ -48,21 +115,48 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -q -m "dist из ${GITHUB_SHA}"
+          git commit -q -m "dist из ${{ steps.version.outputs.sha }}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/timeweb-dist
-          echo "timeweb-dist обновлена ← ${GITHUB_SHA}"
+          echo "timeweb-dist обновлена ← ${{ steps.version.outputs.sha }}"
       - name: Ждём, пока Timeweb выложит эту версию
+        if: steps.version.outputs.sha != ''
         id: live
         run: |
           for i in $(seq 1 40); do
             v=$(curl -fsS -m 15 "https://gmt-engineering.ru/version.txt?nocache=$RANDOM" 2>/dev/null || true)
-            if [ "$v" = "${GITHUB_SHA}" ]; then echo "сайт обновлён (${v:0:7})"; echo "ok=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            if [ "$v" = "${{ steps.version.outputs.sha }}" ]; then echo "сайт обновлён (${v:0:7})"; echo "ok=1" >> "$GITHUB_OUTPUT"; exit 0; fi
             sleep 15
           done
-          echo "::warning::За 10 минут на сайте не появилась версия ${GITHUB_SHA:0:7} — IndexNow не отправлен"
+          echo '::error::Timeweb не подтвердил выкладку новой версии'
+          exit 1
+      - name: Проверка опубликованной статьи
+        if: steps.live.outputs.ok == '1' && steps.version.outputs.article != ''
+        env:
+          ARTICLE: ${{ steps.version.outputs.article }}
+        run: node scripts/check_live_article.js "$ARTICLE"
       - name: IndexNow — сообщить Яндексу об изменённых страницах
         if: steps.live.outputs.ok == '1'
+        env:
+          ARTICLE: ${{ steps.version.outputs.article }}
         run: |
-          BEFORE="${{ github.event.before }}"
-          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then BEFORE="${GITHUB_SHA}~1"; fi
-          if [ "${{ inputs.indexnow_all }}" = "true" ]; then node scripts/indexnow.js --all; else node scripts/indexnow.js --diff "$BEFORE" "${GITHUB_SHA}"; fi
+          if [ "${{ inputs.indexnow_all }}" = "true" ]; then
+            node scripts/indexnow.js --all
+          elif [ -n "$ARTICLE" ]; then
+            node scripts/indexnow.js --urls "https://gmt-engineering.ru/blog/$ARTICLE/" https://gmt-engineering.ru/blog/ https://gmt-engineering.ru/
+          else
+            node scripts/indexnow.js --diff "${{ steps.version.outputs.before }}" "${{ steps.version.outputs.sha }}"
+          fi
+      - name: Уведомление об остатке очереди
+        if: steps.plan.outputs.remaining == '6' && steps.release.outputs.remaining == '5' && steps.live.outputs.ok == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "В очереди ГМТ осталось 5 статей" \
+            --body "@${{ github.repository_owner }} В очереди осталось пять выпусков. Ссылка на запуск https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - name: Уведомление о сбое очереди
+        if: failure() && (steps.mode.outputs.queue == '1' || github.event_name == 'schedule')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Сбой публикации ГМТ" \
+            --body "@${{ github.repository_owner }} Проверьте запуск https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
