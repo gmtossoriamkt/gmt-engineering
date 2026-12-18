@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Метрология прибора — вопросы от прототипа до поставки</title>
+<meta name="description" content="Когда разработчику нужны утверждение типа и поверка, как описать измерительную задачу и какие документы запросить для поставки прибора.">
+<link rel="canonical" href="https://gmt-engineering.ru/blog/metrologiya-pribora-voprosy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Метрология прибора — вопросы от прототипа до поставки">
+<meta property="og:description" content="Когда разработчику нужны утверждение типа и поверка, как описать измерительную задачу и какие документы запросить для поставки прибора.">
+<meta property="og:url" content="https://gmt-engineering.ru/blog/metrologiya-pribora-voprosy/">
+<meta property="og:image" content="https://gmt-engineering.ru/assets/og/metrologiya-pribora-voprosy.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="ГМТ Инжиниринг">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gmt-engineering.ru/assets/og/metrologiya-pribora-voprosy.png">
+<meta name="theme-color" content="#102B3F">
+<link rel="preload" href="/assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261216">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Метрология прибора — вопросы от прототипа до поставки","description":"Когда разработчику нужны утверждение типа и поверка, как описать измерительную задачу и какие документы запросить для поставки прибора.","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"ru","mainEntityOfPage":"https://gmt-engineering.ru/blog/metrologiya-pribora-voprosy/","image":"https://gmt-engineering.ru/assets/og/metrologiya-pribora-voprosy.png","author":{"@type":"Organization","name":"Инженерная команда ГМТ Инжиниринг"},"publisher":{"@type":"Organization","name":"ГМТ Инжиниринг","legalName":"ООО «Глобальные Медицинские Технологии»","url":"https://gmt-engineering.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://gmt-engineering.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://gmt-engineering.ru/blog/"},{"@type":"ListItem","position":3,"name":"Метрология прибора"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Нужен ли утверждённый тип для любого макета?","acceptedAnswer":{"@type":"Answer","text":"Само слово «макет» ничего не решает. Различайте исследовательский эксперимент и применение для обязательного измерения."}},{"@type":"Question","name":"Заменит ли калибровка обязательную поверку?","acceptedAnswer":{"@type":"Answer","text":"Если для применения требуется поверка, калибровочный сертификат сам по себе её не заменяет."}},{"@type":"Question","name":"Достаточно ли найти модель в реестре?","acceptedAnswer":{"@type":"Answer","text":"Проверьте исполнение и диапазон. Данные о поверке конкретного экземпляра сверяют отдельно."}},{"@type":"Question","name":"Как поступить с импортным блоком?","acceptedAnswer":{"@type":"Answer","text":"Запросите у поставщика точное обозначение и документы. Выясните, измеряет ли блок самостоятельно или работает только в составе системы."}},{"@type":"Question","name":"Как установить дату следующей поверки?","acceptedAnswer":{"@type":"Answer","text":"Сверьте сведения о поверке экземпляра и интервал, установленный для его типа и модификации. Не отсчитывайте срок от даты покупки."}},{"@type":"Question","name":"Кто вправе провести поверку?","acceptedAnswer":{"@type":"Answer","text":"По частям 2 и 3 статьи 13 закона № 102-ФЗ нужна соответствующая аккредитация. Для отдельных средств измерений поверку проводят только уполномоченные государственные региональные центры метрологии."}}]}]}
+</script>
+<script src="/assets/cookie-consent.js" defer></script>
+<script src="/assets/sticky-header.js?v=20261215" defer></script>
+</head>
+<body>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="navpill">
+      <a class="logo" href="/" aria-label="ГМТ Инжиниринг — на главную"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <nav aria-label="Основное меню"><ul>
+        <li><a href="/#services">Направления</a></li>
+        <li><a href="/#industries">Отрасли</a></li>
+        <li><a href="/#steps">Этапы работы</a></li>
+        <li><a href="/blog/" aria-current="page">Блог</a></li>
+        <li><a href="/kontakty/">Контакты</a></li>
+      </ul></nav>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="contactpill">
+      <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
+      <a class="ic ic-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" title="Написать в MAX"><img src="/assets/max.png" width="26" height="26" alt=""></a>
+      <a class="ic" href="mailto:info@gmt-engineering.ru" aria-label="Написать на почту" title="info@gmt-engineering.ru">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+    <a class="btn btn-cta" href="/#contact">Оценить проект</a>
+  </div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li><li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/materialy/">Материалы</a></li></ul></details>
+    </div>
+  </nav>
+  <div class="pagehead">
+    <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/blog/">Блог</a><span aria-hidden="true">/</span><span>Метрология прибора</span></nav>
+    <h1>Метрология прибора — вопросы от прототипа до поставки</h1>
+    <div class="meta"><span>Сертификация и метрология</span><span>18 декабря 2026</span><span>5 минут</span><span>Инженерная команда ГМТ Инжиниринг</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="article">
+    <article class="prose">
+<div class="summary"><strong>Коротко</strong> Начните с вопроса, какое решение заказчик примет по показанию прибора. Если измерение относится к сфере государственного регулирования обеспечения единства измерений, по общему правилу нужен утверждённый тип средства измерений и до ввода в эксплуатацию требуется первичная поверка экземпляра. Это две разные проверки по статьям 12 и 13 закона № 102-ФЗ. Для первого разговора с метрологом подготовьте описание измерительной задачи и пример протокола.</div>
+      <h2 id="task">Как понять, какие требования относятся к прибору</h2>
+      <p>На дисплее термостата и на рабочем месте контролёра могут отображаться одни и те же градусы. В первом случае сигнал служит для поддержания режима. Во втором по записанному результату сотрудник принимает продукцию. Одной надписи на экране мало, чтобы определить правовой режим. Нужны назначение устройства, конкретная операция, обязательные требования к измерению и место результата в документах заказчика.</p>
+      <p>Попросите заказчика закончить фразу «Если показание выйдет за пределы допуска, мы…». Ответ «отключим нагреватель» описывает задачу автоматики. Ответ «внесём результат в протокол и отклоним партию» указывает на процедуру контроля. Ни один из этих ответов сам по себе не определяет, обязательна ли поверка. Дальше выясните, какой документ устанавливает требования к измерению.</p>
+      <h3>Три вопроса для технического задания</h3>
+      <ol><li><strong>Что измеряем?</strong> Назовите величину, точку измерения и единицу результата. Температура воздуха внутри камеры и температура образца в ней могут различаться.</li><li><strong>Чем измеряем?</strong> Перечислите датчик, преобразователь, блок индикации и программу расчёта. Укажите, какой результат считается окончательным и где его считывает оператор.</li><li><strong>Зачем измеряем?</strong> Запишите операцию, для которой нужен результат, основание для контроля и допустимую погрешность. Запросите у заказчика действующую методику или пункт нормативного документа.</li></ol>
+      <h2 id="law">Когда нужны утверждение типа и поверка</h2>
+      <p>Ориентир на 18 декабря 2026 года — Федеральный закон от 26.06.2008 № 102-ФЗ «Об обеспечении единства измерений» в редакции от 08.08.2024 с изменениями, вступившими в силу 01.01.2026. Сверьте конкретное измерение с <a href="https://www.consultant.ru/document/cons_doc_LAW_77904/d27e9aadc62a5ee8b9d0b9e82baaa71afad7c2ef/">частью 3 статьи 1</a> и применимыми обязательными требованиями. Общие условия допуска средств измерений к применению в регулируемой сфере устанавливает <a href="https://www.consultant.ru/document/cons_doc_LAW_77904/d672b2bc12ea6fd5a1e348296701bc6da1be6060/">часть 1 статьи 9</a>.</p>
+      <p>По <a href="https://www.consultant.ru/document/cons_doc_LAW_77904/5b78dbdda74f46f14eaa8083107b6010d578cfd2/">части 1 статьи 12</a> при утверждении типа устанавливают показатели точности, интервал между поверками и методику поверки. По <a href="https://www.consultant.ru/document/cons_doc_LAW_77904/3bfb763ea01f7fc945dd7b589037fea5b6c90643/">частям 1 и 4 статьи 13</a> для предназначенного к такому применению экземпляра предусмотрена первичная поверка до ввода в эксплуатацию и периодическая в ходе эксплуатации, в том числе после ремонта. Результат подтверждают сведения, внесённые в Федеральный информационный фонд по обеспечению единства измерений.</p>
+      <div class="tbl"><table><thead><tr><th>Вопрос</th><th>Где искать ответ</th><th>Что сверить</th></tr></thead><tbody><tr><td>Подходит ли модель?</td><td>Описание типа</td><td>Модификация, состав, диапазон и погрешность</td></tr><tr><td>Поверен ли экземпляр?</td><td>Сведения о результатах поверки</td><td>Заводской номер, результат, дата и объём поверки</td></tr><tr><td>Примут ли поставку?</td><td>Договор и программа приёмки</td><td>Комплектность, документы и сроки их передачи</td></tr></tbody></table></div>
+      <h2 id="prototype">Что проверить на прототипе</h2>
+      <p>На исследовательском стенде полезно отделить проверку принципа действия от измерений, по которым будут принимать обязательные решения. Зафиксируйте цель опыта, метод сравнения и ограничения результата. Если опытный образец передадут заказчику, уточните, останется ли он на стенде или его хотят сразу поставить на рабочее место.</p>
+      <h3>Условный пример с датчиком температуры</h3><p>На этапе макета заказчик просит вывести температуру с двумя знаками после запятой. Позднее выясняется, что ему нужно различать изменение на несколько десятых градуса при колебании окружающей температуры. Дополнительный знак на экране не решит задачу. Команда задаёт контрольные температуры, время выдержки и критерий сравнения с опорным прибором.</p>
+      <p>Допустим, в журнале записано 20,04 °C при опорном значении 20,00 °C. Разность составляет плюс 0,04 °C. Это отклонение в одной точке при конкретных условиях. По нему нельзя назначить предел погрешности для всего диапазона. Повторите измерение после охлаждения и нагрева, запишите разброс и время установления показаний. Для вывода о точности учтите характеристики опорного средства и условия сравнения.</p>
+      <p>В техническое задание включите пример заполненного протокола. По нему легче увидеть, нужно ли хранить единицы, серийный номер датчика, дату и условия измерения. Эти поля влияют и на прошивку, и на формат выгрузки.</p>
+      <h2 id="delivery">Можно ли продать прибор без поверки</h2>
+      <p>Разделите дату отгрузки и дату ввода в эксплуатацию. Часть 1 статьи 13 привязывает первичную поверку к вводу в эксплуатацию. Для ответа о поставке дополнительно проверьте специальные требования к продукции, условия договора и документы приёмки. Если договор требует передать уже поверенные приборы, обещание провести поверку после приёмки не выполняет это условие.</p>
+      <p>До согласования цены запишите, кто организует поверку, оплачивает доставку и предоставляет оснастку. Если конечная конфигурация собирается у заказчика, заранее обсудите с поверителем, в каком составе и где можно выполнить операции по методике. Так станет понятно, на каком этапе реально предъявить требуемый результат.</p>
+      <h3>Как проверить импортный комплект</h3>
+      <p>Запросите фотографию маркировки, паспорт и перечень входящих преобразователей. Сравните полное обозначение с описанием типа. Одинаковое коммерческое название может объединять версии с разными диапазонами. Если поставщик прислал иностранный сертификат, установите, что именно он подтверждает и есть ли применимый порядок признания. Для стран Союза см. <a href="/blog/priznanie-utverzhdeniya-tipa-si-eaes/">разбор признания утверждения типа в ЕАЭС</a>.</p>
+      <p>В <a href="https://fgis.gost.ru/fundmetrology/cm/results/">разделе результатов поверки ФГИС «Аршин»</a> найдите заводской номер и сопоставьте его с обозначением типа. Если номер встречается у нескольких изготовителей, не выбирайте первую строку только по совпадению цифр. При расхождении запросите у поставщика ссылку на запись именно для передаваемого экземпляра.</p>
+      <h2 id="check">Что отправить метрологу перед первой поставкой</h2><ul><li>Выпишите величину, диапазон и условия эксплуатации без рекламных формулировок.</li><li>Уточните, кто подписывает протокол и на основании какого требования.</li><li>Сопоставьте предел допустимой ошибки с задачей пользователя по всему диапазону.</li><li>Найдите в описании типа именно заказанное исполнение, включая внешние преобразователи.</li><li>Для поставки свяжите заводской номер с данными о поверке и передаваемыми документами.</li></ul>
+      <p>Приложите один заполненный протокол и схему подключения. Если предусмотрена замена датчика, покажите оба варианта комплектации. Перед передачей образцов проверьте <a href="/blog/oshibki-utverzhdenie-tipa-si/">типовые расхождения между паспортом, прошивкой и стендом</a>.</p>
+      <h2 id="faq">Частые вопросы разработчиков</h2><div class="faq">
+        <details><summary>Нужен ли утверждённый тип для любого макета?</summary><p>Само слово «макет» ничего не решает. Различайте исследовательский эксперимент и применение для обязательного измерения.</p></details>
+        <details><summary>Заменит ли калибровка обязательную поверку?</summary><p>Если для применения требуется поверка, калибровочный сертификат сам по себе её не заменяет.</p></details>
+        <details><summary>Достаточно ли найти модель в реестре?</summary><p>Проверьте исполнение и диапазон. Данные о поверке конкретного экземпляра сверяют отдельно.</p></details>
+        <details><summary>Как поступить с импортным блоком?</summary><p>Запросите у поставщика точное обозначение и документы. Выясните, измеряет ли блок самостоятельно или работает только в составе системы.</p></details>
+        <details><summary>Как установить дату следующей поверки?</summary><p>Сверьте сведения о поверке экземпляра и интервал, установленный для его типа и модификации. Не отсчитывайте срок от даты покупки.</p></details>
+        <details><summary>Кто вправе провести поверку?</summary><p>По частям 2 и 3 статьи 13 закона № 102-ФЗ нужна соответствующая аккредитация. Для отдельных средств измерений поверку проводят только уполномоченные государственные региональные центры метрологии.</p></details>
+      </div>
+      <div class="cta"><h2>Задайте вопрос по метрологии прибора</h2><p>Опишите измеряемую величину, требуемую точность и условия работы. Приложите пример результата, который нужен заказчику. Поможем уточнить требования к конструкции и документации.</p><a class="btn btn-cta" href="/#contact">Задать вопрос</a></div>
+    </article>
+
+    <aside class="toc" aria-label="Содержание">
+      <b>Содержание</b>
+      <ol>
+        <li><a href="#task">Измерительная задача</a></li>
+        <li><a href="#law">Тип и поверка</a></li>
+        <li><a href="#prototype">Прототип</a></li>
+        <li><a href="#delivery">Условия поставки</a></li>
+        <li><a href="#check">Памятка для разработчика</a></li>
+        <li><a href="#faq">Частые вопросы</a></li>
+      </ol>
+      <a class="btn btn-cta" href="/uslugi/razrabotka-pribora/#contact">Задать вопрос</a>
+    <a class="article-service" style="display:block;text-align:center;color:var(--cyan-text);margin-top:16px;text-decoration:underline" href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ →</a>
+    </aside>
+  </div>
+
+  <section class="related">
+    <h2>Читайте также</h2>
+    <div class="rel">
+      <a href="/blog/pribor-sredstvo-izmereniy-ili-net/">Прибор или средство измерений<span>Как определить назначение</span></a>
+      <a href="/blog/poverka-kalibrovka-raznica/">Поверка и калибровка<span>Различия процедур</span></a>
+      <a href="/blog/kak-chitat-kartochku-tipa-si-arshin/">Карточка типа в «Аршине»<span>Как проверить исполнение</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:420px;display:flex;flex-direction:column;gap:14px">
+      <a class="logo" href="/"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <span>Разработка приборов и электроники под ключ</span>
+      <span>ООО «Глобальные Медицинские Технологии»<br>ОГРН 1247700287834 · ИНН 9710131540</span>
+    </div>
+    <nav aria-label="Услуги"><ul>
+      <li><a href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и печатные платы</a></li><li><a href="/uslugi/proshivki/">Разработка прошивок</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО к прибору</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li>
+    <li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></nav>
+    <nav aria-label="Направления"><ul>
+      <li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li>
+    <li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></nav>
+    <nav aria-label="Меню в подвале"><ul>
+      <li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
+    <li><a href="/materialy/">Материалы</a></li></ul></nav>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <a href="tel:+79853169104" style="color:#fff;font-weight:600;font-size:17px">+7 985 316-91-04</a>
+      <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">MAX: написать</a>
+      <a href="mailto:info@gmt-engineering.ru">info@gmt-engineering.ru</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Настройки cookie</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
