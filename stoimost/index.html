@@ -41,9 +41,14 @@
 #estimate-form output{white-space:pre-line;overflow-wrap:anywhere;font-size:18px}
 #estimate-form small{color:var(--soft);font-size:14px}
 #estimate-form .btn{margin-top:auto;white-space:normal;line-height:1.3;width:100%;padding:12px}
+.estimate-attachment{padding:16px;border-radius:16px;background:var(--bg);color:var(--navy)}
+.estimate-attachment[hidden]{display:none}
+.estimate-attachment h3{font-size:16px;margin:0 0 8px}
+.estimate-attachment p{white-space:pre-line;overflow-wrap:anywhere;margin:0 0 10px}
+.estimate-attachment button{font:inherit;padding:8px 0;min-height:44px;background:none;border:0;color:var(--cyan-text);text-decoration:underline;cursor:pointer}
 @media(max-width:850px){#estimate-form{grid-template-columns:minmax(0,1fr)}}
 </style>
-<script src="/assets/estimate.js" defer></script>
+<script src="/assets/estimate.js?v=20261221" defer></script>
 </head>
 <body>
 
@@ -100,7 +105,7 @@
         <label>Всего часов на проект<input type="number" name="hours" min="0.1" step="0.1" max="1000000" inputmode="decimal"></label>
         <label>Ваша ставка, ₽/ч<input type="number" name="rate" min="1" max="10000000" step="0.01" inputmode="decimal"></label>
       </div>
-      <div class="result"><h3>Ваш проект</h3><output aria-live="polite"></output><small>Сумма по вашим данным учитывает только труд инженеров. Изготовление, комплектующие и услуги лабораторий оплачиваются отдельно. Смету ГМТ подготовим после обсуждения задачи.</small><button class="btn btn-cta" type="submit">Перенести в заявку ↓</button><small>Вы сможете дополнить описание перед отправкой.</small></div>
+      <div class="result"><h3>Ваш проект</h3><output aria-live="polite"></output><small>Сумма по вашим данным учитывает только труд инженеров. Изготовление, комплектующие и услуги лабораторий оплачиваются отдельно. Смету ГМТ подготовим после обсуждения задачи.</small><button class="btn btn-cta" type="submit">Приложить расчёт к заявке ↓</button><small>Описание задачи можно заполнить отдельно. Если измените расчёт, приложите его ещё раз.</small></div>
     </form>
   </section>
   <section class="sec">
@@ -206,6 +211,11 @@
         </div>
       </fieldset>
       <div><label class="l" for="f-task">Задача</label><textarea id="f-task" name="task" placeholder="Например: нужен портативный анализатор, есть ТЗ, нужна разработка платы и прошивки"></textarea></div>
+      <div class="estimate-attachment" id="estimate-attachment" hidden>
+        <h3 tabindex="-1">Расчёт приложен к заявке</h3>
+        <p data-estimate-text></p>
+        <button type="button">Убрать расчёт</button>
+      </div>
       <div class="agree"><input type="checkbox" id="f-agree" name="consent_pd" value="on" required><label for="f-agree">Даю согласие на обработку персональных данных в соответствии с <a href="/privacy/">Политикой конфиденциальности</a></label></div>
       <button class="btn btn-cta" type="submit">Получить оценку</button>
       <div class="ok" role="status">Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.</div>
