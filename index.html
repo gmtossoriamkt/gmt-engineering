@@ -96,6 +96,12 @@ section.blk{padding:96px 0}
 .sub{font-size:19px;color:var(--muted);margin-top:16px;max-width:720px}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px}
 
+.service-intents{margin:0 0 24px;padding:18px;border:1px solid #D7E7E9;border-radius:16px;background:#F5FAFA}
+.service-intents h3{margin:0 0 10px;color:var(--navy);font-size:18px}
+.service-intents ul{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;list-style:none}
+.service-intents a{display:inline-block;padding:4px 0;color:var(--cyan-text);text-decoration:underline;text-underline-offset:3px;font-weight:600;overflow-wrap:anywhere}
+.service-intents a:focus-visible,.tile:focus-visible{outline:2px solid var(--cyan-text);outline-offset:4px}
+#service-stages{scroll-margin-top:110px}
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tile{border-radius:var(--r-lg);background:var(--bg);padding:32px;display:flex;flex-direction:column;gap:14px;min-height:280px;transition:.2s;position:relative}
 .tile:hover{background:#E9F6F6}
@@ -295,12 +301,21 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="head">
       <div>
-        <h2 class="h2">Берём весь прибор или отдельный этап</h2>
-        <p class="sub">Подключаемся там, где проект встал: нужна плата, прошивка, софт к прибору или корпус.</p>
+        <h2 class="h2">Разработка и доработка приборов: с чего начать</h2>
+        <p class="sub">Выберите по состоянию проекта: идея, готовый образец или задача на отдельный этап.</p>
       </div>
       <a class="btn btn-navy" href="#contact">Обсудить задачу</a>
     </div>
-    <div class="svc">
+    <nav class="service-intents" aria-labelledby="service-intents-label">
+      <h3 id="service-intents-label">Что вам нужно сейчас?</h3>
+      <ul>
+        <li><a href="/uslugi/razrabotka-pribora/">Разработать прибор с нуля</a></li>
+        <li><a href="/uslugi/dorabotka-pribora/">Доработать плату или прототип</a></li>
+        <li><a href="#service-stages">Заказать отдельный этап</a></li>
+        <li><a href="/marshrut/">Понять маршрут сертификации</a></li>
+      </ul>
+    </nav>
+    <div class="svc" id="service-stages">
       <a class="tile dark" href="/uslugi/razrabotka-pribora/">
         <div class="ti"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></div>
         <h3>Прибор под ключ</h3>
@@ -331,13 +346,13 @@ footer a:hover{color:#fff}
         <p>Корпус под условия эксплуатации, макеты и опытные образцы, конструкторская документация.</p>
         <span class="go">Подробнее →</span>
       </a>
-      <article class="tile">
+      <a class="tile" href="/marshrut/">
         <div class="ti"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <h3>Подготовка к сертификации</h3>
-        <p>Закладываем требования испытаний, ЭМС и метрологии в схему и прошивку, чтобы прибор не пришлось переделывать.</p>
-      </article>
+        <p>Если нужно понять, какие проверки учесть до испытаний, начните с предварительного маршрута для прибора.</p>
+        <span class="go">Открыть конфигуратор →</span>
+      </a>
     </div>
-    <p class="sub"><a style="color:var(--cyan-text);text-decoration:underline" href="/uslugi/dorabotka-pribora/">Уже есть прототип? Доработка прибора →</a></p>
   </div>
 </section>
 
