@@ -1,14 +1,16 @@
 (() => {
   const form = document.querySelector('#estimate-form');
-  const task = document.querySelector('#f-task');
-  if (!form || !task) return;
+  const inquiry = document.querySelector('#contact form[data-lead]');
+  const attachment = document.querySelector('#estimate-attachment');
+  if (!form || !inquiry || !attachment) return;
+  const attachmentText = attachment.querySelector('[data-estimate-text]');
+  let attachedSummary = '';
   const fields = form.elements;
   const names = ['Архитектура и ТЗ','Схема и плата','Прошивка','Приложение','Корпус','Испытания','Документация для серии'];
   const sets = [[1,2,4],[1,2],[1,2,3,4],[1,2,3],[]];
   const boxes = Array.from(form.querySelectorAll('[name="works"]'));
   const money = n => n.toLocaleString('ru-RU', {maximumFractionDigits:2}) + ' ₽';
   const summary = form.querySelector('output');
-  let previous = '';
   function suggest(){
     const recommended = sets[fields.device.selectedIndex];
     boxes.forEach((b,i) => {
@@ -40,13 +42,28 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     render();
-    let notes = task.value;
-    if (previous && notes.startsWith(previous)) notes = notes.slice(previous.length).trimStart();
-    previous = summary.textContent;
-    task.value = previous + '\n\n' + notes;
-    task.dispatchEvent(new Event('input',{bubbles:true}));
+    const confirmation = inquiry.querySelector('.ok');
+    if (confirmation.getClientRects().length) {
+      confirmation.scrollIntoView({block:'center'});
+      return;
+    }
+    attachedSummary = summary.textContent;
+    attachmentText.textContent = attachedSummary;
+    attachment.hidden = false;
     document.querySelector('#contact').scrollIntoView({block:'start'});
-    document.querySelector('#f-name').focus({preventScroll:true});
+    attachment.querySelector('h3').focus({preventScroll:true});
+  });
+  attachment.querySelector('button').addEventListener('click', () => {
+    attachedSummary = '';
+    attachmentText.textContent = '';
+    attachment.hidden = true;
+    inquiry.querySelector('#f-task').focus();
+  });
+  inquiry.addEventListener('formdata', event => {
+    if (!attachedSummary) return;
+    const notes = String(event.formData.get('task') || '').trim();
+    const calculation = 'Расчёт пользователя\n' + attachedSummary;
+    event.formData.set('task', notes ? notes + '\n\n' + calculation : calculation);
   });
   suggest();
   render();
