@@ -34,6 +34,8 @@
 .finder{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:32px 0 0}.finder input{min-width:0;flex:1 1 320px;padding:15px 20px;border:1px solid var(--line);border-radius:16px;font:inherit;background:var(--bg)}.finder a,.finder button{color:var(--cyan-text);font:inherit;background:none;border:none;cursor:pointer;text-decoration:underline;padding:10px 0}.finder+.chips{margin-top:18px}.finder span{font-size:14px;color:var(--muted)}
 .reading .box a{display:block;margin-top:10px;padding:12px 14px;font-size:15px}
 .reading .box a:hover{color:var(--cyan-text)}
+.reading .rel{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+@media (max-width:600px){.reading .rel{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -129,26 +131,31 @@
     <span role="status" aria-live="polite"></span>
   </div>
   <p class="empty" id="empty">Совпадений нет. Попробуйте другое слово или сбросьте фильтры.</p>
-  <details class="reading" style="margin:28px 0 48px">
-    <summary style="cursor:pointer;color:var(--navy);font-weight:600;padding:16px 0">Тематические подборки</summary>
+
+  <nav class="reading" aria-labelledby="reading-title" style="margin:32px 0 48px">
+    <h2 class="h2s" id="reading-title">Какой вопрос вы решаете?</h2>
     <div class="rel">
-      <div class="box"><h2 style="font-size:19px">От идеи до прототипа</h2>
-        <a href="/blog/razrabotka-pribora-pod-klyuch/">Этапы разработки</a>
-        <a href="/blog/razrabotka-proshivki/">Прошивка прибора</a>
-        <a href="/blog/soft-dlya-pribora/">Выбор приложения</a>
+      <div class="box"><h3>Составляете ТЗ или готовите прототип</h3>
+        <p>Определите, какие этапы нужны проекту и что проверить на первом образце.</p>
+        <a href="/blog/razrabotka-pribora-pod-klyuch/">Этапы разработки прибора →</a>
+        <a href="/materialy/">Скачать шаблоны для проекта →</a>
       </div>
-      <div class="box"><h2 style="font-size:19px">Подготовка к испытаниям</h2>
-        <a href="/blog/tehreglamenty-na-pribory/">Выбор техрегламентов</a>
-        <a href="/blog/ems-ispytaniya-pribora/">Испытания на ЭМС</a>
-        <a href="/blog/kak-vybrat-ispytatelnuyu-laboratoriyu/">Выбор лаборатории</a>
+      <div class="box"><h3>Готовите образец к испытаниям</h3>
+        <p>Сопоставьте тип прибора, условия эксплуатации и требования к испытаниям.</p>
+        <a href="/blog/tehreglamenty-na-pribory/">Как определить техрегламенты →</a>
+        <a href="/blog/ems-ispytaniya-pribora/">Подготовка к испытаниям на ЭМС →</a>
       </div>
-      <div class="box"><h2 style="font-size:19px">Средства измерений</h2>
-        <a href="/blog/pribor-sredstvo-izmereniy-ili-net/">Как определить статус прибора</a>
-        <a href="/blog/utverzhdenie-tipa-si/">Утверждение типа</a>
-        <a href="/blog/metodika-poverki-razrabotka/">Методика поверки</a>
+      <div class="box"><h3>Разрабатываете средство измерений</h3>
+        <p>Уточните назначение прибора и подготовьте описание измерительной задачи.</p>
+        <a href="/blog/pribor-sredstvo-izmereniy-ili-net/">Статус прибора →</a>
+        <a href="/materialy/#obrazec-si">Лист подготовки образца СИ →</a>
+      </div>
+      <div class="box"><h3>Планируете локализовать электронику</h3>
+        <p>Разберитесь, какие операции выполняет разработчик, а какие подтверждает завод.</p>
+        <a href="/blog/reestr-rep-podgotovka-pribora/">Как подготовить прибор для реестра РЭП →</a>
       </div>
     </div>
-  </details>
+  </nav>
 </main>
 
 <footer>
