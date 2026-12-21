@@ -15,7 +15,13 @@
     rate_limited: 'Слишком много попыток. Попробуйте позже или позвоните: +7 985 316-91-04'
   };
 
-  function goal(name) { try { if (typeof window.ym === 'function') window.ym(COUNTER, 'reachGoal', name); } catch (e) { /* ignore */ } }
+  function goal(name) {
+    try {
+      // Другой открытый таб мог отозвать согласие, пока здесь счётчик ещё доступен.
+      var consent = JSON.parse(localStorage.getItem('cookieConsent'));
+      if (consent && consent.v === 'granted' && typeof window.ym === 'function') window.ym(COUNTER, 'reachGoal', name);
+    } catch (e) { /* при недоступном хранилище не отправляем цель */ }
+  }
 
   function fields(form) {
     var o = {};
