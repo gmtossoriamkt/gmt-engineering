@@ -94,7 +94,9 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(fields(form))
       }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok === true, code: j.error }; });
+        return r.json().catch(function () { return null; }).then(function (j) {
+          return { ok: r.ok && !!j && j.ok === true, code: j && j.error };
+        });
       }, function () { return { ok: false, code: 'network' }; }).then(function (res) {
         if (res.ok) {
           Array.prototype.forEach.call(form.children, function (el) {
