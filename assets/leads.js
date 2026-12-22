@@ -26,7 +26,7 @@
   function fields(form) {
     var o = {};
     new FormData(form).forEach(function (v, k) { if (typeof v === 'string') o[k] = v; });
-    o.page = location.href.split('#')[0];
+    o.page = location.origin + location.pathname;
     return o;
   }
 
