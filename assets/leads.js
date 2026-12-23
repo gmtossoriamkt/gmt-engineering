@@ -4,6 +4,8 @@
 (function () {
   'use strict';
   var COUNTER = 113710867;
+  // Public widget key. The matching secret belongs only in the inquiry handler.
+  var SMARTCAPTCHA_SITEKEY = 'ysc1_rAzqR4cTnaGJ8DQRrbMtXnDZbRwWkQJbGZAVrBh0ba59ad9b';
   var MAIL = 'info@gmt-engineering.ru';
   var GENERIC = 'Не удалось отправить заявку. Позвоните нам: +7 985 316-91-04 или напишите на ' + MAIL;
   var MESSAGES = {
@@ -144,7 +146,7 @@
 
   function bind(form) {
     bindContact(form);
-    var sitekey = (form.getAttribute('data-smartcaptcha-sitekey') || '').trim();
+    var sitekey = SMARTCAPTCHA_SITEKEY;
     if (sitekey) {
       var notice = document.createElement('p');
       notice.className = 'captcha-notice';
