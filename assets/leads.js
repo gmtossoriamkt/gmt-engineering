@@ -7,6 +7,9 @@
   var MAIL = 'info@gmt-engineering.ru';
   var GENERIC = 'Не удалось отправить заявку. Позвоните нам: +7 985 316-91-04 или напишите на ' + MAIL;
   var MESSAGES = {
+    invalid_form: 'Проверьте заполнение формы и попробуйте ещё раз.',
+    captcha_failed: 'Не удалось подтвердить отправку. Нажмите кнопку ещё раз или напишите на ' + MAIL,
+    captcha_unavailable: 'Проверка временно недоступна. Попробуйте ещё раз или напишите на ' + MAIL,
     no_consent_pd: 'Нужно согласие на обработку персональных данных',
     no_contact: 'Проверьте контактные данные. Если отправка не проходит, выберите звонок и укажите телефон.',
     bad_phone: 'Проверьте номер телефона',
@@ -77,10 +80,85 @@
     });
   }
 
+  var captchaLoader;
+  function captchaApi() {
+    if (window.smartCaptcha) return Promise.resolve(window.smartCaptcha);
+    if (!captchaLoader) {
+      captchaLoader = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        var timer = setTimeout(fail, 12000);
+        function cleanup() {
+          clearTimeout(timer);
+          delete window.gmtLeadCaptchaReady;
+        }
+        function fail() {
+          cleanup();
+          script.remove();
+          reject(new Error('captcha load'));
+        }
+        window.gmtLeadCaptchaReady = function () {
+          if (!window.smartCaptcha) { fail(); return; }
+          cleanup();
+          resolve(window.smartCaptcha);
+        };
+        script.src = 'https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=gmtLeadCaptchaReady';
+        script.async = true;
+        script.onerror = fail;
+        document.head.appendChild(script);
+      }).catch(function (err) { captchaLoader = null; throw err; });
+    }
+    return captchaLoader;
+  }
+
+  // Each manual attempt has a fresh widget/token; validation tokens are single-use.
+  function captchaToken(form, sitekey) {
+    return captchaApi().then(function (api) {
+      return new Promise(function (resolve, reject) {
+        var container = document.createElement('div');
+        var id;
+        var done = false;
+        var timer = setTimeout(fail, 120000);
+        function finish(token) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          try { if (id !== undefined) api.destroy(id); } catch (_) { /* remove container below */ }
+          container.remove();
+          if (typeof token === 'string' && token) resolve(token);
+          else reject(new Error('captcha incomplete'));
+        }
+        function fail() { finish(); }
+        // Outside the form so the widget cannot add a second token to FormData.
+        form.parentNode.appendChild(container);
+        try {
+          id = api.render(container, { sitekey: sitekey, invisible: true, hl: 'ru', callback: finish });
+          api.subscribe(id, 'network-error', fail);
+          api.subscribe(id, 'token-expired', fail);
+          // The vendor's success callback and challenge close can occur together.
+          api.subscribe(id, 'challenge-hidden', function () { setTimeout(fail, 0); });
+          api.execute(id);
+        } catch (_) { fail(); }
+      });
+    });
+  }
+
   function bind(form) {
     bindContact(form);
+    var sitekey = (form.getAttribute('data-smartcaptcha-sitekey') || '').trim();
+    if (sitekey) {
+      var notice = document.createElement('p');
+      notice.className = 'captcha-notice';
+      notice.textContent = 'Для проверки отправки используется Yandex SmartCaptcha.';
+      form.insertBefore(notice, form.querySelector('button[type=submit]'));
+    }
     form.addEventListener('submit', function (e) {
-      if (!window.fetch || !window.FormData) return;
+      if (!window.fetch || !window.FormData) {
+        if (sitekey) {
+          e.preventDefault();
+          showError(form, MESSAGES.captcha_unavailable);
+        }
+        return;
+      }
       e.preventDefault();
       if (form.dataset.sending === '1') return;
       form.dataset.sending = '1';
@@ -89,15 +167,21 @@
       btn.disabled = true; btn.textContent = 'Отправляем…';
       var err = form.querySelector('.form-error'); if (err) err.textContent = '';
 
-      fetch(form.action, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(fields(form))
-      }).then(function (r) {
-        return r.json().catch(function () { return null; }).then(function (j) {
-          return { ok: r.ok && !!j && j.ok === true, code: j && j.error };
-        });
-      }, function () { return { ok: false, code: 'network' }; }).then(function (res) {
+      var check = sitekey ? captchaToken(form, sitekey) : Promise.resolve(null);
+      check.then(function (token) {
+        if (sitekey && !form.reportValidity()) return { ok: false, code: 'invalid_form' };
+        var data = fields(form);
+        if (token) data['smart-token'] = token;
+        return fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        }).then(function (r) {
+          return r.json().catch(function () { return null; }).then(function (j) {
+            return { ok: r.ok && !!j && j.ok === true, code: j && j.error };
+          });
+        }).catch(function () { return { ok: false, code: 'network' }; });
+      }, function () { return { ok: false, code: 'captcha_unavailable' }; }).then(function (res) {
         if (res.ok) {
           Array.prototype.forEach.call(form.children, function (el) {
             if (!el.classList.contains('ok') && el.type !== 'hidden') el.style.display = 'none';
