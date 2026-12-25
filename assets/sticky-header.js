@@ -35,6 +35,12 @@
 
   css += '.shell.open .menu-btn svg{display:none}.shell.open .menu-btn::before{content:"×";font:400 28px/1 system-ui,sans-serif}';
 
+  // Планшеты: кнопка оценки проекта и контакты должны помещаться в шапку.
+  // На телефонах оставляем исходную CTA рядом с доступным меню, даже при прокрутке.
+  css += '@media(max-width:1023px){.topbar{gap:8px}.navpill{min-width:0;gap:8px;padding:0 14px}.navpill nav{display:none}.menu-btn{flex:0 0 44px}.contactpill{gap:8px;padding:0 8px 0 12px}.contactpill .tel{font-size:14px}.contactpill .ic{width:40px;height:40px;flex:0 0 40px}.topbar>.btn,.topbar.is-fixed>.btn{font-size:14px;padding:0 14px;min-height:56px}}' +
+    '@media(max-width:900px){.navpill .logo span{display:none}}' +
+    '@media(max-width:720px){.topbar{flex-wrap:nowrap}.navpill{padding:0 10px;min-height:56px;gap:6px}.navpill .logo{gap:8px}.topbar>.btn,.topbar.is-fixed>.btn{display:inline-flex;font-size:13px;padding:0 10px;min-height:56px}}';
+
   var style = document.createElement('style');
   style.id = 'sticky-header-style';
   style.textContent = css;
