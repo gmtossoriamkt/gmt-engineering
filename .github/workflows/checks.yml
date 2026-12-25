@@ -20,6 +20,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: check_blog
         run: node scripts/check_blog.js --render
+      - name: Check editable request context
+        run: node scripts/check_inquiry_context.js
       - name: Проверка очереди на копии сайта
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
