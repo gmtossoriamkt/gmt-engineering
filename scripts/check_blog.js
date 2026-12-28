@@ -274,6 +274,39 @@ async function render(){
       }
       await page.close();
     }
+    // Expanded blog results precede the button in DOM order. Keyboard users must land on them.
+    for(const width of [320,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      const posts=[];
+      await page.route('**/*',route=>{if(route.request().method()==='POST'){posts.push(route.request().url());return route.abort();}return route.continue();});
+      await page.goto(local+'/blog/',{waitUntil:'load'});
+      const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+      if(await decline.isVisible())await decline.click();
+      const cards=page.locator('#posts .post'), total=await cards.count();
+      const button=page.locator('#blog-more button');
+      const query=page.locator('#query');
+      const visible=page.locator('#posts .post:not([hidden])');
+      const focusedIndex=()=>page.evaluate(()=>Array.from(document.querySelectorAll('#posts .post')).indexOf(document.activeElement));
+      if(total<=5||await visible.count()!==5)err(`блог: исходная выдача неверна при ${width}px`);
+      await button.press('Enter');
+      if(await visible.count()!==total||await focusedIndex()!==5||await button.getAttribute('aria-expanded')!=='true')err(`блог: при раскрытии не сфокусирована первая новая статья при ${width}px`);
+      await page.waitForFunction(()=>{const r=document.activeElement.getBoundingClientRect();return r.top>=0&&r.top<window.innerHeight;});
+      await page.keyboard.press('Tab');
+      if(await focusedIndex()!==6)err(`блог: Tab пропускает раскрытые статьи при ${width}px`);
+      await button.press('Enter');
+      if(await visible.count()!==5||await focusedIndex()!==0||await button.getAttribute('aria-expanded')!=='false')err(`блог: сворачивание не возвращает к первой статье при ${width}px`);
+      await query.fill('zzzzzz-not-an-existing-article');
+      if(await page.locator('#posts').isVisible()||!await page.locator('#empty').isVisible()||await page.locator('#found').textContent()!=='Найдено 0')err(`блог: пустая выдача не показывает альтернативные направления при ${width}px`);
+      if(await page.evaluate(()=>document.documentElement.scrollWidth)>width)err(`блог: пустая выдача вызывает горизонтальную прокрутку при ${width}px`);
+      await page.locator('#reset-search').click();
+      if(!await page.locator('#posts').isVisible()||await page.locator('#empty').isVisible()||await visible.count()!==5||!await page.evaluate(()=>document.activeElement===document.getElementById('query')))err(`блог: сброс поиска не вернул статьи и фокус при ${width}px`);
+      await query.fill('zzzzzz-not-an-existing-article');
+      await page.locator('#empty a[href="/pribory/datchiki/"]').click();
+      await page.waitForURL(local+'/pribory/datchiki/');
+      if(!await page.locator('a[href="#contact"]').first().isVisible())err(`блог: переход от пустой выдачи не ведёт к существующему направлению при ${width}px`);
+      if(posts.length)err(`блог: навигация вызвала ${posts.length} POST при ${width}px`);
+      await page.close();
+    }
     // Glossary anchors from the commercial page and the BOM article.
     for(const width of [390,1440]){
       const page=await browser.newPage({viewport:{width,height:844}});
