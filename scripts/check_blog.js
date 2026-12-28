@@ -31,6 +31,10 @@ function exists(urlPath){const clean=urlPath.split(/[?#]/)[0].replace(/^\//,'');
 const artDates=new Map();
 for(const file of pages){
   const t=fs.readFileSync(file,'utf8'), r=rel(file), url=pageUrl(file);
+  if ((t.match(/class="skip-link" href="#main-content"/g)||[]).length!==1 ||
+      (t.match(/id="main-content"/g)||[]).length!==1 ||
+      !/<main\b[^>]*id="main-content"[^>]*tabindex="-1"/.test(t) ||
+      !/<body>\s*<a class="skip-link" href="#main-content">Перейти к содержимому<\/a>/.test(t)) err(`${r}: нет первого клавиатурного перехода к main`);
   for(const m of t.matchAll(/(?:href|content|src)="(?:https:\/\/gmt-engineering\.ru)?(\/[^"]*)"/g)) if(!exists(m[1])) err(`${r}: битая ссылка ${m[1]}`);
   if(/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(t)||/noindex/i.test(t)) err(`${r}: meta noindex`);
   const canonical=t.match(/<link rel="canonical" href="([^"]+)"/);
@@ -100,6 +104,40 @@ async function render(){
   const only=process.argv.slice(2).filter(x=>x.startsWith('/'));
   const server=http.createServer((req,res)=>{let p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(p.endsWith('/'))p+='index.html';const file=path.resolve(ROOT,`.${p}`);if(!file.startsWith(ROOT+path.sep)||!fs.existsSync(file)){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'application/octet-stream');createReadStream(file).pipe(res);});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;
-  try{browser=await chromium.launch({headless:true});for(const vp of [{width:1440,height:900},{width:390,height:844}]){const page=await browser.newPage({viewport:vp}),js=[];page.on('pageerror',e=>js.push(String(e)));for(const f of pages){const u=pageUrl(f).slice(SITE.length);if(only.length&&!only.includes(u))continue;try{const response=await page.goto(`http://127.0.0.1:${server.address().port}${u}`,{waitUntil:'load'});await page.waitForTimeout(80);const width=await page.evaluate(()=>document.documentElement.scrollWidth);if(response.status()!==200)err(`${u}: ответ ${response.status()}`);if(width>vp.width)err(`${u}: горизонтальная прокрутка при ${vp.width}px (ширина ${width})`);}catch(e){err(`${u}: ошибка рендера ${e.message}`);}}for(const e of new Set(js))err(`ошибка JS при ${vp.width}px: ${e}`);await page.close();}}catch(e){err(`render: ${e.message}`);}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+  try{browser=await chromium.launch({headless:true});for(const vp of [{width:1440,height:900},{width:390,height:844}]){const page=await browser.newPage({viewport:vp}),js=[];page.on('pageerror',e=>js.push(String(e)));for(const f of pages){const u=pageUrl(f).slice(SITE.length);if(only.length&&!only.includes(u))continue;try{const response=await page.goto(`http://127.0.0.1:${server.address().port}${u}`,{waitUntil:'load'});await page.waitForTimeout(80);const width=await page.evaluate(()=>document.documentElement.scrollWidth);if(response.status()!==200)err(`${u}: ответ ${response.status()}`);if(width>vp.width)err(`${u}: горизонтальная прокрутка при ${vp.width}px (ширина ${width})`);}catch(e){err(`${u}: ошибка рендера ${e.message}`);}}for(const e of new Set(js))err(`ошибка JS при ${vp.width}px: ${e}`);await page.close();}
+    const local=`http://127.0.0.1:${server.address().port}`;
+    const sample=['/','/otrasli/iot/','/blog/ezhegodnyj-otchet-gisp/'];
+    // Native anchor and focus work even if scripts are disabled.
+    for(const width of [320,1440]){
+      const page=await browser.newPage({viewport:{width,height:844},javaScriptEnabled:false});
+      for(const u of sample){
+        await page.goto(local+u,{waitUntil:'load'});
+        await page.keyboard.press('Tab');
+        const focused=await page.evaluate(()=>({id:document.activeElement.className,top:document.activeElement.getBoundingClientRect().top}));
+        if(focused.id!=='skip-link'||focused.top<0)err(`${u}: skip-link не первый/не виден при ${width}px без JS`);
+        await page.keyboard.press('Enter');
+        const target=await page.evaluate(()=>({id:document.activeElement.id,hash:location.hash}));
+        if(target.id!=='main-content'||target.hash!=='#main-content')err(`${u}: skip-link не переводит фокус в main при ${width}px без JS`);
+      }
+      await page.close();
+    }
+    // Compact navigation: focus first link; Escape returns to trigger; Tab away closes it.
+    for(const width of [320,390]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      for(const u of sample){
+        await page.goto(local+u,{waitUntil:'load'});
+        const btn=page.locator('.menu-btn');
+        await btn.focus();
+        await page.keyboard.press('Space');
+        if(await btn.getAttribute('aria-expanded')!=='true'||!await page.evaluate(()=>document.activeElement===document.querySelector('.mnav a[href]')))err(`${u}: фокус не в открытом меню при ${width}px`);
+        await page.keyboard.press('Escape');
+        if(await btn.getAttribute('aria-expanded')!=='false'||!await page.evaluate(()=>document.activeElement===document.querySelector('.menu-btn')))err(`${u}: Escape не возвращает фокус при ${width}px`);
+        await page.keyboard.press('Space');
+        await page.keyboard.press('Shift+Tab');
+        if(await btn.getAttribute('aria-expanded')!=='false')err(`${u}: уход фокуса не закрывает меню при ${width}px`);
+      }
+      await page.close();
+    }
+  }catch(e){err(`render: ${e.message}`);}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 (async()=>{if(process.argv.includes('--render'))await render();for(const e of errors)console.error('ОШИБКА:',e);console.log(`check_blog: страниц ${pages.length}, статей ${articles.length}, ошибок ${errors.length}`);process.exitCode=errors.length?1:0;})();

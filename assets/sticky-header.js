@@ -127,8 +127,11 @@
         shell.classList.toggle('open', open);
         menuButton.setAttribute('aria-expanded', String(open));
         menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-        if (open) positionMenu();
-        else {
+        if (open) {
+          positionMenu();
+          var first = menu.querySelector('a[href]');
+          if (first) first.focus({ preventScroll: true });
+        } else {
           Array.prototype.forEach.call(menu.querySelectorAll('details[open]'), function (d) { d.open = false; });
           if (returnFocus) menuButton.focus();
         }
@@ -145,10 +148,24 @@
       document.addEventListener('click', function (e) {
         if (shell.classList.contains('open') && !menu.contains(e.target) && !menuButton.contains(e.target)) setMenu(false, false);
       });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && shell.classList.contains('open')) setMenu(false, true);
+      document.addEventListener('focusin', function (e) {
+        if (shell.classList.contains('open') && !menu.contains(e.target) && !menuButton.contains(e.target)) setMenu(false, false);
       });
-      window.addEventListener('resize', function () { if (shell.classList.contains('open')) positionMenu(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && shell.classList.contains('open')) {
+          e.preventDefault();
+          setMenu(false, true);
+        }
+      });
+      window.addEventListener('resize', function () {
+        if (!shell.classList.contains('open')) return;
+        if (getComputedStyle(menuButton).display === 'none') {
+          var hadFocus = menu.contains(document.activeElement) || document.activeElement === menuButton;
+          setMenu(false, false);
+          var logo = bar.querySelector('.logo');
+          if (hadFocus && logo) logo.focus({ preventScroll: true });
+        } else positionMenu();
+      });
       window.addEventListener('scroll', function () { if (shell.classList.contains('open')) positionMenu(); }, { passive: true });
     }
 

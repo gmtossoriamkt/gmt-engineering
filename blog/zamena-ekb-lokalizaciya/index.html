@@ -21,14 +21,15 @@
 <link rel="preload" href="/assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261225">
+<link rel="stylesheet" href="/assets/site.css?v=20261228a11y">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Импортозамещение ЭКБ: как заменить компоненты и сохранить баллы локализации","description":"Аудит BOM, замена импортных компонентов, перепроектирование платы и проверка баллов по ПП 719. Как испытать новую ревизию до серии.","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"ru","mainEntityOfPage":"https://gmt-engineering.ru/blog/zamena-ekb-lokalizaciya/","image":"https://gmt-engineering.ru/assets/og/zamena-ekb-lokalizaciya.png","author":{"@type":"Organization","name":"Инженерная команда ГМТ Инжиниринг"},"publisher":{"@type":"Organization","name":"ГМТ Инжиниринг","legalName":"ООО «Глобальные Медицинские Технологии»","url":"https://gmt-engineering.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://gmt-engineering.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://gmt-engineering.ru/blog/"},{"@type":"ListItem","position":3,"name":"Импортозамещение ЭКБ"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Любая импортная деталь снижает баллы по ПП № 719?","acceptedAnswer":{"@type":"Answer","text":"Нет универсального правила. Сначала определите применимую позицию готового изделия и проверьте, относится ли конкретный критерий к компоненту, узлу, операции или иному условию."}},{"@type":"Question","name":"Можно ли заменить микросхему на аналог с той же распиновкой?","acceptedAnswer":{"@type":"Answer","text":"Совпадение выводов — только первая проверка. Сравните электрические и временные параметры, поведение при запуске, режимы работы и требования к прошивке; затем проверьте замену в составе прибора."}},{"@type":"Question","name":"Подходит ли компонент из дружественной страны для локализации?","acceptedAnswer":{"@type":"Answer","text":"Это зависит от конкретного критерия и подтверждающих документов. Страна поставщика не доказывает статус изготовителя или соответствие требованиям ПП № 719."}},{"@type":"Question","name":"Нужна ли новая ревизия платы при замене компонента?","acceptedAnswer":{"@type":"Answer","text":"Применяйте принятую систему управления изменениями. Спецификация и документация должны позволять однозначно установить, какая деталь установлена и при каких проверках её допустили."}},{"@type":"Question","name":"Когда проверять реестровую запись?","acceptedAnswer":{"@type":"Answer","text":"До выпуска изменённого исполнения оцените, затрагивают ли изменения сведения и применимые требования действующей записи. Не переносите номер и баллы автоматически."}},{"@type":"Question","name":"Что подготовить для предварительного аудита ЭКБ?","acceptedAnswer":{"@type":"Answer","text":"Назначение прибора, обозначения и ревизию плат, список проблемных деталей, требования к характеристикам, сведения о производстве и применимых критериях. Не передавайте конфиденциальные файлы без согласованного способа обмена."}}]}]}
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
-<script src="/assets/sticky-header.js?v=20261225" defer></script>
+<script src="/assets/sticky-header.js?v=20261228a11y" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
 <div class="shell">
   <div class="topbar">
@@ -68,7 +69,7 @@
   </div>
 </div>
 
-<main class="wrap">
+<main id="main-content" tabindex="-1" class="wrap">
   <div class="article">
     <article class="prose">
 <div class="summary"><strong>Коротко</strong> Импортозамещение электронной компонентной базы (ЭКБ) в приборе требует двух независимых проверок: технической и по критериям российского производства. Похожая по корпусу микросхема не обязательно равнозначна в схеме, а замена импортного компонента на отечественный не гарантирует дополнительного балла по ПП № 719. Начните с аудита BOM (перечня компонентов), определите затронутые цепи, операции и доказательства, затем испытайте новую ревизию на реальных сценариях. Серийный выпуск разрешают после согласования характеристик, документации и применимого статуса реестровой записи.</div>

@@ -20,12 +20,12 @@
 <link rel="preload" href="/assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261225">
+<link rel="stylesheet" href="/assets/site.css?v=20261228a11y">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Blog","name":"Блог ГМТ Инжиниринг","url":"https://gmt-engineering.ru/blog/","publisher":{"@type":"Organization","name":"ГМТ Инжиниринг","legalName":"ООО «Глобальные Медицинские Технологии»","url":"https://gmt-engineering.ru/"}}
 </script>
 <script src="/assets/cookie-consent.js" defer></script>
-<script src="/assets/sticky-header.js?v=20261225" defer></script>
+<script src="/assets/sticky-header.js?v=20261228a11y" defer></script>
 <style>
 #posts .post[hidden], .blog-more[hidden] { display:none !important }
 .blog-more { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; margin:24px 0 8px }
@@ -39,6 +39,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
 <div class="shell">
   <div class="topbar">
@@ -78,7 +79,7 @@
   </div>
 </div>
 
-<main class="wrap">
+<main id="main-content" tabindex="-1" class="wrap">
   <div class="finder"><input id="query" type="search" aria-label="Поиск по статьям" placeholder="Поиск по статьям" hidden><button type="button" id="reset-search" hidden>Сбросить</button><span id="found" role="status"></span><a href="/materialy/">Шаблоны и чек-листы ↓</a></div>
   <div class="chips" role="group" aria-label="Рубрики">
     <button type="button" data-f="all" aria-pressed="true">Все</button>
