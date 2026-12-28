@@ -27,7 +27,10 @@
 <script src="/assets/cookie-consent.js" defer></script>
 <script src="/assets/sticky-header.js?v=20261228a11y" defer></script>
 <style>
-#posts .post[hidden], .blog-more[hidden] { display:none !important }
+#posts[hidden], #posts .post[hidden], .blog-more[hidden], #empty[hidden] { display:none !important }
+#posts .post:focus-visible { outline:3px solid var(--navy); outline-offset:3px }
+#empty { display:block; margin:24px 0 40px; padding:20px; border:1px solid var(--line); border-radius:16px; background:var(--bg) }
+#empty a { display:block; color:var(--cyan-text); text-decoration:underline; padding:10px 0; overflow-wrap:anywhere }
 .blog-more { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; margin:24px 0 8px }
 .blog-more button { cursor:pointer }
 .blog-more span { color:#526578; font-size:14px }
@@ -136,7 +139,15 @@
     <button class="btn btn-cta" type="button" aria-expanded="false" aria-controls="posts">Показать все статьи</button>
     <span role="status" aria-live="polite"></span>
   </div>
-  <p class="empty" id="empty">Совпадений нет. Попробуйте другое слово или сбросьте фильтры.</p>
+  <section class="empty" id="empty" hidden aria-labelledby="empty-title">
+    <h2 class="h2s" id="empty-title">Совпадений по статьям нет</h2>
+    <p>Попробуйте другое слово или сбросьте фильтры. Если вам нужно разработать прибор, можно сразу выбрать профильное направление:</p>
+    <a href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ →</a>
+    <a href="/pribory/datchiki/">Разработка датчиков →</a>
+    <a href="/pribory/kontrollery/">Разработка контроллеров →</a>
+    <a href="/pribory/analizatory/">Разработка анализаторов →</a>
+    <a href="/#contact">Оценить проект с инженером →</a>
+  </section>
 
   <nav class="reading" aria-labelledby="reading-title" style="margin:32px 0 48px">
     <h2 class="h2s" id="reading-title">Какой вопрос вы решаете?</h2>
@@ -194,6 +205,7 @@
 (function () {
   var filters = Array.from(document.querySelectorAll('.chips button'));
   var posts = Array.from(document.querySelectorAll('#posts .post'));
+  var listing = document.getElementById('posts');
   var more = document.getElementById('blog-more');
   var button = more.querySelector('button');
   var status = more.querySelector('[role="status"]');
@@ -225,7 +237,8 @@
     button.setAttribute('aria-expanded', String(expanded));
     button.textContent = expanded ? 'Свернуть список' : 'Показать все статьи';
     status.textContent = 'Показано ' + visible + ' из ' + matching.length;
-    empty.style.display = matching.length ? 'none' : 'block';
+    listing.hidden = matching.length === 0;
+    empty.hidden = matching.length !== 0;
     return matching;
   }
   filters.forEach(function (button) {
@@ -241,8 +254,13 @@
   button.addEventListener('click', function () {
     expanded = !expanded;
     var matching = render();
-    var target = expanded ? matching[limit] : document.getElementById('posts');
-    if (target) target.scrollIntoView({ block:'start', behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // Новые карточки расположены перед кнопкой. Переносим фокус в начало показанной части,
+    // иначе следующий Tab пропустит все добавленные статьи и уйдёт в нижнюю навигацию.
+    var target = expanded ? matching[limit] : matching[0];
+    if (target) {
+      target.focus({ preventScroll:true });
+      target.scrollIntoView({ block:'start', behavior:'instant' });
+    }
   });
   render();
 })();
