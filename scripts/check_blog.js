@@ -252,6 +252,21 @@ async function render(){
       if(posts.length)err(`расчёт маршрута вызвал ${posts.length} POST при ${width}px`);
       await page.close();
     }
+    // A visitor can enter the modernization brief from either related service and reach the existing form.
+    for(const width of [390,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      for(const u of ['/uslugi/skhemotekhnika/','/uslugi/proshivki/']){
+        await page.goto(local+u,{waitUntil:'load'});
+        const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+        if(await decline.isVisible())await decline.click();
+        await page.locator('main a[href="/uslugi/dorabotka-pribora/#project-intake"]').click();
+        await page.waitForURL(local+'/uslugi/dorabotka-pribora/#project-intake');
+        await page.locator('#project-intake a[href="#contact"]').click();
+        await page.waitForURL(local+'/uslugi/dorabotka-pribora/#contact');
+        if(!await page.locator('#contact form[data-lead]').isVisible())err(`бриф доработки не ведёт к форме при ${width}px`);
+      }
+      await page.close();
+    }
   }catch(e){err(`render: ${e.message}`);}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 (async()=>{if(process.argv.includes('--render'))await render();for(const e of errors)console.error('ОШИБКА:',e);console.log(`check_blog: страниц ${pages.length}, статей ${articles.length}, ошибок ${errors.length}`);process.exitCode=errors.length?1:0;})();
