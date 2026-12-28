@@ -350,6 +350,25 @@ async function render(){
       if(posts.length)err(`блог: навигация вызвала ${posts.length} POST при ${width}px`);
       await page.close();
     }
+    // Test the recovery navigation directly; Timeweb's HTTP404 status is checked against a real missing URL after deployment.
+    for(const width of [320,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      const actions=['/','/#services','/blog/','/stoimost/#estimate','/kontakty/#contact'];
+      for(const action of actions){
+        await page.goto(local+'/404.html',{waitUntil:'load'});
+        const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+        if(await decline.isVisible())await decline.click();
+        if(await page.locator('h1').textContent()!=='Страница не найдена'||await page.locator('meta[name="robots"]').getAttribute('content')!=='noindex'||await page.evaluate(()=>document.documentElement.scrollWidth)>width)err(`404: заголовок, noindex или мобильная вёрстка неверны при ${width}px`);
+        const link=page.locator('main nav a[href="'+action+'"]');
+        await link.press('Enter');
+        await page.waitForURL(local+action);
+        if(!await page.locator('h1').isVisible())err(`404: переход к ${action} не отобразил страницу при ${width}px`);
+        if(action.includes('#')){
+          const id=action.split('#')[1];await page.locator('#'+id).waitFor({state:'visible'});
+        }
+      }
+      await page.close();
+    }
     // Compatibility brief is available from relevant services without assuming interchangeability.
     for(const width of [390,1440]){
       const page=await browser.newPage({viewport:{width,height:844}});
