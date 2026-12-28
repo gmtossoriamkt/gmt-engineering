@@ -184,6 +184,24 @@ async function render(){
       if(posts.length)err(`переход/локальная редакция калькулятора вызвали ${posts.length} POST при ${width}px`);
       await page.close();
     }
+    // All three sector briefs and the material page serve an editable, identical file on mobile/desktop.
+    const brief='assets/materialy/brief-dannye.txt';
+    for(const width of [390,1440]){
+      const page=await browser.newPage({viewport:{width,height:844},acceptDownloads:true});
+      for(const u of ['/otrasli/iot/','/otrasli/energetika-kipia/','/otrasli/agro-ekologiya/','/materialy/#brief-dannye']){
+        await page.goto(local+u,{waitUntil:'load'});
+        const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+        if(await decline.isVisible())await decline.click();
+        const link=page.locator('main a[download][href="/'+brief+'"]');
+        if(await link.count()!==1){err(`${u}: нет прямого скачивания брифа`);continue;}
+        const promise=page.waitForEvent('download');
+        await link.click();
+        const download=await promise;
+        const file=await download.path();
+        if(download.suggestedFilename()!=='brief-dannye.txt'||!file||!fs.readFileSync(file).equals(fs.readFileSync(path.join(ROOT,brief))))err(`${u}: бриф скачивается неверно при ${width}px`);
+      }
+      await page.close();
+    }
   }catch(e){err(`render: ${e.message}`);}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 (async()=>{if(process.argv.includes('--render'))await render();for(const e of errors)console.error('ОШИБКА:',e);console.log(`check_blog: страниц ${pages.length}, статей ${articles.length}, ошибок ${errors.length}`);process.exitCode=errors.length?1:0;})();
