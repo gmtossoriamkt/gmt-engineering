@@ -292,6 +292,31 @@ async function render(){
       }
       await page.close();
     }
+    // Related services point to the real project intake, with optional checklist and existing request form.
+    for(const width of [320,1440]){
+      const page=await browser.newPage({viewport:{width,height:844},acceptDownloads:true});
+      const posts=[];
+      await page.route('**/*',route=>{if(route.request().method()==='POST'){posts.push(route.request().url());return route.abort();}return route.continue();});
+      for(const [source,target] of [['/uslugi/proshivki/','/uslugi/prikladnoe-po/'],['/uslugi/skhemotekhnika/','/uslugi/korpusa-prototipy/']]){
+        await page.goto(local+source,{waitUntil:'load'});
+        const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+        if(await decline.isVisible())await decline.click();
+        await page.locator('main a[href="'+target+'#project-intake"]').click();
+        await page.waitForURL(local+target+'#project-intake');
+        if(await page.locator('#project-intake tbody tr').count()!==4||!await page.locator('#project-intake h2').isVisible())err(`${source}: входной бриф услуг не показан при ${width}px`);
+        await page.waitForFunction(()=>{const r=document.querySelector('#project-intake').getBoundingClientRect();return r.top>=-1&&r.top<window.innerHeight;});
+        const downloadable=page.waitForEvent('download');
+        await page.locator('#project-intake a[download]').click();
+        const download=await downloadable;
+        const save=await download.path();
+        if(download.suggestedFilename()!=='tz.txt'||!save||!fs.readFileSync(save).equals(fs.readFileSync(path.join(ROOT,'assets/materialy/tz.txt'))))err(`${target}: шаблон не скачивается при ${width}px`);
+        await page.locator('#project-intake a[href="#contact"]').click();
+        await page.waitForURL(local+target+'#contact');
+        if(!await page.locator('#contact form[data-lead]').isVisible()||await page.locator('#contact [name="task"]').inputValue()||await page.locator('#contact [name="consent_pd"]').isChecked())err(`${target}: переход не сохранил обычную форму при ${width}px`);
+      }
+      if(posts.length)err(`переходы брифов вызвали ${posts.length} POST при ${width}px`);
+      await page.close();
+    }
     // Expanded blog results precede the button in DOM order. Keyboard users must land on them.
     for(const width of [320,1440]){
       const page=await browser.newPage({viewport:{width,height:844}});
