@@ -178,8 +178,26 @@ async function render(){
           await page.locator('#contact [name="task"]').fill('Локальная тестовая заметка');
           await page.locator('#estimate-form button[type="submit"]').click();
           if(!await page.locator('#estimate-attachment').isVisible()||await page.locator('#contact [name="task"]').inputValue()!=='Локальная тестовая заметка')err(`${u}: ручной перенос не сохранил текст`);
-          await page.locator('#estimate-attachment button').click();
-          if(await page.locator('#estimate-attachment').isVisible())err(`${u}: не удаляется приложенный расчёт`);
+          const attachment=page.locator('#estimate-attachment'), status=attachment.locator('[data-estimate-status]'), update=attachment.locator('[data-estimate-update]');
+          const dataTask=()=>page.evaluate(()=>new FormData(document.querySelector('#contact form[data-lead]')).get('task'));
+          const hours=page.locator('#estimate-form [name="hours"]'), rate=page.locator('#estimate-form [name="rate"]');
+          const initial=await attachment.locator('[data-estimate-text]').innerText();
+          if(await update.isVisible()||await status.textContent()||!(await dataTask()).includes(initial))err(`${u}: начальный снимок имеет ложное предупреждение или не приложен`);
+          await hours.fill('120'); await rate.fill('1000');
+          if(!await update.isVisible()||!(await status.textContent()).includes('предыдущий расчёт')||await attachment.locator('[data-estimate-text]').innerText()!==initial||!(await dataTask()).includes(initial))err(`${u}: изменение расчёта незаметно или автоматически заменяет снимок`);
+          // An invalid input cannot update the attachment, and revalidating enables a deliberate update.
+          await hours.fill('-1');
+          await update.click();
+          if(await attachment.locator('[data-estimate-text]').innerText()!==initial||!await update.isVisible())err(`${u}: недопустимое значение перезаписало расчёт`);
+          await hours.fill('160');
+          await update.click();
+          const updated=await attachment.locator('[data-estimate-text]').innerText();
+          const payload=await dataTask();
+          if(updated===initial||!updated.includes('160 ч')||await update.isVisible()||await status.textContent()||!payload.startsWith('Локальная тестовая заметка')||!payload.includes(updated)||(payload.match(/Расчёт пользователя/g)||[]).length!==1)err(`${u}: явное обновление снимка или ручной текст заявки неверны`);
+          await hours.fill('170'); await hours.fill('160');
+          if(await update.isVisible()||await status.textContent())err(`${u}: возвращение к приложенным параметрам не очистило предупреждение`);
+          await attachment.locator('[data-estimate-remove]').click();
+          if(await attachment.isVisible()||await dataTask()!=='Локальная тестовая заметка')err(`${u}: не удаляется приложенный расчёт`);
         }
       }
       for(const suffix of ['', '#estimate','?device=bad#estimate','?device=iot&device=lab#estimate','?device=constructor#estimate','?device=iot']){
