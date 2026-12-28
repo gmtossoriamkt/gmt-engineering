@@ -230,6 +230,28 @@ async function render(){
       if(posts.length)err(`тематические переходы вызвали ${posts.length} POST при ${width}px`);
       await page.close();
     }
+    // After the preliminary route, reach the existing inquiry by one explicit link; no automatic submission.
+    for(const width of [390,1440]){
+      const page=await browser.newPage({viewport:{width,height:844},acceptDownloads:true});
+      const posts=[];
+      await page.route('**/*',route=>{if(route.request().method()==='POST'){posts.push(route.request().url());return route.abort();}return route.continue();});
+      await page.goto(local+'/marshrut/',{waitUntil:'load'});
+      const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+      if(await decline.isVisible())await decline.click();
+      for(const [name,val] of [['med','no'],['pwr','lv'],['si','no'],['rohs','unk'],['vol','ser']])await page.locator('#route-cfg input[name="'+name+'"][value="'+val+'"]').check();
+      if(!(await page.locator('#route-res h3').count()))err(`маршрут не показан при ${width}px`);
+      await page.locator('#route-next a[href="#contact"]').click();
+      await page.waitForURL(local+'/marshrut/#contact');
+      await page.waitForFunction(()=>{const r=document.querySelector('#contact').getBoundingClientRect();return r.top>=-1&&r.top<window.innerHeight;});
+      if(await page.locator('#contact [name="task"]').inputValue())err(`маршрут изменил поле заявки при ${width}px без согласованной темы`);
+      const promise=page.waitForEvent('download');
+      await page.locator('#route-next a[download]').click();
+      const download=await promise;
+      const file=await download.path();
+      if(download.suggestedFilename()!=='sert.txt'||!file||!fs.readFileSync(file).equals(fs.readFileSync(path.join(ROOT,'assets/materialy/sert.txt'))))err(`чек-лист маршрута не скачивается при ${width}px`);
+      if(posts.length)err(`расчёт маршрута вызвал ${posts.length} POST при ${width}px`);
+      await page.close();
+    }
   }catch(e){err(`render: ${e.message}`);}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 (async()=>{if(process.argv.includes('--render'))await render();for(const e of errors)console.error('ОШИБКА:',e);console.log(`check_blog: страниц ${pages.length}, статей ${articles.length}, ошибок ${errors.length}`);process.exitCode=errors.length?1:0;})();
