@@ -22,6 +22,18 @@
     'new-device': {
       path: '/uslugi/razrabotka-pribora/',
       topic: 'Нужно оценить разработку нового прибора под ключ.'
+    },
+    'verification-method': {
+      path: '/marshrut/',
+      topic: 'Нужно обсудить разработку методики поверки и требования к прибору.'
+    },
+    'verification-interval': {
+      path: '/marshrut/',
+      topic: 'Нужно обсудить обоснование межповерочного интервала для разрабатываемого прибора.'
+    },
+    'measurement-device': {
+      path: '/uslugi/razrabotka-pribora/',
+      topic: 'Нужно обсудить разработку измерительного прибора и требования к точности.'
     }
   };
   var values = new URLSearchParams(location.search).getAll('request');
