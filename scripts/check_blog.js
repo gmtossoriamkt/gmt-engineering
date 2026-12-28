@@ -202,6 +202,34 @@ async function render(){
       }
       await page.close();
     }
+    // Topic-specific links from articles with commercial intent.
+    const metro=[
+      ['/blog/metodika-poverki-razrabotka/','/marshrut/?request=verification-method#contact','Нужно обсудить разработку методики поверки и требования к прибору.',2],
+      ['/blog/mezhpoverochnyj-interval-si/','/marshrut/?request=verification-interval#contact','Нужно обсудить обоснование межповерочного интервала для разрабатываемого прибора.',2],
+      ['/blog/poverka-kalibrovka-raznica/','/uslugi/razrabotka-pribora/?request=measurement-device#contact','Нужно обсудить разработку измерительного прибора и требования к точности.',2]
+    ];
+    for(const width of [390,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      const posts=[];
+      await page.route('**/*',route=>{if(route.request().method()==='POST'){posts.push(route.request().url());return route.abort();}return route.continue();});
+      for(const [u,href,topic,count] of metro){
+        await page.goto(local+u,{waitUntil:'load'});
+        const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+        if(await decline.isVisible())await decline.click();
+        const links=page.locator('a[href="'+href+'"]');
+        if(await links.count()!==count){err(`${u}: количество тематических переходов изменено`);continue;}
+        // Click the in-content CTA at both mobile and desktop widths.
+        if(!await links.first().isVisible()){err(`${u}: тематический переход не виден при ${width}px`);continue;}
+        await links.first().click();
+        await page.waitForURL(local+href);
+        const task=page.locator('#contact [name="task"]');
+        if(await task.inputValue()!==topic||!(await task.getAttribute('aria-describedby')||'').includes('inquiry-context-hint'))err(`${u}: не заполнена безопасная тема при ${width}px`);
+        await task.fill('Локально отредактированная тема');
+        if(await task.inputValue()!=='Локально отредактированная тема')err(`${u}: поле темы не редактируется`);
+      }
+      if(posts.length)err(`тематические переходы вызвали ${posts.length} POST при ${width}px`);
+      await page.close();
+    }
   }catch(e){err(`render: ${e.message}`);}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 (async()=>{if(process.argv.includes('--render'))await render();for(const e of errors)console.error('ОШИБКА:',e);console.log(`check_blog: страниц ${pages.length}, статей ${articles.length}, ошибок ${errors.length}`);process.exitCode=errors.length?1:0;})();
