@@ -65,6 +65,16 @@
     const calculation = 'Расчёт пользователя\n' + attachedSummary;
     event.formData.set('task', notes ? notes + '\n\n' + calculation : calculation);
   });
+  // Только фиксированный тип из явного перехода к калькулятору: не переносим произвольный query в заявку.
+  const typeByCode = new Map([
+    ['iot', 'IoT-устройство'],
+    ['lab', 'Лабораторное оборудование'],
+    ['controller', 'Контроллер']
+  ]);
+  const typeCodes = new URLSearchParams(location.search).getAll('device');
+  if (location.hash === '#estimate' && typeCodes.length === 1 && typeByCode.has(typeCodes[0])) {
+    fields.device.value = typeByCode.get(typeCodes[0]);
+  }
   suggest();
   render();
   form.parentElement.hidden = false;
