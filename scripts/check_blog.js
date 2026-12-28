@@ -138,6 +138,52 @@ async function render(){
       }
       await page.close();
     }
+    // Estimate type is an editable, fixed context; no automatic transfer or real POST.
+    const entries=[
+      ['/otrasli/iot/','iot','IoT-устройство'],
+      ['/otrasli/laboratornoe-oborudovanie/','lab','Лабораторное оборудование'],
+      ['/otrasli/energetika-kipia/','controller','Контроллер'],
+      ['/pribory/kontrollery/','controller','Контроллер']
+    ];
+    for(const width of [390,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      const posts=[];
+      await page.route('**/*',route=>{if(route.request().method()==='POST'){posts.push(route.request().url());return route.abort();}return route.continue();});
+      for(const [u,code,label] of entries){
+        await page.goto(local+u,{waitUntil:'load'});
+        const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+        if(await decline.isVisible())await decline.click();
+        const target='/stoimost/?device='+code+'#estimate';
+        const link=page.locator('main a[href="'+target+'"]').first();
+        if(!await link.count()){err(`${u}: нет перехода к оценке ${code}`);continue;}
+        await link.click();
+        await page.waitForURL(local+target);
+        await page.locator('#estimate').waitFor({state:'visible'});
+        const selected=await page.locator('#estimate-form [name="device"]').inputValue();
+        const summary=await page.locator('#estimate-form output').innerText();
+        if(selected!==label||!summary.startsWith(label+' · '))err(`${u}: не выбран тип ${code} при ${width}px`);
+        if(await page.locator('#estimate-attachment').isVisible()||await page.locator('#contact [name="task"]').inputValue())err(`${u}: расчёт перенесён без явного действия`);
+        const manual=label==='Контроллер'?'IoT-устройство':'Контроллер';
+        await page.locator('#estimate-form [name="device"]').selectOption({label:manual});
+        if(!(await page.locator('#estimate-form output').innerText()).startsWith(manual+' · '))err(`${u}: тип нельзя изменить вручную`);
+        // One local transfer/removal test at each width. The actual lead form is never submitted.
+        if(code==='iot'){
+          await page.locator('#contact [name="task"]').fill('Локальная тестовая заметка');
+          await page.locator('#estimate-form button[type="submit"]').click();
+          if(!await page.locator('#estimate-attachment').isVisible()||await page.locator('#contact [name="task"]').inputValue()!=='Локальная тестовая заметка')err(`${u}: ручной перенос не сохранил текст`);
+          await page.locator('#estimate-attachment button').click();
+          if(await page.locator('#estimate-attachment').isVisible())err(`${u}: не удаляется приложенный расчёт`);
+        }
+      }
+      for(const suffix of ['', '#estimate','?device=bad#estimate','?device=iot&device=lab#estimate','?device=constructor#estimate','?device=iot']){
+        await page.goto(local+'/stoimost/'+suffix,{waitUntil:'load'});
+        await page.locator('#estimate').waitFor({state:'visible'});
+        if(await page.locator('#estimate-form [name="device"]').inputValue()!=='Измерительный прибор')err(`неверный default для ${suffix||'plain'} при ${width}px`);
+        if(await page.locator('#estimate-attachment').isVisible())err(`неожиданное приложение расчёта ${suffix}`);
+      }
+      if(posts.length)err(`переход/локальная редакция калькулятора вызвали ${posts.length} POST при ${width}px`);
+      await page.close();
+    }
   }catch(e){err(`render: ${e.message}`);}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 (async()=>{if(process.argv.includes('--render'))await render();for(const e of errors)console.error('ОШИБКА:',e);console.log(`check_blog: страниц ${pages.length}, статей ${articles.length}, ошибок ${errors.length}`);process.exitCode=errors.length?1:0;})();
