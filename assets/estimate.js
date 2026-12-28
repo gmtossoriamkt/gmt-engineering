@@ -4,6 +4,9 @@
   const attachment = document.querySelector('#estimate-attachment');
   if (!form || !inquiry || !attachment) return;
   const attachmentText = attachment.querySelector('[data-estimate-text]');
+  const attachmentStatus = attachment.querySelector('[data-estimate-status]');
+  const updateAttachment = attachment.querySelector('[data-estimate-update]');
+  const removeAttachment = attachment.querySelector('[data-estimate-remove]') || attachment.querySelector('button');
   let attachedSummary = '';
   const fields = form.elements;
   const names = ['Архитектура и ТЗ','Схема и плата','Прошивка','Приложение','Корпус','Испытания','Документация для серии'];
@@ -33,14 +36,22 @@
       if(amount>1 && fields.batch.validity.valid) lines.push('Доля разработки на единицу — ' + money(total/amount) + '.');
     } else if (fields.rate.value || fields.hours.value) lines.push('Для расчёта нужны и часы, и ставка.');
     summary.textContent = lines.join('\n');
+    reflectAttachment();
+  }
+  // Снимок остаётся приложенным до явного действия пользователя; устаревание не должно быть скрытым.
+  function reflectAttachment(){
+    if (!attachmentStatus || !updateAttachment) return; // old cached page markup
+    const changed = Boolean(attachedSummary) && (attachedSummary !== summary.textContent || form.matches(':invalid'));
+    const warning = changed ? 'Параметры калькулятора изменились. В заявке пока предыдущий расчёт. Обновите его или оставьте прежнюю версию.' : '';
+    if (attachmentStatus.textContent !== warning) attachmentStatus.textContent = warning;
+    updateAttachment.hidden = !changed;
   }
   form.addEventListener('input', e => {
     if (['device','stage'].includes(e.target.name)) suggest();
     if (e.target.name==='batch' && fields.batch.valueAsNumber>1) boxes[6].checked = true;
     render();
   });
-  form.addEventListener('submit', e => {
-    e.preventDefault();
+  function attachCalculation(){
     render();
     const confirmation = inquiry.querySelector('.ok');
     if (confirmation.getClientRects().length) {
@@ -50,13 +61,23 @@
     attachedSummary = summary.textContent;
     attachmentText.textContent = attachedSummary;
     attachment.hidden = false;
+    reflectAttachment();
     document.querySelector('#contact').scrollIntoView({block:'start'});
     attachment.querySelector('h3').focus({preventScroll:true});
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    attachCalculation();
   });
-  attachment.querySelector('button').addEventListener('click', () => {
+  if (updateAttachment) updateAttachment.addEventListener('click', () => {
+    if (!form.reportValidity()) return;
+    attachCalculation();
+  });
+  removeAttachment.addEventListener('click', () => {
     attachedSummary = '';
     attachmentText.textContent = '';
     attachment.hidden = true;
+    reflectAttachment();
     inquiry.querySelector('#f-task').focus();
   });
   inquiry.addEventListener('formdata', event => {
