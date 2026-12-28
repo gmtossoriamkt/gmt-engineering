@@ -350,6 +350,34 @@ async function render(){
       if(posts.length)err(`блог: навигация вызвала ${posts.length} POST при ${width}px`);
       await page.close();
     }
+    // Compatibility brief is available from relevant services without assuming interchangeability.
+    for(const width of [390,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      const posts=[];
+      await page.route('**/*',route=>{if(route.request().method()==='POST'){posts.push(route.request().url());return route.abort();}return route.continue();});
+      for(const source of ['/pribory/datchiki/','/uslugi/dorabotka-pribora/']){
+        await page.goto(local+source,{waitUntil:'load'});
+        const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+        if(await decline.isVisible())await decline.click();
+        await page.locator('main a[href="/otrasli/promyshlennost/#compatibility-brief"]').click();
+        await page.waitForURL(local+'/otrasli/promyshlennost/#compatibility-brief');
+        const brief=page.locator('#compatibility-brief');
+        if(await brief.locator('tbody tr').count()!==4||!await brief.locator('h2').isVisible())err(`${source}: бриф замены не показан при ${width}px`);
+        await page.waitForFunction(()=>{const r=document.querySelector('#compatibility-brief').getBoundingClientRect();return r.top>=-1&&r.top<window.innerHeight;});
+        const faqOk=await page.evaluate(()=>{
+          const details=Array.from(document.querySelectorAll('.faq details')).find(x=>x.querySelector('summary').textContent==='Можно заменить импортное устройство своим?');
+          const graph=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+          const entry=graph.find(x=>x['@type']==='FAQPage').mainEntity.find(x=>x.name===details.querySelector('summary').textContent);
+          return details.querySelector('p').textContent===entry.acceptedAnswer.text&&entry.acceptedAnswer.text.includes('Допустимость установки без изменений зависит');
+        });
+        if(!faqOk)err(`промышленность: FAQ о замене не соответствует JSON-LD при ${width}px`);
+        await brief.locator('a[href="#contact"]').click();
+        await page.waitForURL(local+'/otrasli/promyshlennost/#contact');
+        if(!await page.locator('#contact form[data-lead]').isVisible()||await page.locator('#contact [name="task"]').inputValue()||await page.locator('#contact [name="consent_pd"]').isChecked())err(`промышленность: форма недоступна или заполнена без действия при ${width}px`);
+      }
+      if(posts.length)err(`бриф замены вызвал ${posts.length} POST при ${width}px`);
+      await page.close();
+    }
     // Glossary anchors from the commercial page and the BOM article.
     for(const width of [390,1440]){
       const page=await browser.newPage({viewport:{width,height:844}});
