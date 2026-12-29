@@ -472,6 +472,41 @@ async function render(){
       await page.close();
     }
 
+    // Download materials remain available and next-step routes point to the existing service/brief.
+    for(const width of [320,1440]){
+      const page=await browser.newPage({viewport:{width,height:844},acceptDownloads:true});
+      const posts=[];
+      await page.route('**/*',route=>{if(route.request().method()==='POST'){posts.push(route.request().url());return route.abort();}return route.continue();});
+      const source='/materialy/';
+      await page.goto(local+source,{waitUntil:'load'});
+      const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+      if(await decline.isVisible())await decline.click();
+      for(const name of ['tz.txt','sert.txt','seriya.txt','firmware.txt']){
+        const asset='/assets/materialy/'+name;
+        const [download]=await Promise.all([page.waitForEvent('download'),page.locator('main a[download][href="'+asset+'"]').click()]);
+        if(download.suggestedFilename()!==name||!fs.readFileSync(await download.path()).equals(fs.readFileSync(path.join(ROOT,asset))))err('materialy: download mismatch '+asset+' at '+width+'px');
+      }
+      for(const [href,target] of [
+        ['/uslugi/razrabotka-pribora/#project-brief','#project-brief'],
+        ['/uslugi/proshivki/?request=firmware#contact','#contact form[data-lead]'],
+        ['/uslugi/dorabotka-pribora/#project-intake','#project-intake'],
+        ['/marshrut/','main'],
+        ['#obrazec-si','#obrazec-si'],
+        ['#brief-dannye','#brief-dannye']
+      ]){
+        await page.goto(local+source,{waitUntil:'load'});
+        await page.locator('#next-steps a[href="'+href+'"]').click();
+        await page.waitForURL(local+(href.startsWith('#')?source+href:href));
+        if(!await page.locator(target).isVisible())err('materialy: target absent '+href+' at '+width+'px');
+        if(href.includes('request=firmware')){
+          const form=page.locator('#contact form[data-lead]');
+          if(await form.locator('[name="task"]').inputValue()!=='Нужно оценить разработку или доработку прошивки прибора.'||await form.locator('[name="consent_pd"]').isChecked())err('materialy: firmware route context wrong at '+width+'px');
+        }
+      }
+      if(posts.length)err('materialy: '+posts.length+' unintended POST at '+width+'px');
+      await page.close();
+    }
+
     // Glossary search indexes only existing terms; all definitions are present without JavaScript.
     for(const width of [320,1440]){
       const page=await browser.newPage({viewport:{width,height:844}});
