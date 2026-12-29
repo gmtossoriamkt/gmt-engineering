@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разработка ПО для лабораторных приборов на заказ — ГМТ</title>
+<meta name="description" content="ПО для лабораторных приборов на заказ: интерфейс оператора, журнал измерений, выгрузка результатов и обмен данными по согласованному протоколу.">
+<link rel="canonical" href="https://gmt-engineering.ru/uslugi/po-dlya-laboratornyh-priborov/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Разработка ПО для лабораторных приборов на заказ — ГМТ">
+<meta property="og:description" content="ПО для лабораторных приборов на заказ: интерфейс оператора, журнал измерений, выгрузка результатов и обмен данными по согласованному протоколу.">
+<meta property="og:url" content="https://gmt-engineering.ru/uslugi/po-dlya-laboratornyh-priborov/">
+<meta property="og:image" content="https://gmt-engineering.ru/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="ГМТ Инжиниринг">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102B3F">
+<link rel="preload" href="/assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261228a11y">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Разработка ПО для лабораторных приборов на заказ","serviceType":"Разработка прикладного ПО для гражданских лабораторных приборов","description":"ПО для лабораторных приборов на заказ: интерфейс оператора, журнал измерений, выгрузка результатов и обмен данными по согласованному протоколу.","url":"https://gmt-engineering.ru/uslugi/po-dlya-laboratornyh-priborov/","areaServed":"RU","provider":{"@type":"Organization","@id":"https://gmt-engineering.ru/#organization","name":"ГМТ Инжиниринг","legalName":"ООО «Глобальные Медицинские Технологии»","url":"https://gmt-engineering.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://gmt-engineering.ru/"},{"@type":"ListItem","position":2,"name":"Прикладное ПО","item":"https://gmt-engineering.ru/uslugi/prikladnoe-po/"},{"@type":"ListItem","position":3,"name":"ПО для лабораторных приборов","item":"https://gmt-engineering.ru/uslugi/po-dlya-laboratornyh-priborov/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Можно заказать программу для уже работающего лабораторного прибора?","acceptedAnswer":{"@type":"Answer","text":"Да, при наличии согласованного доступа к прибору, его документации и поддерживаемому интерфейсу. Сначала оцениваем протокол, версии устройства и возможность совместной проверки."}},{"@type":"Question","name":"Можно ли интегрировать прибор с действующей лабораторной системой?","acceptedAnswer":{"@type":"Answer","text":"Возможность зависит от интерфейсов обеих систем, их документации и прав на подключение. В ТЗ согласуем направление обмена, поля и условия приёмки. Универсальной совместимости со всеми LIMS не обещаем."}},{"@type":"Question","name":"Нужен ли обязательно сервер или облако?","acceptedAnswer":{"@type":"Answer","text":"Нет. Для одиночного прибора часто достаточно локальной программы на ПК, если нужные сценарии доступны через его интерфейс. Серверную часть обсуждаем, когда требуется общий архив или доступ с нескольких рабочих мест."}},{"@type":"Question","name":"Что если прибор сохраняет результаты в старой программе?","acceptedAnswer":{"@type":"Answer","text":"Начнём с согласованного примера выгрузки, версии программы и описания нужных функций. Возможность переноса архива или замены приложения зависит от формата данных и доступных интерфейсов."}},{"@type":"Question","name":"От чего зависят сроки и стоимость?","acceptedAnswer":{"@type":"Answer","text":"От доступности протокола и образца прибора, количества моделей, экранов и отчётов, необходимости интеграции и объёма проверок. Смету и график согласуем после оценки задачи."}},{"@type":"Question","name":"Что получу по окончании разработки?","acceptedAnswer":{"@type":"Answer","text":"Состав результата закрепляем в договоре: рабочая версия программы или сборка, исходный код, описание обмена, инструкции и результаты согласованных проверок. При необходимости отдельно определяем условия поддержки."}}]}]}
+</script>
+<script src="/assets/cookie-consent.js" defer></script>
+<script src="/assets/sticky-header.js?v=20261228a11y" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="navpill">
+      <a class="logo" href="/" aria-label="ГМТ Инжиниринг — на главную"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <nav aria-label="Основное меню"><ul>
+        <li><a href="/#services">Направления</a></li>
+        <li><a href="/#industries">Отрасли</a></li>
+        <li><a href="/#steps">Этапы работы</a></li>
+        <li><a href="/blog/">Блог</a></li>
+        <li><a href="/kontakty/">Контакты</a></li>
+      </ul></nav>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="contactpill">
+      <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
+      <a class="ic ic-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" title="Написать в MAX"><img src="/assets/max.png" width="26" height="26" alt=""></a>
+      <a class="ic" href="mailto:info@gmt-engineering.ru" aria-label="Написать на почту" title="info@gmt-engineering.ru">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+    <a class="btn btn-cta" href="/uslugi/prikladnoe-po/#contact">Оценить проект</a>
+  </div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li><li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/materialy/">Материалы</a></li></ul></details>
+    </div>
+  </nav>
+  <div class="pagehead">
+    <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a><span aria-hidden="true">/</span><span>ПО для лабораторных приборов</span></nav>
+    <h1>Разработка ПО для лабораторных приборов на заказ</h1>
+    <p class="lead">Программа для оператора прибора, сбор и регистрация результатов измерений, отчёты и обмен данными. Для нового или существующего гражданского лабораторного оборудования по согласованному ТЗ.</p>
+    <div class="acts"><a class="btn btn-cta" href="/uslugi/prikladnoe-po/#contact">Оценить проект</a><a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></div>
+  </div>
+</div>
+
+<main id="main-content" tabindex="-1" class="wrap page">
+  <section class="sec">
+    <div class="summary"><strong>Для кого</strong>Для производителей гражданского лабораторного оборудования и лабораторий, где нужно согласованное прикладное ПО к собственному или уже установленному прибору. Начинаем с задач оператора, доступного интерфейса и примера результата. Это индивидуальная разработка программы к прибору, а не продажа готовой LIMS или всей системы автоматизации лаборатории.</div>
+  </section>
+  <section class="sec" id="tasks">
+    <h2 class="h2s">Какие задачи решает программа к лабораторному прибору</h2>
+    <div class="cards">
+      <div class="card"><span class="n">01</span><h3>Рабочее место оператора</h3><p>Настольное приложение: отображение режима, согласованные настройки, просмотр состояния и доступных функций прибора.</p></div>
+      <div class="card"><span class="n">02</span><h3>Сбор результатов измерений</h3><p>Журнал показаний, привязка результата к образцу или серии, время и статус записи в соответствии с согласованным форматом.</p></div>
+      <div class="card"><span class="n">03</span><h3>Отчёт и выгрузка</h3><p>Отображение результатов, согласованные расчёты и экспорт в формат, который требуется вашей лаборатории или системе учёта.</p></div>
+      <div class="card"><span class="n">04</span><h3>Интеграция и модернизация</h3><p>Обмен данными с информационной системой заказчика, перенос нужных функций прежней программы при наличии документации и прав на подключение.</p></div>
+    </div>
+    <p class="note">Программа работает в пределах функций, доступных через согласованный интерфейс прибора. Если требуется менять электронный узел или встроенное ПО, это отдельный этап: <a href="/otrasli/laboratornoe-oborudovanie/">разработка электроники лабораторного оборудования</a>.</p>
+  </section>
+  <section class="sec" id="scope">
+    <h2 class="h2s">Новый прибор, действующая программа или интеграция: с чего начать</h2>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Ситуация</th><th scope="col">Что нужно для оценки</th><th scope="col">Какой результат согласуем</th></tr></thead>
+      <tbody>
+        <tr><td>Прибор готов, нужна программа на ПК</td><td>Модель, версия, доступные интерфейсы и перечень задач оператора</td><td>Рабочая программа с проверенными согласованными сценариями</td></tr>
+        <tr><td>Старая программа неудобна или перестала поддерживаться</td><td>Описание функций, доступные исходные материалы и пример обезличенного архива</td><td>Перечень переносимых функций, новая версия или самостоятельное приложение</td></tr>
+        <tr><td>Результаты нужно передавать в систему лаборатории</td><td>Документация доступных интерфейсов, состав полей и правила приёмки записи</td><td>Согласованный обмен, журнал и проверяемая выгрузка</td></tr>
+        <tr><td>Лабораторный прибор ещё проектируется</td><td>Назначение прибора, режимы работы, макет отчёта и условия эксплуатации</td><td>Согласованные границы между приложением, встроенным ПО и электроникой</td></tr>
+      </tbody>
+    </table></div>
+    <p class="subs">Состав работ зависит от исходных материалов. Если требуется только локальная программа, нет необходимости заранее заказывать облачную платформу, мобильное приложение или замену платы.</p>
+  </section>
+  <section class="sec" id="example">
+    <h2 class="h2s">Условный пример: журнал результатов контрольных измерений</h2>
+    <p>Предположим, сотрудник исследовательской лаборатории работает с измерительным прибором и вручную переносит показания в таблицу. Нужна программа, которая покажет доступное значение, сохранит его вместе с условным номером образца, датой, единицей измерения и статусом, а затем сформирует согласованный файл. При проверке сравнивают показания прибора с записью в журнале и выгрузкой. Незавершённые и недоступные записи должны быть различимы.</p>
+    <p>Единицы и обозначения согласуем по документации прибора и правилам <a href="https://www.bipm.org/en/publications/si-brochure">Международной системы единиц (BIPM, SI Brochure)</a>. Если прибор действительно поддерживает OPC UA, модель <a href="https://reference.opcfoundation.org/specs/OPC-10000-4/7.11.1">DataValue в спецификации OPC Foundation</a> служит одним из примеров различения показания, статуса и времени его источника. Другие интерфейсы оцениваем по их собственной документации: это не гарантия совместимости с конкретной моделью.</p>
+    <p class="note">Пример условный, не описание выполненного проекта, характеристик прибора или методики измерений. Программа регистрации не заменяет метрологические проверки и не подтверждает точность прибора сама по себе.</p>
+  </section>
+  <section class="sec" id="brief">
+    <h2 class="h2s">Что подготовить для оценки стоимости и сроков</h2>
+    <div class="split">
+      <div class="box"><h3>Вводные для первого разговора</h3><ul><li>Назначение прибора и модель, если уже есть оборудование</li><li>Какие действия выполняет оператор и какой результат должен увидеть</li><li>Как сейчас получаете и сохраняете данные</li><li>Нужные отчёты, формат выгрузки и система, в которую должны попадать результаты</li><li>Нужна ли замена существующей программы, перенос архива или разработка с нуля</li></ul></div>
+      <div class="box"><h3>Что согласуем на оценке</h3><ul><li>Границы работы: приложение, обмен, хранение и поддержка</li><li>Доступность документации и образца для проверки</li><li>Перечень функций и понятные критерии приёмки</li><li>Состав результата, этапы и ограничения сметы</li></ul></div>
+    </div>
+    <p class="note">До согласования NDA не отправляйте закрытые исходники, конфиденциальные журналы и реальные персональные данные. Для первичной оценки достаточно обезличенного примера. При необходимости заполните <a href="/assets/materialy/tz.txt" download>редактируемый шаблон ТЗ (TXT)</a>.</p>
+    <div class="acts"><a class="btn btn-cta" href="/uslugi/prikladnoe-po/#contact">Обсудить разработку ПО</a><a class="btn btn-navy" href="/uslugi/prikladnoe-po/#project-intake">Подробнее о составе ТЗ</a></div>
+  </section>
+  <section class="sec" id="faq">
+    <h2 class="h2s">Частые вопросы о ПО для лабораторных приборов</h2>
+    <div class="faq">
+      <details><summary>Можно заказать программу для уже работающего лабораторного прибора?</summary><p>Да, при наличии согласованного доступа к прибору, его документации и поддерживаемому интерфейсу. Сначала оцениваем протокол, версии устройства и возможность совместной проверки.</p></details>
+      <details><summary>Можно ли интегрировать прибор с действующей лабораторной системой?</summary><p>Возможность зависит от интерфейсов обеих систем, их документации и прав на подключение. В ТЗ согласуем направление обмена, поля и условия приёмки. Универсальной совместимости со всеми LIMS не обещаем.</p></details>
+      <details><summary>Нужен ли обязательно сервер или облако?</summary><p>Нет. Для одиночного прибора часто достаточно локальной программы на ПК, если нужные сценарии доступны через его интерфейс. Серверную часть обсуждаем, когда требуется общий архив или доступ с нескольких рабочих мест.</p></details>
+      <details><summary>Что если прибор сохраняет результаты в старой программе?</summary><p>Начнём с согласованного примера выгрузки, версии программы и описания нужных функций. Возможность переноса архива или замены приложения зависит от формата данных и доступных интерфейсов.</p></details>
+      <details><summary>От чего зависят сроки и стоимость?</summary><p>От доступности протокола и образца прибора, количества моделей, экранов и отчётов, необходимости интеграции и объёма проверок. Смету и график согласуем после оценки задачи.</p></details>
+      <details><summary>Что получу по окончании разработки?</summary><p>Состав результата закрепляем в договоре: рабочая версия программы или сборка, исходный код, описание обмена, инструкции и результаты согласованных проверок. При необходимости отдельно определяем условия поддержки.</p></details>
+    </div>
+  </section>
+  <section class="sec" id="related"><h2 class="h2s">Подготовка смежных этапов</h2>
+    <div class="rel"><a href="/uslugi/prikladnoe-po/">Прикладное ПО для приборов<span>Общий состав работ: архитектура, приложение и обмен</span></a><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование<span>Электроника, прошивка и проверка опытного образца</span></a><a href="/blog/soft-dlya-pribora/">Как выбрать ПО к прибору<span>Сравнение видов приложения и вопросы к ТЗ</span></a></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:420px;display:flex;flex-direction:column;gap:14px">
+      <a class="logo" href="/"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <span>Разработка приборов и электроники под ключ</span>
+      <span>ООО «Глобальные Медицинские Технологии»<br>ОГРН 1247700287834 · ИНН 9710131540</span>
+    </div>
+    <nav aria-label="Услуги"><ul>
+      <li><a href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и печатные платы</a></li><li><a href="/uslugi/proshivki/">Разработка прошивок</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО к прибору</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li>
+    <li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></nav>
+    <nav aria-label="Направления"><ul>
+      <li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li>
+    <li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li></ul></nav>
+    <nav aria-label="Меню в подвале"><ul>
+      <li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
+    <li><a href="/materialy/">Материалы</a></li></ul></nav>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <a href="tel:+79853169104" style="color:#fff;font-weight:600;font-size:17px">+7 985 316-91-04</a>
+      <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">MAX: написать</a>
+      <a href="mailto:info@gmt-engineering.ru">info@gmt-engineering.ru</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Настройки cookie</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.shell').classList.remove('open')})});
+</script>
+</body>
+</html>
