@@ -507,6 +507,33 @@ async function render(){
       await page.close();
     }
 
+    // Updated personal-data explanations in two FAQs must match their visible answers and source links.
+    for(const width of [390,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      const refs=[
+        ['/blog/faq-po-razrabotke-po-k-priboram/','Где хранить данные, если ПО обрабатывает персональные данные?'],
+        ['/uslugi/prikladnoe-po/','Как вы защищаете данные, которые собирает прибор?']
+      ];
+      for(const [route,question] of refs){
+        await page.goto(local+route,{waitUntil:'load'});
+        const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+        if(await decline.isVisible())await decline.click();
+        const summary=page.locator('summary').filter({hasText:question});
+        if(await summary.count()!==1)err(route+': FAQ question missing at '+width+'px');
+        await summary.click();
+        const ok=await summary.evaluate((el,url)=>{
+          const answer=el.parentElement.querySelector('p'), link=answer.querySelector('a');
+          const graphs=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(node=>{const g=JSON.parse(node.textContent);return g['@graph']||[g]});
+          const q=graphs.find(g=>g['@type']==='FAQPage').mainEntity.find(q=>q.name===el.textContent);
+          return answer.getBoundingClientRect().height>0&&answer.textContent===q.acceptedAnswer.text&&link?.getAttribute('href')===url&&answer.textContent.includes('ч. 5 ст. 18')&&answer.textContent.toLowerCase().includes('исключения');
+        },"https://www8.minobrnauki.gov.ru/open_ministry/gossluzhba/entry/files/%D0%A4%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%20%D0%BE%D1%82%2027.07.2006%20N%20152-%D0%A4%D0%97%20%28%D1%80%D0%B5%D0%B4.%20%D0%BE%D1%82%2024.06.2025.pdf#page=29");
+        if(!ok)err(route+': revised source or FAQ schema mismatch at '+width+'px');
+      }
+      await page.goto(local+'/blog/soft-dlya-pribora/',{waitUntil:'load'});
+      if(await page.locator('article a[href="'+"https://www8.minobrnauki.gov.ru/open_ministry/gossluzhba/entry/files/%D0%A4%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%20%D0%BE%D1%82%2027.07.2006%20N%20152-%D0%A4%D0%97%20%28%D1%80%D0%B5%D0%B4.%20%D0%BE%D1%82%2024.06.2025.pdf#page=29"+'"]').count()!==1)err('soft-dlya-pribora: current article 18 source missing');
+      await page.close();
+    }
+
     // Glossary search indexes only existing terms; all definitions are present without JavaScript.
     for(const width of [320,1440]){
       const page=await browser.newPage({viewport:{width,height:844}});
