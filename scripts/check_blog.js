@@ -53,10 +53,18 @@ for(const file of pages){
     const web=graphs.filter(g=>g['@type']==='WebSite'), org=graphs.find(g=>g['@type']==='Organization');
     if(web.length!==1||web[0].name!=='ГМТ Инжиниринг'||web[0].url!==SITE+'/'||web[0]['@id']!==SITE+'/#website'||web[0].publisher?.['@id']!==orgId||org?.['@id']!==orgId)err('index.html: WebSite не связан с существующей Organization');
   }
-  const civilianServices=["uslugi/razrabotka-pribora/index.html","uslugi/skhemotekhnika/index.html","uslugi/proshivki/index.html","uslugi/prikladnoe-po/index.html","uslugi/korpusa-prototipy/index.html","uslugi/dorabotka-pribora/index.html","otrasli/medicinskie-pribory/index.html","otrasli/promyshlennost/index.html","otrasli/laboratornoe-oborudovanie/index.html","otrasli/energetika-kipia/index.html","otrasli/iot/index.html","otrasli/agro-ekologiya/index.html","pribory/datchiki/index.html","pribory/kontrollery/index.html","pribory/analizatory/index.html"];
+  const civilianServices=["uslugi/razrabotka-pribora/index.html","uslugi/skhemotekhnika/index.html","uslugi/proshivki/index.html","uslugi/prikladnoe-po/index.html","uslugi/po-dlya-laboratornyh-priborov/index.html","uslugi/korpusa-prototipy/index.html","uslugi/dorabotka-pribora/index.html","otrasli/medicinskie-pribory/index.html","otrasli/promyshlennost/index.html","otrasli/laboratornoe-oborudovanie/index.html","otrasli/energetika-kipia/index.html","otrasli/iot/index.html","otrasli/agro-ekologiya/index.html","pribory/datchiki/index.html","pribory/kontrollery/index.html","pribory/analizatory/index.html"];
   if(civilianServices.includes(r)){
     const provider=graphs.find(g=>g['@type']==='Service')?.provider;
     if(provider?.['@type']!=='Organization'||provider?.['@id']!==orgId||provider?.url!==SITE+'/'||provider?.name!=='ГМТ Инжиниринг')err(r+': Service не ссылается на общую организацию');
+  }
+  if(r==='uslugi/po-dlya-laboratornyh-priborov/index.html'){
+    const h1=plain(t.match(/<h1>([\s\S]*?)<\/h1>/)?.[1]||''),service=graphs.find(g=>g['@type']==='Service');
+    const title=plain(t.match(/<title>([\s\S]*?)<\/title>/)?.[1]||''),desc=decode(t.match(/<meta name="description" content="([^"]*)"/)?.[1]||'');
+    if(service?.name!==h1||service?.url!==url||!title||title.length>60||!desc||desc.length>155||/<form\b/i.test(t)||t.includes('/otrasli/spetstehnika/'))err(r+': invalid civilian software landing metadata or duplicate form');
+    const actual=[...t.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map(m=>[plain(m[1]),plain(m[2])]);
+    const structured=graphs.find(g=>g['@type']==='FAQPage')?.mainEntity?.map(q=>[q.name,q.acceptedAnswer.text])||[];
+    if(actual.length!==6||JSON.stringify(actual)!==JSON.stringify(structured))err(r+': visible FAQ and FAQPage answers mismatch');
   }
   for(const g of graphs.filter(g=>g['@type']==='DefinedTermSet')){
     const visible=[...t.matchAll(/<div class="term" id="([^"]+)">\s*<dt>([\s\S]*?)<\/dt>/g)].map(m=>url+'#'+m[1]+' '+plain(m[2])).sort();
@@ -608,6 +616,35 @@ async function render(){
       }
       if(posts.length)err('certification guides sent '+posts.length+' POST at '+width+'px');
       await page.close();
+    }
+
+    // A specific civilian lab software landing is discoverable via three contextual links and reuses the existing form.
+    for(const width of [320,390,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      const posts=[];
+      await page.route('**/*',route=>{if(route.request().method()==='POST'){posts.push(route.request().url());return route.abort();}return route.continue();});
+      const landing='/uslugi/po-dlya-laboratornyh-priborov/',contact='/uslugi/prikladnoe-po/#contact';
+      for(const source of ['/uslugi/prikladnoe-po/','/otrasli/laboratornoe-oborudovanie/','/blog/soft-dlya-pribora/']){
+        await page.goto(local+source,{waitUntil:'load'});
+        const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+        if(await decline.isVisible())await decline.click();
+        const link=page.locator('main a[href="'+landing+'"]');
+        if(await link.count()!==1)err(source+': discoverable link to lab software missing');
+        await link.click();await page.waitForURL(local+landing);
+        if(await page.locator('h1').textContent()!=='Разработка ПО для лабораторных приборов на заказ'||await page.locator('form').count()||await page.evaluate(()=>document.documentElement.scrollWidth)>width)err(landing+': rendering or form duplication at '+width+'px');
+        await page.locator('main a.btn.btn-cta[href="'+contact+'"]').click();await page.waitForURL(local+contact);
+        const form=page.locator('#contact form[data-lead]');
+        if(!await form.isVisible()||await form.locator('[name="task"]').inputValue()||await form.locator('[name="consent_pd"]').isChecked())err(landing+': existing form unavailable or prefilled at '+width+'px');
+      }
+      await page.goto(local+landing,{waitUntil:'load'});
+      await page.locator('.topbar a.btn.btn-cta[href="'+contact+'"]').click();await page.waitForURL(local+contact);
+      if(!await page.locator('#contact form[data-lead]').isVisible()||posts.length)err(landing+': header CTA or unintended POST at '+width+'px');
+      await page.close();
+      const basic=await browser.newPage({viewport:{width,height:844},javaScriptEnabled:false});
+      await basic.goto(local+landing,{waitUntil:'load'});
+      await basic.locator('main a.btn.btn-cta[href="'+contact+'"]').click();await basic.waitForURL(local+contact);
+      if(!await basic.locator('#contact form[data-lead]').isVisible())err(landing+': native link fails without JS at '+width+'px');
+      await basic.close();
     }
 
     // Glossary search indexes only existing terms; all definitions are present without JavaScript.
