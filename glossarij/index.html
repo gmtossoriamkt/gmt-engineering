@@ -79,8 +79,28 @@
       .gloss dd a{color:#007f86;font-weight:600;white-space:nowrap}
       .gnav{display:flex;flex-wrap:wrap;gap:8px 4px;line-height:1.8} .gnav a{color:#007f86;font-weight:600}
       @media (max-width:720px){.gloss{grid-template-columns:1fr} .gloss dd a{white-space:normal}}
+
+      .gloss-search{background:#F5F7FA;border-radius:18px;padding:16px;margin:20px 0}
+      .gloss-search label{display:block;font-weight:700;color:#102B3F;margin-bottom:8px}
+      .gloss-search .gloss-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      .gloss-search input{flex:1 1 220px;min-width:0;width:100%;border:1px solid #60778B;border-radius:10px;background:#fff;padding:10px 12px;color:#102B3F;font:inherit;min-height:44px}
+      .gloss-search button{min-height:44px}
+      .gloss-search input:focus-visible,.gloss-search button:focus-visible{outline:3px solid #007f86;outline-offset:3px}
+      .gloss-search .gloss-status{margin:8px 0 0;font-size:14px;color:#102B3F}
+      .gloss-search[hidden],#gloss-empty[hidden],.term[hidden],main .sec[hidden]{display:none!important}
+      @media(max-width:480px){.gloss-search .gloss-controls{align-items:stretch}.gloss-search button{width:100%}}
     </style>
     <div class="summary"><strong>Коротко</strong>41 термин, который встречается при разработке и выводе прибора на рынок: техрегламенты и схемы оценки соответствия, испытания и аккредитация, метрология, медицинские изделия, документация и ПО. Определения короткие, со ссылками на нормы и подробные статьи блога.</div>
+
+    <div class="gloss-search" id="gloss-search" role="search" aria-label="Поиск по глоссарию" hidden>
+      <label for="gloss-query">Найти термин или обозначение</label>
+      <div class="gloss-controls">
+        <input id="gloss-query" type="search" autocomplete="off" placeholder="Например, поверка, BOM или 004/2011">
+        <button id="gloss-reset" type="button" class="btn btn-navy">Очистить</button>
+      </div>
+      <p class="gloss-status" id="gloss-count" role="status" aria-live="polite" aria-atomic="true">Все 41 термин</p>
+    </div>
+    <div class="note" id="gloss-empty" hidden>Совпадений нет. Попробуйте другое обозначение, очистите поиск или <a href="/blog/">перейдите к статьям</a>. Если нужен маршрут вывода прибора на рынок, откройте <a href="/marshrut/">конфигуратор сертификации</a>.</div>
     <p class="gnav" style="margin-top:20px"><a href="#sertifikaciya-i-tr-ts">Сертификация и ТР ТС</a> · <a href="#ispytaniya-i-akkreditaciya">Испытания и аккредитация</a> · <a href="#metrologiya">Метрология</a> · <a href="#medicinskie-izdeliya">Медицинские изделия</a> · <a href="#razrabotka-dokumentaciya-i-po">Разработка, документация и ПО</a></p>
   </section>
 
@@ -171,6 +191,68 @@
 <script src="/assets/leads.js?v=20261215" defer></script>
 <script>
 document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.shell').classList.remove('open')})});
+</script>
+
+<script id="gloss-filter">
+(function(){
+  var panel=document.getElementById('gloss-search'), input=document.getElementById('gloss-query');
+  var clear=document.getElementById('gloss-reset'), count=document.getElementById('gloss-count');
+  var empty=document.getElementById('gloss-empty');
+  var groups=Array.from(document.querySelectorAll('main .sec')).filter(function(s){return !!s.querySelector('.gloss')});
+  var aliases={
+    'tehnicheskoe-zadanie':'ТЗ',
+    'tehnicheskie-usloviya':'ТУ',
+    'sredstvo-izmereniy':'СИ',
+    'utverzhdenie-tipa-si':'утверждение типа СИ',
+    'medicinskoe-izdelie':'МИ',
+    'registracionnoe-udostoverenie':'РУ',
+    'ems':'EMC',
+    'znak-eac':'ЕАС',
+    'gost-iso-iec-17025-2019':'ИСО МЭК 17025',
+    'proshivka-firmware':'встроенное ПО',
+    'ota-obnovlenie':'OTA'
+  };
+  function norm(s){
+    return s.normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  }
+  var entries=groups.map(function(group){
+    return {group:group,terms:Array.from(group.querySelectorAll('.term')).map(function(node){
+      return {node:node,text:norm(node.textContent+' '+(aliases[node.id]||''))};
+    })};
+  });
+  var total=entries.reduce(function(n,entry){return n+entry.terms.length},0);
+  function render(){
+    var words=norm(input.value).split(/\s+/).filter(Boolean), found=0;
+    entries.forEach(function(entry){
+      var matches=0;
+      entry.terms.forEach(function(term){
+        var visible=words.every(function(word){return term.text.includes(word)});
+        term.node.hidden=!visible;
+        if(visible)matches++;
+      });
+      entry.group.hidden=matches===0;
+      found+=matches;
+    });
+    count.textContent=words.length?'Найдено '+found+' из '+total:'Всего терминов: '+total;
+    empty.hidden=found!==0;
+  }
+  function reset(focus){input.value='';render();if(focus)input.focus()}
+  input.addEventListener('input',render);
+  input.addEventListener('keydown',function(event){if(event.key==='Escape'&&input.value){event.preventDefault();reset(false)}});
+  clear.addEventListener('click',function(){reset(true)});
+  document.querySelectorAll('.gnav a[href^="#"]').forEach(function(link){
+    link.addEventListener('click',function(){if(input.value)reset(false)});
+  });
+  window.addEventListener('hashchange',function(){
+    var id;
+    try{id=decodeURIComponent(location.hash.slice(1))}catch(e){return}
+    var target=document.getElementById(id);
+    if(target&&(target.hidden||target.closest('.sec[hidden]'))){
+      reset(false);requestAnimationFrame(function(){target.scrollIntoView({block:'start'})});
+    }
+  });
+  panel.hidden=false;render();
+})();
 </script>
 </body>
 </html>
