@@ -263,8 +263,24 @@ async function render(){
       await page.goto(local+'/marshrut/',{waitUntil:'load'});
       const decline=page.getByRole('button',{name:'Отклонить',exact:true});
       if(await decline.isVisible())await decline.click();
+      if(await page.locator('#route-download').isVisible())err('незавершённый маршрут предлагает скачать результат');
       for(const [name,val] of [['med','no'],['pwr','lv'],['si','no'],['rohs','unk'],['vol','ser']])await page.locator('#route-cfg input[name="'+name+'"][value="'+val+'"]').check();
       if(!(await page.locator('#route-res h3').count()))err(`маршрут не показан при ${width}px`);
+
+      const resultFile=async()=>{
+        const promise=page.waitForEvent('download');
+        await page.locator('#route-download').click();
+        const download=await promise, file=await download.path();
+        if(download.suggestedFilename()!=='route-gmt.txt'||!file){err('файл маршрута не скачивается при '+width+'px');return ''}
+        return fs.readFileSync(file,'utf8');
+      };
+      let text=await resultFile();
+      if(!text.includes('Низкое напряжение: 12/24 В')||!text.includes('Серийно')||!text.includes('Техрегламенты ЕАЭС')||!text.includes('не юридическое заключение')||!await page.locator('#route-download-status').isVisible())err('скачанный маршрут не включает ответы и оговорку при '+width+'px');
+      await page.locator('#route-cfg input[name="med"][value="yes"]').check();
+      text=await resultFile();
+      if(!text.includes('Да, медицинское')||!text.includes('Маршрут: регистрация медицинского изделия')||text.includes('Техрегламенты ЕАЭС'))err('скачанный маршрут не обновлён после изменения при '+width+'px');
+      await page.locator('#route-cfg input[name="med"][value="no"]').check();
+      if(await page.locator('#contact [name="task"]').inputValue()||await page.locator('#contact [name="consent_pd"]').isChecked())err('скачивание изменило заявку');
       await page.locator('#route-next a[href="#contact"]').click();
       await page.waitForURL(local+'/marshrut/#contact');
       await page.waitForFunction(()=>{const r=document.querySelector('#contact').getBoundingClientRect();return r.top>=-1&&r.top<window.innerHeight;});

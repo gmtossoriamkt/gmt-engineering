@@ -90,6 +90,7 @@
       .route .it a{color:#007f86;font-weight:600}
       .route h3{margin:6px 0 2px;color:#102B3F;font-size:19px}
       .cfg-note{font-size:14px;color:#5b6573;margin-top:14px}
+      #route-download[hidden],#route-download-status[hidden]{display:none!important}
     </style>
     <form class="cfg" id="route-cfg" onsubmit="return false">
       <fieldset><legend>1. Назначение прибора медицинское — диагностика, лечение, реабилитация, мониторинг состояния человека?</legend>
@@ -164,7 +165,40 @@
     <div class="acts" id="route-next">
       <a class="btn btn-cta" href="#contact">Обсудить маршрут</a>
       <a class="btn btn-navy" download href="/assets/materialy/sert.txt">Скачать чек-лист (TXT)</a>
+      <button class="btn btn-navy" id="route-download" type="button" aria-describedby="route-download-status" hidden>Скачать ответы и маршрут (TXT)</button>
     </div>
+    <p class="cfg-note" id="route-download-status" role="status" hidden></p>
+    <script id="route-download-script">
+    (function(){
+      var form=document.getElementById('route-cfg'), result=document.getElementById('route-res');
+      var button=document.getElementById('route-download'), status=document.getElementById('route-download-status');
+      function clean(text){return text.replace(/\s+/g,' ').trim()}
+      function available(){return !!result.querySelector('h3')}
+      function sync(){
+        var ready=available();
+        button.hidden=!ready;status.hidden=!ready;
+        status.textContent=ready?'В файл попадут только выбранные ответы и предварительный маршрут. Поля заявки не включаются.':'';
+      }
+      button.addEventListener('click',function(){
+        if(!available()){sync();return}
+        var lines=['ГМТ Инжиниринг — предварительный маршрут оценки прибора','Дата расчёта: '+new Date().toLocaleDateString('ru-RU'),'Источник: https://gmt-engineering.ru/marshrut/','','Ответы:'];
+        form.querySelectorAll('fieldset').forEach(function(fieldset){
+          var selected=Array.from(fieldset.querySelectorAll('input:checked')).map(function(input){return clean(input.closest('label').textContent)});
+          lines.push(clean(fieldset.querySelector('legend').textContent),'Ответ: '+(selected.length?selected.join('; '):'Не выбрано'));
+        });
+        lines.push('','Предварительный маршрут:');
+        result.querySelectorAll('h3,.it').forEach(function(item){lines.push(clean(item.textContent))});
+        lines.push('','Предварительная оценка по основным регламентам, не юридическое заключение. Окончательный маршрут зависит от конкретного прибора и действующих требований.');
+        try{
+          var link=document.createElement('a'), url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+          link.href=url;link.download='route-gmt.txt';document.body.appendChild(link);link.click();link.remove();
+          setTimeout(function(){URL.revokeObjectURL(url)},1000);
+          status.textContent='Файл подготовлен. При изменении ответов скачайте его заново; заявка не отправлена.';
+        }catch(e){status.textContent='Не удалось подготовить файл. Можно выделить и скопировать ответы и результат на странице.'}
+      });
+      form.addEventListener('change',sync);sync();
+    })();
+    </script>
     <p class="note">Для обсуждения достаточно кратко описать назначение прибора, питание, конструкцию и условия использования измерений. Результат конфигуратора можно использовать как ориентир; окончательный маршрут уточняется для конкретного прибора.</p>
   </section>
 
