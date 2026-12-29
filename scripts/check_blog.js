@@ -47,6 +47,17 @@ for(const file of pages){
   for(const m of t.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)){
     try {const d=JSON.parse(m[1]);graphs.push(...(d['@graph']||[d]));}catch(e){err(`${r}: JSON-LD не парсится: ${e.message}`);}
   }
+  // The canonical homepage declares its site name; civilian service providers reference the same real organization.
+  const orgId=SITE+'/#organization';
+  if(r==='index.html'){
+    const web=graphs.filter(g=>g['@type']==='WebSite'), org=graphs.find(g=>g['@type']==='Organization');
+    if(web.length!==1||web[0].name!=='ГМТ Инжиниринг'||web[0].url!==SITE+'/'||web[0]['@id']!==SITE+'/#website'||web[0].publisher?.['@id']!==orgId||org?.['@id']!==orgId)err('index.html: WebSite не связан с существующей Organization');
+  }
+  const civilianServices=["uslugi/razrabotka-pribora/index.html","uslugi/skhemotekhnika/index.html","uslugi/proshivki/index.html","uslugi/prikladnoe-po/index.html","uslugi/korpusa-prototipy/index.html","uslugi/dorabotka-pribora/index.html","otrasli/medicinskie-pribory/index.html","otrasli/promyshlennost/index.html","otrasli/laboratornoe-oborudovanie/index.html","otrasli/energetika-kipia/index.html","otrasli/iot/index.html","otrasli/agro-ekologiya/index.html","pribory/datchiki/index.html","pribory/kontrollery/index.html","pribory/analizatory/index.html"];
+  if(civilianServices.includes(r)){
+    const provider=graphs.find(g=>g['@type']==='Service')?.provider;
+    if(provider?.['@type']!=='Organization'||provider?.['@id']!==orgId||provider?.url!==SITE+'/'||provider?.name!=='ГМТ Инжиниринг')err(r+': Service не ссылается на общую организацию');
+  }
   for(const g of graphs.filter(g=>g['@type']==='DefinedTermSet')){
     const visible=[...t.matchAll(/<div class="term" id="([^"]+)">\s*<dt>([\s\S]*?)<\/dt>/g)].map(m=>url+'#'+m[1]+' '+plain(m[2])).sort();
     const structured=(g.hasDefinedTerm||[]).map(term=>term.url+' '+term.name).sort();
