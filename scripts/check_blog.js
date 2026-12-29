@@ -425,6 +425,53 @@ async function render(){
       await page.close();
     }
 
+    // Expert-guide CTAs go directly to the relevant existing service and editable lead form.
+    for(const width of [390,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      const posts=[];
+      await page.route('**/*',route=>{if(route.request().method()==='POST'){posts.push(route.request().url());return route.abort();}return route.continue();});
+      const cases=[
+  [
+    "/blog/faq-po-razrabotke-proshivok/",
+    "/uslugi/proshivki/?request=firmware#contact",
+    "Нужно оценить разработку или доработку прошивки прибора."
+  ],
+  [
+    "/blog/faq-po-razrabotke-po-k-priboram/",
+    "/uslugi/prikladnoe-po/#contact",
+    ""
+  ],
+  [
+    "/blog/razrabotka-pribora-pod-klyuch/",
+    "/uslugi/razrabotka-pribora/?request=new-device#contact",
+    "Нужно оценить разработку нового прибора под ключ."
+  ],
+  [
+    "/blog/faq-po-razrabotke-priborov/",
+    "/uslugi/razrabotka-pribora/#contact",
+    ""
+  ]
+];
+      for(const [source,href,topic] of cases){
+        for(let pos=0;pos<2;pos++){
+          await page.goto(local+source,{waitUntil:'load'});
+          const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+          if(await decline.isVisible())await decline.click();
+          const links=page.locator('main a.btn.btn-cta[href="'+href+'"]');
+          if(await links.count()!==2)err(source+': expected two contextual links at '+width+'px');
+          await links.nth(pos).click();
+          await page.waitForURL(local+href);
+          const form=page.locator('#contact form[data-lead]');
+          const task=form.locator('[name="task"]');
+          if(!await form.isVisible()||await task.inputValue()!==topic||await form.locator('[name="consent_pd"]').isChecked())err(source+': form context or consent incorrect at '+width+'px');
+          await task.fill('Тест редактирования без отправки');
+          if(await task.inputValue()!=='Тест редактирования без отправки')err(source+': task not editable');
+        }
+      }
+      if(posts.length)err('contextual CTA sent '+posts.length+' POST at '+width+'px');
+      await page.close();
+    }
+
     // Glossary search indexes only existing terms; all definitions are present without JavaScript.
     for(const width of [320,1440]){
       const page=await browser.newPage({viewport:{width,height:844}});

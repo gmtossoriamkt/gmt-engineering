@@ -10,8 +10,9 @@ const routes = [
   ['zamena-ekb-lokalizaciya', '/uslugi/skhemotekhnika/', 'ekb-audit', 2, 'Нужен аудит ЭКБ и подбор вариантов замены импортных компонентов.'],
   ['reestr-rossiyskogo-po-pribora', '/uslugi/prikladnoe-po/', 'software-audit', 2, 'Нужен аудит программного обеспечения прибора.'],
   ['razrabotka-proshivki', '/uslugi/proshivki/', 'firmware', 2, 'Нужно оценить разработку или доработку прошивки прибора.'],
+  ['faq-po-razrabotke-proshivok', '/uslugi/proshivki/', 'firmware', 2, 'Нужно оценить разработку или доработку прошивки прибора.'],
   ['vstroennoe-po-sredstv-izmereniy', '/uslugi/proshivki/', 'measurement-firmware', 2, 'Нужно обсудить встроенное ПО средства измерений.'],
-  ['razrabotka-pribora-pod-klyuch', '/uslugi/razrabotka-pribora/', 'new-device', 1, 'Нужно оценить разработку нового прибора под ключ.'],
+  ['razrabotka-pribora-pod-klyuch', '/uslugi/razrabotka-pribora/', 'new-device', 2, 'Нужно оценить разработку нового прибора под ключ.'],
   ['metodika-poverki-razrabotka', '/marshrut/', 'verification-method', 2, 'Нужно обсудить разработку методики поверки и требования к прибору.'],
   ['mezhpoverochnyj-interval-si', '/marshrut/', 'verification-interval', 2, 'Нужно обсудить обоснование межповерочного интервала для разрабатываемого прибора.'],
   ['poverka-kalibrovka-raznica', '/uslugi/razrabotka-pribora/', 'measurement-device', 2, 'Нужно обсудить разработку измерительного прибора и требования к точности.']
@@ -46,4 +47,4 @@ for (const [slug, routePath, code, count, text] of routes) {
   assert.equal(existing.hint, undefined);
   assert.equal(run(href, '', false).value, '');
 }
-console.log('inquiry-context: 15 CTA, 8 fixed topics, invalid/duplicate codes, custom text preservation — OK');
+console.log('inquiry-context: 18 CTA, 8 fixed topics, invalid/duplicate codes, custom text preservation — OK');
