@@ -647,6 +647,39 @@ async function render(){
       await basic.close();
     }
 
+    // Greenhouse-monitoring scope is discoverable on the existing civilian agriculture landing.
+    for(const width of [320,390,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      const posts=[];
+      await page.route('**/*',route=>{if(route.request().method()==='POST'){posts.push(route.request().url());return route.abort();}return route.continue();});
+      const source='/otrasli/agro-ekologiya/';
+      await page.goto(local+source,{waitUntil:'load'});
+      const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+      if(await decline.isVisible())await decline.click();
+      const box=page.locator('#greenhouse');
+      if(await box.locator('h2').textContent()!=='Разработка системы мониторинга микроклимата теплицы'||await box.locator('tbody tr').count()!==3||await box.locator('a[href^="https://www.fao.org/"]').count()!==1||await page.evaluate(()=>document.documentElement.scrollWidth)>width)err(source+': greenhouse scope or responsive layout incorrect at '+width+'px');
+      for(const question of ['Можно ли разработать мониторинг микроклимата теплицы без управления поливом?','Можно ли подключить установленные в теплице датчики?']){
+        const summary=page.locator('summary').filter({hasText:question});
+        if(await summary.count()!==1)err(source+': greenhouse FAQ missing');
+        await summary.click();
+        const ok=await summary.evaluate(el=>{
+          const g=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].find(x=>x['@type']==='FAQPage');
+          const q=g.mainEntity.find(x=>x.name===el.textContent);
+          const answer=el.parentElement.querySelector('p');
+          return answer.getBoundingClientRect().height>0&&answer.textContent===q.acceptedAnswer.text;
+        });
+        if(!ok)err(source+': greenhouse FAQ schema or visible answer incorrect at '+width+'px');
+      }
+      await box.locator('a.btn.btn-cta[href="#contact"]').click();
+      await page.waitForURL(local+source+'#contact');
+      const form=page.locator('#contact form[data-lead]');
+      if(!await form.isVisible()||await form.locator('[name="task"]').inputValue()||await form.locator('[name="consent_pd"]').isChecked())err(source+': existing form unavailable or unexpected context');
+      await box.locator('a[href="/materialy/#brief-dannye"]').click();
+      await page.waitForURL(local+'/materialy/#brief-dannye');
+      if(!await page.locator('#brief-dannye').isVisible()||posts.length)err(source+': project brief or unintended POST at '+width+'px');
+      await page.close();
+    }
+
     // Glossary search indexes only existing terms; all definitions are present without JavaScript.
     for(const width of [320,1440]){
       const page=await browser.newPage({viewport:{width,height:844}});
