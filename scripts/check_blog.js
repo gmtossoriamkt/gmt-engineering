@@ -534,6 +534,82 @@ async function render(){
       await page.close();
     }
 
+    // Certification guides lead to the existing route configurator or appropriate contact form.
+    for(const width of [390,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      const posts=[];
+      await page.route('**/*',route=>{if(route.request().method()==='POST'){posts.push(route.request().url());return route.abort();}return route.continue();});
+      const cases=[
+  [
+    "/blog/sertifikaciya-ili-deklarirovanie/",
+    [
+      [
+        "Описать прибор",
+        "/marshrut/#contact"
+      ],
+      [
+        "Определить маршрут",
+        "/marshrut/#route-cfg"
+      ]
+    ]
+  ],
+  [
+    "/blog/tehreglamenty-na-pribory/",
+    [
+      [
+        "Описать прибор",
+        "/marshrut/#contact"
+      ],
+      [
+        "Составить карту",
+        "/marshrut/#route-cfg"
+      ]
+    ]
+  ],
+  [
+    "/blog/stoimost-i-sroki-sertifikacii/",
+    [
+      [
+        "Описать прибор",
+        "/marshrut/#contact"
+      ],
+      [
+        "Оценить маршрут",
+        "/marshrut/#route-cfg"
+      ]
+    ]
+  ],
+  [
+    "/blog/faq-po-sertifikacii-priborov/",
+    [
+      [
+        "Задать вопрос",
+        "/marshrut/#contact"
+      ],
+      [
+        "Задать вопрос эксперту",
+        "/marshrut/#contact"
+      ]
+    ]
+  ]
+];
+      for(const [source,links] of cases){
+        for(const [label,href] of links){
+          await page.goto(local+source,{waitUntil:'load'});
+          const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+          if(await decline.isVisible())await decline.click();
+          const button=page.locator('main a.btn.btn-cta[href="'+href+'"]').filter({hasText:new RegExp('^'+label+'$')});
+          if(await button.count()!==1)err(source+': contextual certification link missing at '+width+'px');
+          await button.click();await page.waitForURL(local+href);
+          const form=page.locator('#contact form[data-lead]');
+          if(!await form.isVisible()||await form.locator('[name="task"]').inputValue()||await form.locator('[name="consent_pd"]').isChecked())err(source+': lead context or consent incorrect at '+width+'px');
+          if(href.endsWith('#route-cfg')&&!await page.locator('#route-cfg').isVisible())err(source+': configurator not visible at '+width+'px');
+        }
+      }
+      if(posts.length)err('certification guides sent '+posts.length+' POST at '+width+'px');
+      await page.close();
+    }
+
     // Glossary search indexes only existing terms; all definitions are present without JavaScript.
     for(const width of [320,1440]){
       const page=await browser.newPage({viewport:{width,height:844}});
