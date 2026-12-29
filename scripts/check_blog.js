@@ -397,6 +397,43 @@ async function render(){
       if(posts.length)err(`бриф замены вызвал ${posts.length} POST при ${width}px`);
       await page.close();
     }
+
+    // Glossary search indexes only existing terms; all definitions are present without JavaScript.
+    for(const width of [320,1440]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      const requests=[];
+      await page.goto(local+'/glossarij/',{waitUntil:'load'});
+      const decline=page.getByRole('button',{name:'Отклонить',exact:true});
+      if(await decline.isVisible())await decline.click();
+      const query=page.locator('#gloss-query');
+      const terms=page.locator('.gloss .term'), total=await terms.count();
+      if(total<41||!await page.locator('#gloss-search').isVisible()||await page.locator('.gloss .term:not([hidden])').count()!==total)err('глоссарий: исходный список или поиск отсутствует');
+      const url=page.url();
+      page.on('request',r=>requests.push({url:r.url(),type:r.resourceType()}));
+      for(const [q,id] of [['   ПОВЁРКА  ','poverka'],['BOM','bom'],['ГОСТ ИСО / МЭК 17025','gost-iso-iec-17025-2019'],['004/2011','nizkovoltnoe-oborudovanie'],['ТУ','tehnicheskie-usloviya']]){
+        await query.fill(q);
+        if(!await page.locator('#'+id+' dt').isVisible()||await page.locator('#gloss-count').textContent()==='Найдено 0 из '+total)err('глоссарий: запрос '+q+' не нашёл '+id+' при '+width+'px');
+      }
+      await query.fill('zzzz-no-such-term');
+      if(!await page.locator('#gloss-empty').isVisible()||await page.locator('.gloss .term:not([hidden])').count()!==0||await page.locator('#gloss-count').textContent()!=='Найдено 0 из '+total)err('глоссарий: пустая выдача неверна');
+      if(await page.evaluate(()=>document.documentElement.scrollWidth)>width)err('глоссарий: переполнение при '+width+'px');
+      await page.locator('#gloss-reset').click();
+      if(await query.inputValue()||await page.locator('.gloss .term:not([hidden])').count()!==total||await page.locator('#gloss-empty').isVisible()||!await query.evaluate(el=>el===document.activeElement))err('глоссарий: очистка не восстановила список/фокус');
+      await query.fill('Gerber');await query.press('Escape');
+      if(await query.inputValue()||await page.locator('.gloss .term:not([hidden])').count()!==total)err('глоссарий: Escape не очистил поиск');
+      if(page.url()!==url||requests.some(r=>r.url.includes('zzzz-no-such-term')||['document','fetch','xhr'].includes(r.type)))err('глоссарий: локальный поиск вызвал запрос/изменил URL');
+      await query.fill('Gerber');
+      await page.locator('.gnav a[href="#metrologiya"]').click();
+      await page.waitForURL(local+'/glossarij/#metrologiya');
+      if(!await page.locator('#metrologiya h2').isVisible()||await query.inputValue())err('глоссарий: переход по рубрике не очистил фильтр');
+      await page.goto(local+'/glossarij/#bom',{waitUntil:'load'});
+      if(!await page.locator('#bom dt').isVisible())err('глоссарий: вход по якорю не показывает термин');
+      await page.close();
+      const nojs=await browser.newPage({viewport:{width,height:844},javaScriptEnabled:false});
+      await nojs.goto(local+'/glossarij/#gerber',{waitUntil:'load'});
+      if(await nojs.locator('#gloss-search').isVisible()||await nojs.locator('.gloss .term:visible').count()!==total||!await nojs.locator('#gerber dt').isVisible())err('глоссарий: список/якорь недоступен без JS');
+      await nojs.close();
+    }
     // Glossary anchors from the commercial page and the BOM article.
     for(const width of [390,1440]){
       const page=await browser.newPage({viewport:{width,height:844}});
