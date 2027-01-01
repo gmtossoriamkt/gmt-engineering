@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разработка станций агромониторинга и экомониторинга — ГМТ</title>
+<meta name="description" content="Разработка станций и датчиков агромониторинга на заказ: микроклимат теплиц, почва, вода, воздух, локальный архив и передача данных.">
+<link rel="canonical" href="https://gmt-engineering.ru/otrasli/agro-ekologiya/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Разработка станций агромониторинга и экомониторинга — ГМТ">
+<meta property="og:description" content="Разработка станций и датчиков агромониторинга на заказ: микроклимат теплиц, почва, вода, воздух, локальный архив и передача данных.">
+<meta property="og:url" content="https://gmt-engineering.ru/otrasli/agro-ekologiya/">
+<meta property="og:image" content="https://gmt-engineering.ru/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="ГМТ Инжиниринг">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102B3F">
+<link rel="preload" href="/assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261228a11y">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Разработка приборов для агро- и экомониторинга на заказ","description":"Разработка станций и датчиков агромониторинга на заказ: микроклимат теплиц, почва, вода, воздух, локальный архив и передача данных.","url":"https://gmt-engineering.ru/otrasli/agro-ekologiya/","serviceType":"Разработка приборов для агро- и экомониторинга","areaServed":"RU","provider":{"@type":"Organization","@id":"https://gmt-engineering.ru/#organization","name":"ГМТ Инжиниринг","legalName":"ООО «Глобальные Медицинские Технологии»","url":"https://gmt-engineering.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://gmt-engineering.ru/"},{"@type":"ListItem","position":2,"name":"Агро и экология","item":"https://gmt-engineering.ru/otrasli/agro-ekologiya/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Можно ли заказать только электронный модуль станции?","acceptedAnswer":{"@type":"Answer","text":"Да. Уточните существующие датчики, способы подключения, форматы обмена и то, что нужно изменить или добавить. Это поможет выделить отдельный этап разработки."}},{"@type":"Question","name":"Будут ли данные сохраняться при отсутствии сети?","acceptedAnswer":{"@type":"Answer","text":"Это зависит от выбранного сценария работы. Если нужен локальный архив, в ТЗ фиксируем длительность хранения, формат записей и способ восстановления передачи после перерыва."}},{"@type":"Question","name":"Как сравнивать показания после замены зонда?","acceptedAnswer":{"@type":"Answer","text":"Полезно сохранить идентификатор зонда, дату установки и применяемые коэффициенты. План контрольных измерений до и после замены согласуем для конкретного проекта."}},{"@type":"Question","name":"Можно ли подключить станцию к существующей системе заказчика?","acceptedAnswer":{"@type":"Answer","text":"Начинаем с описания формата обмена и требований к данным. Проверяем порядок передачи и разбираем, какие сведения должна получать система."}},{"@type":"Question","name":"Можно ли разработать мониторинг микроклимата теплицы без управления поливом?","acceptedAnswer":{"@type":"Answer","text":"Да. Отдельно оценим сбор, отображение и хранение согласованных показаний. Управление поливом или вентиляцией относится к другому этапу и не входит автоматически в проект наблюдения."}},{"@type":"Question","name":"Можно ли подключить установленные в теплице датчики?","acceptedAnswer":{"@type":"Answer","text":"Возможность зависит от моделей, доступных интерфейсов и документации. Опишите действующее оборудование и нужный результат — сначала оценим совместимость и объём работ."}},{"@type":"Question","name":"От чего зависит стоимость станции мониторинга?","acceptedAnswer":{"@type":"Answer","text":"От набора измеряемых величин, числа каналов и станций, условий эксплуатации, состава ПО, корпуса и объёма проверок. Без этих сведений оценка будет неполной."}}]}]}
+</script>
+<script src="/assets/cookie-consent.js" defer></script>
+<script src="/assets/sticky-header.js?v=20261228a11y" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="navpill">
+      <a class="logo" href="/" aria-label="ГМТ Инжиниринг — на главную"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <nav aria-label="Основное меню"><ul>
+        <li><a href="/#services">Направления</a></li>
+        <li><a href="/#industries">Отрасли</a></li>
+        <li><a href="/#steps">Этапы работы</a></li>
+        <li><a href="/blog/">Блог</a></li>
+        <li><a href="/kontakty/">Контакты</a></li>
+      </ul></nav>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="contactpill">
+      <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
+      <a class="ic ic-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" title="Написать в MAX"><img src="/assets/max.png" width="26" height="26" alt=""></a>
+      <a class="ic" href="mailto:info@gmt-engineering.ru" aria-label="Написать на почту" title="info@gmt-engineering.ru">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+    <a class="btn btn-cta" href="#contact">Оценить проект</a>
+  </div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li><li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/" aria-current="page">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/materialy/">Материалы</a></li></ul></details>
+    </div>
+  </nav>
+  <div class="pagehead">
+    <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><span>Агро и экология</span></nav>
+    <h1>Разработка приборов для агро- и экомониторинга на заказ</h1>
+    <p class="lead">Разрабатываем электронные узлы станций агромониторинга на заказ: микроклимат теплиц, почва, вода и воздух. Учитываем точки наблюдения, обслуживание датчиков, сезонность, питание и доступность сети.</p>
+    <div class="acts"><a class="btn btn-cta" href="#contact">Оценить проект</a><a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></div>
+  </div>
+</div>
+
+<main id="main-content" tabindex="-1" class="wrap page">
+  <section class="sec" aria-labelledby="work-h2">
+    <h2 class="h2s" id="work-h2">Какие устройства можно разработать</h2>
+    <p class="subs">Для станции наблюдения важны не только датчики, но и связь показаний с местом установки, обслуживание, хранение измерений и возможность сравнить записи. Разработка может включать отдельный электронный узел или согласованный комплект.</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Узел или задача</th><th scope="col">Что согласуем в ТЗ</th><th scope="col">Результат этапа</th></tr></thead>
+      <tbody>
+        <tr><td>Станция мониторинга почвы</td><td>Измеряемые величины, глубина установки, расположение участков, обслуживание зондов</td><td>Модуль сбора данных, журнал и привязка записей к точке</td></tr>
+        <tr><td>Станция наблюдения за водой</td><td>Способ установки и очистки зонда, контрольные измерения, доступность питания</td><td>Электронный узел опроса, запись показаний и состояния</td></tr>
+        <tr><td>Пост наблюдений за воздухом</td><td>Место установки, условия среды, требования к размещению чувствительного элемента</td><td>Электроника опроса и согласованные сценарии регистрации данных</td></tr>
+        <tr><td>Шлюз и архив</td><td>Количество станций, частота записей, состояние связи и способ выгрузки</td><td>Согласованный обмен, хранение и проверка восстановления передачи</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Для проекта можно отдельно выбрать <a href="/pribory/datchiki/">разработку датчиков</a>, <a href="/otrasli/iot/">автономные IoT-устройства</a>, <a href="/uslugi/proshivki/">прошивки</a> и <a href="/uslugi/prikladnoe-po/">прикладное ПО</a>.</p>
+  </section>
+  <section class="sec" id="greenhouse" aria-labelledby="greenhouse-h2">
+    <h2 class="h2s" id="greenhouse-h2">Разработка системы мониторинга микроклимата теплицы</h2>
+    <p class="subs">Если нужно получать и сравнивать данные по секциям теплицы, можно оценить отдельный модуль сбора данных или согласованный комплект с программой для агронома. Например, в <a href="https://www.fao.org/platforms/green-agriculture/knowledge/green-practices-repository/detail/low-cost-internet-of-things-sensors-for-greenhouse-monitoring/">описании проекта ФАО по мониторингу теплиц</a> упоминаются температура, влажность воздуха и почвы, освещённость. Это пример возможных показателей, а не универсальный набор или обещание эффективности конкретной системы.</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Задача хозяйства</th><th scope="col">Какие сведения нужны для оценки</th><th scope="col">Какой результат согласуем</th></tr></thead>
+      <tbody>
+        <tr><td>Наблюдение за микроклиматом в секциях теплицы</td><td>Какие величины отслеживает агроном, число зон и требуемые единицы</td><td>Согласованный перечень измерительных каналов и способ представления показаний по зонам</td></tr>
+        <tr><td>Общий журнал показаний уже установленных датчиков</td><td>Модели существующих устройств, доступная документация и обезличенный пример данных</td><td>После оценки совместимости — согласованный формат обмена, журнал и сценарии проверки</td></tr>
+        <tr><td>Просмотр истории и получение отчёта</td><td>Кто будет смотреть данные, период наблюдения, нужные сводки и место хранения записей</td><td>Согласованные формы просмотра, выгрузка и проверка полноты записей</td></tr>
+      </tbody>
+    </table></div>
+    <p>Условный пример: хозяйству нужно сопоставить показания из нескольких секций, где уже есть измерительные устройства. Для оценки достаточно списка моделей, параметров и примера нужной сводки. Сначала определим, можно ли ограничиться модулем сбора или приложением. Не предполагаем заранее, что любое устройство совместимо с существующей системой.</p>
+    <p class="note">Это разработка системы наблюдения по ТЗ, не продажа готового набора датчиков. Управление поливом, вентиляцией и другими механизмами — самостоятельная задача, которую нужно согласовывать отдельно со специалистами хозяйства. Значения и критерии агрономического контроля задаёт заказчик.</p>
+    <div class="acts"><a class="btn btn-cta" href="#contact">Обсудить мониторинг теплицы</a><a class="btn btn-navy" href="/materialy/#brief-dannye">Подготовить бриф сбора данных</a></div>
+  </section>
+  <section class="sec" aria-labelledby="criteria-h2">
+    <h2 class="h2s" id="criteria-h2">Что важно учесть при полевом мониторинге</h2>
+    <div class="cards"><div class="card"><h3>Условия установки</h3><p>Задаём расположение точек, рабочие условия, доступ для осмотра и замены зонда. Не предполагаем одинаковые требования к станции в помещении и на улице.</p></div><div class="card"><h3>Питание и связь</h3><p>Описываем ожидаемую длительность автономной работы, частоту регистрации и передачи данных, максимальный возможный перерыв соединения.</p></div><div class="card"><h3>Сопоставимость данных</h3><p>Фиксируем единицы, расположение, дату и время записи, идентификатор датчика и состояние измерения, порядок контрольного измерения и обслуживания.</p></div></div>
+  </section>
+  <section class="sec" aria-labelledby="example-h2">
+    <h2 class="h2s" id="example-h2">Условный пример: локальный архив на неделю</h2>
+    <p class="subs">При десятиминутном интервале за семь суток образуется 1008 записей на канал (7 × 24 × 6). Если соединение пропадает, для такого периода предусматривают локальное хранение с учётом числа каналов, размера записи и резерва памяти. На стенде проверяют восстановление передачи, порядок меток времени и отсутствие дублей. Конкретный объём архива определяют требования проекта.</p>
+  </section>
+  <section class="sec" aria-labelledby="stages-h2">
+    <h2 class="h2s" id="stages-h2">Этапы разработки</h2>
+    <p class="subs">Прежде чем проектировать станцию, согласуем назначение наблюдения, перечень величин и порядок обработки данных. Для работающей станции можно оценить сначала отдельный узел.</p>
+    <div class="cards"><div class="card"><h3>1. Условия и бриф</h3><p>Точки наблюдения, датчики, питание, частота записей, связь и обслуживание.</p></div><div class="card"><h3>2. Электронный узел и ПО</h3><p>Согласуем схему и монтаж, алгоритмы опроса, архив и представление результатов.</p></div><div class="card"><h3>3. Прототип и проверка</h3><p>Сравним с заданными сценариями, проверим журнал и обмен, зафиксируем состав материалов передачи.</p></div></div>
+    <div class="acts"><a class="btn btn-cta" href="#contact">Обсудить проект</a><a class="btn btn-navy" href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ</a></div>
+  </section>
+  <section class="sec" aria-labelledby="brief-h2">
+    <h2 class="h2s" id="brief-h2">Что прислать для оценки стоимости и сроков</h2>
+    <div class="split">
+      <div class="box"><h3>Исходные данные</h3><ul><li>Измеряемые параметры, диапазоны и требуемые единицы</li><li>Число точек, расположение зондов и условия обслуживания</li><li>Питание, доступность сети и ожидаемые перерывы связи</li><li>Частота измерений, выгрузка, хранение истории и сравнение данных</li><li>Есть ли образец, схема или действующая система</li></ul></div>
+      <div class="box"><h3>Результат оценки</h3><p>По брифу определим необходимые модули и этапы: датчик, плата, прошивка, шлюз, ПО, корпус, прототип и проверки. Смету и сроки согласуем по объёму работ и готовности исходных данных.</p><p class="subs">Для первого разговора можно передать только описание без конфиденциальных материалов. NDA подписываем до передачи технической информации.</p></div>
+    </div>
+    <p class="note">Не всё определено? Скачайте <a download href="/assets/materialy/brief-dannye.txt">короткий бриф в TXT</a> и заполните известные сведения. <a href="/materialy/#brief-dannye">Как заполнять бриф</a>.</p>
+    <div class="acts"><a class="btn btn-cta" href="#contact">Отправить краткий бриф</a><a class="btn btn-navy" href="/stoimost/#estimate">Подобрать этапы проекта</a></div>
+  </section>
+  <section class="sec" aria-labelledby="faq-h2">
+    <h2 class="h2s" id="faq-h2">Частые вопросы</h2>
+    <div class="faq">
+      <details><summary>Можно ли заказать только электронный модуль станции?</summary><p>Да. Уточните существующие датчики, способы подключения, форматы обмена и то, что нужно изменить или добавить. Это поможет выделить отдельный этап разработки.</p></details>
+      <details><summary>Будут ли данные сохраняться при отсутствии сети?</summary><p>Это зависит от выбранного сценария работы. Если нужен локальный архив, в ТЗ фиксируем длительность хранения, формат записей и способ восстановления передачи после перерыва.</p></details>
+      <details><summary>Как сравнивать показания после замены зонда?</summary><p>Полезно сохранить идентификатор зонда, дату установки и применяемые коэффициенты. План контрольных измерений до и после замены согласуем для конкретного проекта.</p></details>
+      <details><summary>Можно ли подключить станцию к существующей системе заказчика?</summary><p>Начинаем с описания формата обмена и требований к данным. Проверяем порядок передачи и разбираем, какие сведения должна получать система.</p></details>
+      <details><summary>Можно ли разработать мониторинг микроклимата теплицы без управления поливом?</summary><p>Да. Отдельно оценим сбор, отображение и хранение согласованных показаний. Управление поливом или вентиляцией относится к другому этапу и не входит автоматически в проект наблюдения.</p></details>
+      <details><summary>Можно ли подключить установленные в теплице датчики?</summary><p>Возможность зависит от моделей, доступных интерфейсов и документации. Опишите действующее оборудование и нужный результат — сначала оценим совместимость и объём работ.</p></details>
+      <details><summary>От чего зависит стоимость станции мониторинга?</summary><p>От набора измеряемых величин, числа каналов и станций, условий эксплуатации, состава ПО, корпуса и объёма проверок. Без этих сведений оценка будет неполной.</p></details>
+    </div>
+  </section>
+  <section class="sec"><h2 class="h2s">Подготовка проекта</h2><div class="rel" style="margin-top:24px"><a href="/stoimost/#estimate">Подобрать этапы работ<span>Расчёт бюджета</span></a><a href="/materialy/">Подготовить задание<span>Шаблоны и чек-листы</span></a><a href="/pribory/datchiki/">Разработка датчиков<span>Подробнее об устройстве</span></a></div></section>
+</main>
+
+<section class="formblk" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 class="h2s">Оценим ваш проект</h2>
+      <p class="subs">Опишите, что должен делать прибор и на каком этапе проект. Свяжемся, уточним детали и предложим следующий шаг. NDA подписываем до передачи технической информации.</p>
+      <div class="cinfo">
+        <a href="tel:+79853169104"><small>Телефон</small><strong>+7 985 316-91-04</strong></a>
+        <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener"><small>MAX</small><strong>Написать в MAX</strong></a>
+        <a href="mailto:info@gmt-engineering.ru"><small>Почта</small><strong>info@gmt-engineering.ru</strong></a>
+      </div>
+    </div>
+    <form class="frm" action="https://functions.yandexcloud.net/d4epoq54usbmohm89fic" method="POST" data-lead>
+      <input type="hidden" name="_subject" value="Заявка с gmt-engineering.ru">
+      <input type="hidden" name="source" value="gmt-engineering.ru">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div><label class="l" for="f-name">Имя и компания</label><input type="text" id="f-name" name="name" required autocomplete="organization" placeholder="Иван, ООО «Прибор»"></div>
+      <div data-lead-phone><label class="l" for="f-phone">Телефон</label><input type="tel" id="f-phone" name="phone" required autocomplete="tel" placeholder="+7 ..."></div>
+      <div data-lead-email><label class="l" for="f-email">Электронная почта</label><input type="email" id="f-email" name="email" autocomplete="email" maxlength="254" placeholder="name@company.ru"></div>
+      <fieldset>
+        <legend>Как удобнее связаться</legend>
+        <div class="ways">
+          <label><input type="radio" name="contact_way" value="Звонок" checked><span>Звонок</span></label>
+          <label><input type="radio" name="contact_way" value="MAX"><span>MAX</span></label>
+          <label><input type="radio" name="contact_way" value="Почта"><span>Почта</span></label>
+        </div>
+      </fieldset>
+      <div><label class="l" for="f-task">Задача</label><textarea id="f-task" name="task" placeholder="Нужна станция мониторинга влажности почвы с автономным архивом"></textarea></div>
+      <div class="agree"><input type="checkbox" id="f-agree" name="consent_pd" value="on" required><label for="f-agree">Даю согласие на обработку персональных данных в соответствии с <a href="/privacy/">Политикой конфиденциальности</a></label></div>
+      <button class="btn btn-cta" type="submit">Получить оценку</button>
+      <div class="ok" role="status">Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:420px;display:flex;flex-direction:column;gap:14px">
+      <a class="logo" href="/"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <span>Разработка приборов и электроники под ключ</span>
+      <span>ООО «Глобальные Медицинские Технологии»<br>ОГРН 1247700287834 · ИНН 9710131540</span>
+    </div>
+    <nav aria-label="Услуги"><ul>
+      <li><a href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и печатные платы</a></li><li><a href="/uslugi/proshivki/">Разработка прошивок</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО к прибору</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li>
+    <li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></nav>
+    <nav aria-label="Направления"><ul>
+      <li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li>
+    <li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/" aria-current="page">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></nav>
+    <nav aria-label="Меню в подвале"><ul>
+      <li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
+    <li><a href="/materialy/">Материалы</a></li></ul></nav>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <a href="tel:+79853169104" style="color:#fff;font-weight:600;font-size:17px">+7 985 316-91-04</a>
+      <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">MAX: написать</a>
+      <a href="mailto:info@gmt-engineering.ru">info@gmt-engineering.ru</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Настройки cookie</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/leads.js?v=20261215" defer></script>
+<script>
+document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.shell').classList.remove('open')})});
+</script>
+</body>
+</html>

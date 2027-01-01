@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нужен ли реестр ПО для встроенной прошивки прибора</title>
+<meta name="description" content="Когда firmware и прикладное ПО прибора требуют проверки реестра по ПП № 1875. Как определить лицензии, подписки, права и условия приёмки.">
+<link rel="canonical" href="https://gmt-engineering.ru/blog/vstroennoe-po-nuzhen-li-reestr/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Нужен ли реестр ПО для встроенной прошивки прибора">
+<meta property="og:description" content="Как отличить встроенную функцию устройства от отдельной лицензии на ПО и какие условия договора проверить перед закупкой прибора.">
+<meta property="og:url" content="https://gmt-engineering.ru/blog/vstroennoe-po-nuzhen-li-reestr/">
+<meta property="og:image" content="https://gmt-engineering.ru/assets/og/vstroennoe-po-nuzhen-li-reestr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="ГМТ Инжиниринг">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gmt-engineering.ru/assets/og/vstroennoe-po-nuzhen-li-reestr.png">
+<meta name="theme-color" content="#102B3F">
+<link rel="preload" href="/assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261228a11y">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Нужен ли реестр ПО для встроенной прошивки прибора","description":"Когда firmware и прикладное ПО прибора требуют проверки реестра по ПП № 1875. Как определить лицензии, подписки, права и условия приёмки.","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"ru","mainEntityOfPage":"https://gmt-engineering.ru/blog/vstroennoe-po-nuzhen-li-reestr/","image":"https://gmt-engineering.ru/assets/og/vstroennoe-po-nuzhen-li-reestr.png","author":{"@type":"Organization","name":"Инженерная команда ГМТ Инжиниринг"},"publisher":{"@type":"Organization","name":"ГМТ Инжиниринг","legalName":"ООО «Глобальные Медицинские Технологии»","url":"https://gmt-engineering.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://gmt-engineering.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://gmt-engineering.ru/blog/"},{"@type":"ListItem","position":3,"name":"Реестр встроенного ПО прибора"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Прошивка бесплатная: реестр не нужен?","acceptedAnswer":{"@type":"Answer","text":"Нулевая цена или отсутствие отдельной строки в смете не определяет применимость № 1875. Проверьте предмет закупки, условия передачи ПО и права."}},{"@type":"Question","name":"Достаточно ли номера записи в промышленном реестре на прибор?","acceptedAnswer":{"@type":"Answer","text":"Нет, не автоматически. Он предназначен для подтверждения происхождения промышленной продукции; происхождение самостоятельного ПО по позиции 146 проверяется по программному реестру."}},{"@type":"Question","name":"Если заказчик получает приложение вместе с оборудованием, действует ли запрет?","acceptedAnswer":{"@type":"Answer","text":"Если это закупка ПО или прав на него по позиции 146, запрет по № 1875 применяется также в составе закупки других товаров, работ и услуг, с учётом предусмотренных исключений."}},{"@type":"Question","name":"Как описать мобильное приложение прибора?","acceptedAnswer":{"@type":"Answer","text":"Укажите способ установки, поддерживаемые платформы, необходимость учётной записи, права использования, функции без сервера и согласованный сценарий проверки."}},{"@type":"Question","name":"Нужен ли новый реестр при каждом обновлении прошивки?","acceptedAnswer":{"@type":"Answer","text":"Автоматического ответа нет. Сравните изменившиеся сведения в записи с Правилами № 1236 и условиями поставки; определите, остаётся ли это тем же продуктом или предоставляются новые права."}},{"@type":"Question","name":"Распространяются ли налоговые льготы на весь прибор?","acceptedAnswer":{"@type":"Answer","text":"Не автоматически. Освобождение от НДС по подп. 26 п. 2 ст. 149 НК РФ относится к установленным операциям с правами на ПО и имеет исключения. Договор продажи прибора оцените отдельно с налоговым специалистом."}}]}]}
+</script>
+<script src="/assets/cookie-consent.js" defer></script>
+<script src="/assets/sticky-header.js?v=20261228a11y" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="navpill">
+      <a class="logo" href="/" aria-label="ГМТ Инжиниринг — на главную"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <nav aria-label="Основное меню"><ul>
+        <li><a href="/#services">Направления</a></li>
+        <li><a href="/#industries">Отрасли</a></li>
+        <li><a href="/#steps">Этапы работы</a></li>
+        <li><a href="/blog/" aria-current="page">Блог</a></li>
+        <li><a href="/kontakty/">Контакты</a></li>
+      </ul></nav>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="contactpill">
+      <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
+      <a class="ic ic-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" title="Написать в MAX"><img src="/assets/max.png" width="26" height="26" alt=""></a>
+      <a class="ic" href="mailto:info@gmt-engineering.ru" aria-label="Написать на почту" title="info@gmt-engineering.ru">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+    <a class="btn btn-cta" href="/#contact">Оценить проект</a>
+  </div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li><li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/materialy/">Материалы</a></li></ul></details>
+    </div>
+  </nav>
+  <div class="pagehead">
+    <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/blog/">Блог</a><span aria-hidden="true">/</span><span>Реестр встроенного ПО прибора</span></nav>
+    <h1>Нужен ли реестр ПО для встроенной прошивки прибора</h1>
+    <div class="meta"><span>Локализация и госзакупки</span><span>30 декабря 2026</span><span>6 минут</span><span>Инженерная команда ГМТ Инжиниринг</span></div>
+  </div>
+</div>
+
+<main id="main-content" tabindex="-1" class="wrap">
+  <div class="article">
+    <article class="prose">
+<div class="summary"><strong>Коротко</strong> Само наличие встроенного ПО (firmware) в гражданском приборе не обязывает включать его в реестр Минцифры. Но если предмет закупки включает ПО или права на него по позиции 146 приложения № 1 к постановлению № 1875, проверка национального режима нужна и в составе поставки оборудования. Не решайте вопрос по названию «прошивка» или нулевой цене лицензии: сверяйте функции, комплект, условия договора и передаваемые права. Прибор и программа могут требовать разных доказательств происхождения.</div>
+<h2 id="normy">Когда реестр российского ПО нужен в закупке прибора</h2>
+<p>На 30 декабря 2026 года сверяем постановление Правительства РФ от 23.12.2024 № 1875 в редакции от 28.11.2026. Для гражданских закупок по 44-ФЗ и 223-ФЗ проверьте прежде всего позицию 146 приложения № 1 и п. 4, подп. «о», «с». Запрет на иностранное ПО для этой позиции распространяется и на совместную закупку с другими товарами и услугами. Форма договора не даёт исключения.</p>
+<p>Подп. «с» охватывает, в частности, электронную поставку ПО или доступ к нему через облачную инфраструктуру, установку ПО на вычислительную технику при исполнении контракта, разработку и сопровождение с предоставлением или расширением прав использования. Если приобретается только готовый прибор, выясните, входит ли в объект закупки также самостоятельное ПО или предоставление прав на него. Само размещение кода в контроллере не доказывает ни применимость запрета, ни освобождение от него. Сверьте документацию со специалистом по закупкам.</p>
+<p>Когда ПО из позиции 146 заявляется как российское, подтверждение по подп. «г» п. 3 № 1875 — номер записи в реестре российского ПО. Для ПО из других стран ЕАЭС действует подп. «е» п. 3 и соответствующий евразийский реестр. Есть предусмотренные постановлением исключения: в частности, подп. «е», «ж» п. 5 при отсутствии в обоих реестрах нужного класса ПО или подходящих по требованиям продуктов того же класса, при соблюдении условий и оформлении обоснования заказчиком. Поставщик не может сам объявить исключение только потому, что в его прибор встроена иностранная программа.</p>
+<p>С 1 марта 2026 года действует изменение по постановлению № 1937: подп. «х» п. 4 № 1875 предусматривает приравнивание заявки с ПО без отметки о доверенности к иностранной при наличии соответствующей требованиям закупки заявки с ПО, имеющим такую отметку. Проверяйте сведения о доверенном ПО и применимость переходных положений № 1937 для ранее начатых закупок по 44-ФЗ. Это не всеобщий запрет на программы без отметки.</p>
+<h2 id="sostav">Прошивка, прикладное ПО и подписка: что получает заказчик</h2>
+<p>Составьте карту поставки для спецификации договора: разделите аппаратный комплект и программные обязательства, поддержку и права на новые функции.</p>
+<div class="tbl"><table><thead><tr><th>Составляющая</th><th>Что проверить в договоре</th><th>Условие приёмки и вопрос о реестре</th></tr></thead><tbody>
+<tr><td>Заводская прошивка измерительного блока</td><td>Версия, функции в комплекте, условия использования и обновлений; передаётся ли самостоятельный программный продукт</td><td>Идентификация версии и штатная работа прибора. Отдельно оценить предмет закупки по № 1875</td></tr>
+<tr><td>Программа оператора для ПК</td><td>Правообладатель, лицензия, число рабочих мест, поддерживаемые ОС</td><td>Правомерная установка на все согласованные рабочие места; проверить происхождение, если закупается ПО или права</td></tr>
+<tr><td>Внешний сервис мониторинга по подписке</td><td>Срок доступа, включённые функции, права использования и условия выгрузки</td><td>Доступ до согласованной даты; проверить облачную поставку по подп. «с»</td></tr>
+<tr><td>Модуль расширенной отчётности или обновление</td><td>Исправление ошибки в рамках действующей лицензии или новое право на функции</td><td>Разграничить работы и передачу либо расширение прав по подп. «с»</td></tr>
+</tbody></table></div>
+<p>Не переносите автоматически номер записи в реестре промышленной продукции на ПО. Подтверждение производства прибора по № 719 и запись реестра ПО по Правилам № 1236 решают разные вопросы. Для ПАК (программно-аппаратного комплекса) предусмотрены специальные правила; наличие аппаратной части само по себе не делает прибор ПАК для целей реестра. Разбор документов на аппаратуру — в <a href="/blog/dva-reestra-produkciya-i-rep/">материале о реестрах продукции</a>.</p>
+<h2 id="reshenie">Как принять решение: включать ли firmware отдельно</h2>
+<p>Ведение реестров регулируют <a href="https://www.consultant.ru/document/cons_doc_LAW_61798/2fe6eb6774cbaae1a62e4c317f27a1350b504280/">ст. 12.1 закона № 149-ФЗ</a> и Правила, утверждённые постановлением от 16.11.2015 № 1236 (ред. 13.08.2026). Сам факт встраивания не исключает возможность включения: в официальном реестре есть категория 01.03 «Встроенные прикладные программы» (например, <a href="https://reestr.digital.gov.ru/reestr/12837331/">ПО модулей индикации ЭНМИ-3</a>). Это пример класса из реестра, а не рекомендация присваивать его любому firmware.</p>
+<ol>
+<li>Выпишите все программные результаты, которые действительно получает покупатель, включая доступ к серверу. Наименование и версия в предложении должны совпадать с документами на поставку.</li>
+<li>Отметьте, какой компонент предоставляется в составе прибора, какой — отдельно, кто правообладатель и на каких условиях заказчик пользуется каждым.</li>
+<li>Сверьте позиции закупки, применимые меры национального режима и актуальные записи реестров. Проверяйте класс, название, правообладателя, статус и при необходимости отметку о доверенности, а не только номер записи.</li>
+<li>Если важный самостоятельный модуль ещё не включён, оцените соответствие Правилам № 1236 и подготовьте материалы. Поданное заявление не равно реестровой записи. О порядке включения — отдельная статья <a href="/blog/reestr-rossiyskogo-po-pribora/">«Как включить ПО прибора в реестр»</a>.</li>
+<li>Согласуйте спецификацию и сценарии приёмки до договора. При несоответствии уточните условия закупки законным способом; не скрывайте компоненты ПО.</li>
+</ol>
+<h2 id="example">Условный пример: прибор с программой на пяти рабочих местах</h2>
+<p>Лаборатория заказывает регистратор температуры. Базовые показания доступны на приборе; для выгрузки архива на пять ПК требуется отдельная программа. В проекте договора указана лицензия на один ПК, а экспорт должен работать на всех пяти. Покупатель также ожидает годовой доступ к подписному сервису мониторинга.</p>
+<div class="tbl"><table><thead><tr><th>Условие</th><th>Что обнаружили</th><th>Что согласовать до закупки</th></tr></thead><tbody><tr><td>Пять ПК</td><td>Право использования на одном ПК</td><td>Предусмотреть лицензии на пять мест или иной подходящий объём прав</td></tr><tr><td>Год мониторинга</td><td>Сервис не описан в спецификации</td><td>Указать срок доступа и функции; проверить отдельную поставку ПО или прав</td></tr><tr><td>Автономное измерение</td><td>Не определена работа при окончании подписки</td><td>Зафиксировать, что работает локально, и как заказчик получает сохранённые отчёты</td></tr></tbody></table></div>
+<p>В этом проекте происхождение аппаратуры не решает вопрос по программе. Проверка лицензий на пять мест нужна для соответствия договору; проверка реестров проводится отдельно.</p>
+<h2 id="faq">Частые вопросы</h2>
+<div class="faq">
+        <details><summary>Прошивка бесплатная: реестр не нужен?</summary><p>Нулевая цена или отсутствие отдельной строки в смете не определяет применимость № 1875. Проверьте предмет закупки, условия передачи ПО и права.</p></details>
+        <details><summary>Достаточно ли номера записи в промышленном реестре на прибор?</summary><p>Нет, не автоматически. Он предназначен для подтверждения происхождения промышленной продукции; происхождение самостоятельного ПО по позиции 146 проверяется по программному реестру.</p></details>
+        <details><summary>Если заказчик получает приложение вместе с оборудованием, действует ли запрет?</summary><p>Если это закупка ПО или прав на него по позиции 146, запрет по № 1875 применяется также в составе закупки других товаров, работ и услуг, с учётом предусмотренных исключений.</p></details>
+        <details><summary>Как описать мобильное приложение прибора?</summary><p>Укажите способ установки, поддерживаемые платформы, необходимость учётной записи, права использования, функции без сервера и согласованный сценарий проверки.</p></details>
+        <details><summary>Нужен ли новый реестр при каждом обновлении прошивки?</summary><p>Автоматического ответа нет. Сравните изменившиеся сведения в записи с Правилами № 1236 и условиями поставки; определите, остаётся ли это тем же продуктом или предоставляются новые права.</p></details>
+        <details><summary>Распространяются ли налоговые льготы на весь прибор?</summary><p>Не автоматически. Освобождение от НДС по подп. 26 п. 2 ст. 149 НК РФ относится к установленным операциям с правами на ПО и имеет исключения. Договор продажи прибора оцените отдельно с налоговым специалистом.</p></details>
+      </div>
+<h2 id="sources">Документы и источники</h2>
+<ul>
+<li><a href="https://www.consultant.ru/document/cons_doc_LAW_494318/92d969e26a4326c5d02fa79b8f9cf4994ee5633b/">Постановление Правительства РФ от 23.12.2024 № 1875</a> (ред. 28.11.2026), п. 3–5, приложение № 1, позиция 146.</li>
+<li><a href="https://www.consultant.ru/document/cons_doc_LAW_520975/92d969e26a4326c5d02fa79b8f9cf4994ee5633b/">Постановление Правительства РФ от 28.11.2025 № 1937</a>, переходные положения и вступление в силу.</li>
+<li><a href="https://goszakupki.admin-smolensk.ru/portal/Show/File/861?ParentItemId=166">Информационное письмо Минфина России от 31.01.2025 № 24-01-06/8697</a>, п. 6.1, об объединённом предмете закупки; опубликовано органом госзакупок Смоленской области, применяется с учётом последующих изменений законодательства.</li>
+<li><a href="https://www.consultant.ru/document/cons_doc_LAW_189116/">Постановление Правительства РФ от 16.11.2015 № 1236</a> (ред. 13.08.2026), Правила ведения реестров; <a href="https://reestr.digital.gov.ru/">официальный портал Минцифры</a>, разделы документации и записи.</li>
+<li><a href="https://www.nalog.gov.ru/html/sites/www.new.nalog.ru/docs/about_fts/docs/mf111669.pdf#page=1">Разъяснение Минфина о подп. 26 п. 2 ст. 149 НК РФ</a>; условия льготы проверяйте по действующему законодательству.</li>
+</ul>
+<p>Для локализации медизделия отдельно проверьте требования к происхождению и регистрации с <a href="https://med-local.ru/localization/">инженерным центром Med-Local</a>.</p>
+<div class="cta"><h2>Определим, какое ПО стоит готовить к включению в реестр</h2><p>Пришлите назначение гражданского прибора, состав ПО и проект спецификации без конфиденциальных данных. Поможем разобрать программные границы, комплектность лицензий и техническую документацию; юридические условия конкретной закупки проверяются отдельно.</p><a class="btn btn-cta" href="/otrasli/laboratornoe-oborudovanie/#contact">Обсудить ПО лабораторного прибора</a></div>
+
+    </article>
+
+    <aside class="toc" aria-label="Содержание">
+      <b>Содержание</b>
+      <ol>
+        <li><a href="#normy">Когда реестр нужен в закупке прибора</a></li>
+        <li><a href="#sostav">Прошивка, ПО и подписка</a></li>
+        <li><a href="#reshenie">Как принять решение о реестре</a></li>
+        <li><a href="#example">Условный пример поставки</a></li>
+        <li><a href="#faq">Частые вопросы</a></li>
+        <li><a href="#sources">Документы и источники</a></li>
+      </ol>
+      <a class="btn btn-cta" href="/otrasli/laboratornoe-oborudovanie/#contact">Обсудить ПО прибора</a>
+    <a class="article-service" style="display:block;text-align:center;color:var(--cyan-text);margin-top:16px;text-decoration:underline" href="/uslugi/po-dlya-laboratornyh-priborov/">ПО для лабораторных приборов →</a>
+    </aside>
+  </div>
+
+  <section class="related">
+    <h2>Читайте также</h2>
+    <div class="rel">
+      <a href="/blog/reestr-rossiyskogo-po-pribora/">Как включить ПО прибора в реестр<span>Правила, документы и экспертиза</span></a>
+      <a href="/uslugi/po-dlya-laboratornyh-priborov/">Разработка ПО для лабораторных приборов<span>Интерфейс оператора и сопровождение</span></a>
+      <a href="/otrasli/laboratornoe-oborudovanie/">Разработка лабораторного оборудования<span>Согласование аппаратных и программных функций</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:420px;display:flex;flex-direction:column;gap:14px">
+      <a class="logo" href="/"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <span>Разработка приборов и электроники под ключ</span>
+      <span>ООО «Глобальные Медицинские Технологии»<br>ОГРН 1247700287834 · ИНН 9710131540</span>
+    </div>
+    <nav aria-label="Услуги"><ul>
+      <li><a href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и печатные платы</a></li><li><a href="/uslugi/proshivki/">Разработка прошивок</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО к прибору</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li>
+    <li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></nav>
+    <nav aria-label="Направления"><ul>
+      <li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li>
+    <li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li></ul></nav>
+    <nav aria-label="Меню в подвале"><ul>
+      <li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
+    <li><a href="/materialy/">Материалы</a></li></ul></nav>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <a href="tel:+79853169104" style="color:#fff;font-weight:600;font-size:17px">+7 985 316-91-04</a>
+      <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">MAX: написать</a>
+      <a href="mailto:info@gmt-engineering.ru">info@gmt-engineering.ru</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Настройки cookie</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

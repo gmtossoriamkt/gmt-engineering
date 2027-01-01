@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разработка IoT-устройств и датчиков на заказ — ГМТ</title>
+<meta name="description" content="Разработка IoT-устройств на заказ: автономные датчики, шлюзы, платы, прошивки и ПО. Учитываем энергопотребление, связь, обмен данными и прототипирование.">
+<link rel="canonical" href="https://gmt-engineering.ru/otrasli/iot/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Разработка IoT-устройств и датчиков на заказ — ГМТ">
+<meta property="og:description" content="Разработка IoT-устройств на заказ: автономные датчики, шлюзы, платы, прошивки и ПО. Учитываем энергопотребление, связь, обмен данными и прототипирование.">
+<meta property="og:url" content="https://gmt-engineering.ru/otrasli/iot/">
+<meta property="og:image" content="https://gmt-engineering.ru/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="ГМТ Инжиниринг">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102B3F">
+<link rel="preload" href="/assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261228a11y">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Разработка IoT-устройств и беспроводных датчиков","description":"Разработка IoT-устройств на заказ: автономные датчики, шлюзы, платы, прошивки и ПО. Учитываем энергопотребление, связь, обмен данными и прототипирование.","url":"https://gmt-engineering.ru/otrasli/iot/","serviceType":"Разработка IoT-устройств и беспроводных датчиков","areaServed":"RU","provider":{"@type":"Organization","@id":"https://gmt-engineering.ru/#organization","name":"ГМТ Инжиниринг","legalName":"ООО «Глобальные Медицинские Технологии»","url":"https://gmt-engineering.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://gmt-engineering.ru/"},{"@type":"ListItem","position":2,"name":"IoT и умные устройства","item":"https://gmt-engineering.ru/otrasli/iot/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Можно ли заказать только прошивку IoT-устройства?","acceptedAnswer":{"@type":"Answer","text":"Да. Опишите имеющуюся плату, режимы работы, интерфейсы и ожидаемое изменение. Согласуем границы отдельного этапа разработки."}},{"@type":"Question","name":"Обязательно ли подключать устройство к облаку?","acceptedAnswer":{"@type":"Answer","text":"Нет. Для местной настройки может хватить соединения со смартфоном. Если нужен удалённый доступ, уточним, где хранится история и каким способом устройство обменивается с системой заказчика."}},{"@type":"Question","name":"Как оценить срок работы от батареи?","acceptedAnswer":{"@type":"Answer","text":"Нужны параметры аккумулятора или батареи и длительность каждого режима: сна, измерения, соединения и передачи. Учтём повторы связи, условия эксплуатации и проверку на образце."}},{"@type":"Question","name":"Можно ли доработать существующий беспроводной датчик?","acceptedAnswer":{"@type":"Answer","text":"Можно начать с описания работы, схемы питания, доступных интерфейсов и наблюдаемой проблемы. Определим, можно ли ограничиться доработкой платы или ПО, не меняя остальную систему."}},{"@type":"Question","name":"От чего зависит стоимость разработки IoT-устройства?","acceptedAnswer":{"@type":"Answer","text":"От готовности технического задания, сложности платы, требований к энергопотреблению и связи, состава ПО, корпуса и проверок. Сначала уточняем требования, затем согласуем смету."}}]}]}
+</script>
+<script src="/assets/cookie-consent.js" defer></script>
+<script src="/assets/sticky-header.js?v=20261228a11y" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="navpill">
+      <a class="logo" href="/" aria-label="ГМТ Инжиниринг — на главную"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <nav aria-label="Основное меню"><ul>
+        <li><a href="/#services">Направления</a></li>
+        <li><a href="/#industries">Отрасли</a></li>
+        <li><a href="/#steps">Этапы работы</a></li>
+        <li><a href="/blog/">Блог</a></li>
+        <li><a href="/kontakty/">Контакты</a></li>
+      </ul></nav>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="contactpill">
+      <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
+      <a class="ic ic-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" title="Написать в MAX"><img src="/assets/max.png" width="26" height="26" alt=""></a>
+      <a class="ic" href="mailto:info@gmt-engineering.ru" aria-label="Написать на почту" title="info@gmt-engineering.ru">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+    <a class="btn btn-cta" href="#contact">Оценить проект</a>
+  </div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li><li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/" aria-current="page">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/materialy/">Материалы</a></li></ul></details>
+    </div>
+  </nav>
+  <div class="pagehead">
+    <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><span>IoT и умные устройства</span></nav>
+    <h1>Разработка IoT-устройств и беспроводных датчиков</h1>
+    <p class="lead">Разрабатываем электронику для Интернета вещей (IoT): автономные датчики, шлюзы сбора данных и устройства с подключением к смартфону или серверу заказчика. Согласуем питание, связь, прошивку, корпус и сценарии передачи данных.</p>
+    <div class="acts"><a class="btn btn-cta" href="#contact">Оценить проект</a><a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></div>
+  </div>
+</div>
+
+<main id="main-content" tabindex="-1" class="wrap page">
+  <section class="sec" aria-labelledby="work-h2">
+    <h2 class="h2s" id="work-h2">Что можно разработать на заказ</h2>
+    <p class="subs">Проект может включать одну плату, отдельный программный модуль или несколько взаимосвязанных устройств. Состав работ и результаты определяем по техническому заданию.</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Узел или задача</th><th scope="col">Что согласуем в ТЗ</th><th scope="col">Результат этапа</th></tr></thead>
+      <tbody>
+        <tr><td>Автономный датчик</td><td>Измеряемая величина, интервалы измерения, рабочая батарея, диапазон условий</td><td>Плата, прошивка, измерение потребления в согласованных режимах</td></tr>
+        <tr><td>Шлюз сбора данных</td><td>Число подключений, протоколы, сценарии при потере сети</td><td>Схема обмена, электронный узел и проверка передачи данных</td></tr>
+        <tr><td>ПО устройства</td><td>Привязка, настройка, обновление и индикация состояния</td><td>Прошивка с согласованными сценариями и проверками</td></tr>
+        <tr><td>Прикладное ПО</td><td>Форматы данных, журнал, настройки, требования к интерфейсу</td><td>Программа для работы с устройством или обмена с системой заказчика</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><a href="/uslugi/skhemotekhnika/">Схемотехника и печатные платы</a>, <a href="/uslugi/proshivki/">разработка прошивок</a>, <a href="/uslugi/prikladnoe-po/">прикладное ПО</a> и <a href="/uslugi/korpusa-prototipy/">корпуса и прототипы</a>.</p>
+  </section>
+  <section class="sec" aria-labelledby="criteria-h2">
+    <h2 class="h2s" id="criteria-h2">Как подобрать параметры IoT-устройства</h2>
+    <div class="cards"><div class="card"><h3>Энергопотребление</h3><p>Разделяем сон, измерение, передачу и подключение. Считаем средний расход заряда не только по току одного активного режима.</p></div><div class="card"><h3>Связь и данные</h3><p>Уточняем расстояния и препятствия, доступность сети, объём сообщения, допустимую задержку и порядок передачи сохранённых данных после перерыва.</p></div><div class="card"><h3>Эксплуатация</h3><p>Уточняем способ закрепления, условия среды, замену батареи, обслуживание и способ первоначальной настройки. Проверки закладываем в ТЗ.</p></div></div>
+  </section>
+  <section class="sec" aria-labelledby="example-h2">
+    <h2 class="h2s" id="example-h2">Условный пример: автономный датчик с периодической отправкой данных</h2>
+    <p class="subs">Если передатчик потребляет 60 мА и суммарно включён 6 минут в сутки, только его активность расходует 6 мА·ч за сутки (60 × 6/60). Прибавим измерения, сон и повторы соединения. Расчёт не даёт гарантированного срока службы батареи: учитываем доступную ёмкость в рабочих условиях, саморазряд и запасы, а затем сверяем расчёт с измерениями на прототипе.</p>
+  </section>
+  <section class="sec" aria-labelledby="stages-h2">
+    <h2 class="h2s" id="stages-h2">Этапы разработки</h2>
+    <p class="subs">Начинаем с функции устройства и целевой среды, затем согласуем архитектуру и границы работ. Если уже есть рабочий образец, можно начать с проверки проблемного узла.</p>
+    <div class="cards"><div class="card"><h3>1. Постановка задачи</h3><p>Интервалы, условия эксплуатации, сценарии связи, измерения и критерии приёмки.</p></div><div class="card"><h3>2. Разработка и прототип</h3><p>Согласованный состав плат, прошивок и корпуса, проверка основных режимов.</p></div><div class="card"><h3>3. Проверка и передача</h3><p>Фиксируем результаты по ТЗ и согласованный комплект файлов и документации.</p></div></div>
+    <div class="acts"><a class="btn btn-cta" href="#contact">Обсудить проект</a><a class="btn btn-navy" href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ</a></div>
+  </section>
+  <section class="sec" aria-labelledby="brief-h2">
+    <h2 class="h2s" id="brief-h2">Что прислать для оценки стоимости и сроков</h2>
+    <div class="split">
+      <div class="box"><h3>Исходные данные</h3><ul><li>Что измеряет датчик, как часто и в каких диапазонах</li><li>Где расположен датчик, как доступна сеть и источник питания</li><li>Какая система или приложение получает данные</li><li>Что уже есть: схема, макет, готовый датчик, требования к корпусу</li><li>Как сравнить результат с ожидаемым на стенде или объекте</li></ul></div>
+      <div class="box"><h3>Результат оценки</h3><p>После знакомства с задачей определим, какие этапы следует оценить: электроника, прошивка, прикладное ПО, корпус, прототип и проверки. Смета зависит от согласованного объёма и исходных данных.</p><p class="subs">Для первого разговора можно передать только описание без конфиденциальных материалов. NDA подписываем до передачи технической информации.</p></div>
+    </div>
+    <p class="note">Не всё определено? Скачайте <a download href="/assets/materialy/brief-dannye.txt">короткий бриф в TXT</a> и заполните известные сведения. <a href="/materialy/#brief-dannye">Как заполнять бриф</a>.</p>
+    <div class="acts"><a class="btn btn-cta" href="#contact">Отправить краткий бриф</a><a class="btn btn-navy" href="/stoimost/?device=iot#estimate">Подобрать этапы проекта</a></div>
+  </section>
+  <section class="sec" aria-labelledby="faq-h2">
+    <h2 class="h2s" id="faq-h2">Частые вопросы</h2>
+    <div class="faq">
+      <details><summary>Можно ли заказать только прошивку IoT-устройства?</summary><p>Да. Опишите имеющуюся плату, режимы работы, интерфейсы и ожидаемое изменение. Согласуем границы отдельного этапа разработки.</p></details>
+      <details><summary>Обязательно ли подключать устройство к облаку?</summary><p>Нет. Для местной настройки может хватить соединения со смартфоном. Если нужен удалённый доступ, уточним, где хранится история и каким способом устройство обменивается с системой заказчика.</p></details>
+      <details><summary>Как оценить срок работы от батареи?</summary><p>Нужны параметры аккумулятора или батареи и длительность каждого режима: сна, измерения, соединения и передачи. Учтём повторы связи, условия эксплуатации и проверку на образце.</p></details>
+      <details><summary>Можно ли доработать существующий беспроводной датчик?</summary><p>Можно начать с описания работы, схемы питания, доступных интерфейсов и наблюдаемой проблемы. Определим, можно ли ограничиться доработкой платы или ПО, не меняя остальную систему.</p></details>
+      <details><summary>От чего зависит стоимость разработки IoT-устройства?</summary><p>От готовности технического задания, сложности платы, требований к энергопотреблению и связи, состава ПО, корпуса и проверок. Сначала уточняем требования, затем согласуем смету.</p></details>
+    </div>
+  </section>
+  <section class="sec"><h2 class="h2s">Подготовка проекта</h2><div class="rel" style="margin-top:24px"><a href="/stoimost/?device=iot#estimate">Подобрать этапы работ<span>Расчёт бюджета</span></a><a href="/materialy/">Подготовить задание<span>Шаблоны и чек-листы</span></a><a href="/pribory/datchiki/">Разработка датчиков<span>Подробнее об устройстве</span></a></div></section>
+</main>
+
+<section class="formblk" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 class="h2s">Оценим ваш проект</h2>
+      <p class="subs">Опишите, что должен делать прибор и на каком этапе проект. Свяжемся, уточним детали и предложим следующий шаг. NDA подписываем до передачи технической информации.</p>
+      <div class="cinfo">
+        <a href="tel:+79853169104"><small>Телефон</small><strong>+7 985 316-91-04</strong></a>
+        <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener"><small>MAX</small><strong>Написать в MAX</strong></a>
+        <a href="mailto:info@gmt-engineering.ru"><small>Почта</small><strong>info@gmt-engineering.ru</strong></a>
+      </div>
+    </div>
+    <form class="frm" action="https://functions.yandexcloud.net/d4epoq54usbmohm89fic" method="POST" data-lead>
+      <input type="hidden" name="_subject" value="Заявка с gmt-engineering.ru">
+      <input type="hidden" name="source" value="gmt-engineering.ru">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div><label class="l" for="f-name">Имя и компания</label><input type="text" id="f-name" name="name" required autocomplete="organization" placeholder="Иван, ООО «Прибор»"></div>
+      <div data-lead-phone><label class="l" for="f-phone">Телефон</label><input type="tel" id="f-phone" name="phone" required autocomplete="tel" placeholder="+7 ..."></div>
+      <div data-lead-email><label class="l" for="f-email">Электронная почта</label><input type="email" id="f-email" name="email" autocomplete="email" maxlength="254" placeholder="name@company.ru"></div>
+      <fieldset>
+        <legend>Как удобнее связаться</legend>
+        <div class="ways">
+          <label><input type="radio" name="contact_way" value="Звонок" checked><span>Звонок</span></label>
+          <label><input type="radio" name="contact_way" value="MAX"><span>MAX</span></label>
+          <label><input type="radio" name="contact_way" value="Почта"><span>Почта</span></label>
+        </div>
+      </fieldset>
+      <div><label class="l" for="f-task">Задача</label><textarea id="f-task" name="task" placeholder="Нужен автономный датчик с выгрузкой данных на телефон"></textarea></div>
+      <div class="agree"><input type="checkbox" id="f-agree" name="consent_pd" value="on" required><label for="f-agree">Даю согласие на обработку персональных данных в соответствии с <a href="/privacy/">Политикой конфиденциальности</a></label></div>
+      <button class="btn btn-cta" type="submit">Получить оценку</button>
+      <div class="ok" role="status">Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:420px;display:flex;flex-direction:column;gap:14px">
+      <a class="logo" href="/"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <span>Разработка приборов и электроники под ключ</span>
+      <span>ООО «Глобальные Медицинские Технологии»<br>ОГРН 1247700287834 · ИНН 9710131540</span>
+    </div>
+    <nav aria-label="Услуги"><ul>
+      <li><a href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и печатные платы</a></li><li><a href="/uslugi/proshivki/">Разработка прошивок</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО к прибору</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li>
+    <li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></nav>
+    <nav aria-label="Направления"><ul>
+      <li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li>
+    <li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/" aria-current="page">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></nav>
+    <nav aria-label="Меню в подвале"><ul>
+      <li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
+    <li><a href="/materialy/">Материалы</a></li></ul></nav>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <a href="tel:+79853169104" style="color:#fff;font-weight:600;font-size:17px">+7 985 316-91-04</a>
+      <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">MAX: написать</a>
+      <a href="mailto:info@gmt-engineering.ru">info@gmt-engineering.ru</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Настройки cookie</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/leads.js?v=20261215" defer></script>
+<script>
+document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.shell').classList.remove('open')})});
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разработка электроники для КИПиА и энергетики — ГМТ</title>
+<meta name="description" content="Электроника для энергетики и КИПиА на заказ: измерительные модули, контроллеры, сбор данных и телеметрия. Согласуем интерфейсы, архив и критерии проверки.">
+<link rel="canonical" href="https://gmt-engineering.ru/otrasli/energetika-kipia/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Разработка электроники для КИПиА и энергетики — ГМТ">
+<meta property="og:description" content="Электроника для энергетики и КИПиА на заказ: измерительные модули, контроллеры, сбор данных и телеметрия. Согласуем интерфейсы, архив и критерии проверки.">
+<meta property="og:url" content="https://gmt-engineering.ru/otrasli/energetika-kipia/">
+<meta property="og:image" content="https://gmt-engineering.ru/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="ГМТ Инжиниринг">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102B3F">
+<link rel="preload" href="/assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261228a11y">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Разработка приборов для энергетики и КИПиА","description":"Электроника для энергетики и КИПиА на заказ: измерительные модули, контроллеры, сбор данных и телеметрия. Согласуем интерфейсы, архив и критерии проверки.","url":"https://gmt-engineering.ru/otrasli/energetika-kipia/","serviceType":"Разработка приборов для энергетики и КИПиА","areaServed":"RU","provider":{"@type":"Organization","@id":"https://gmt-engineering.ru/#organization","name":"ГМТ Инжиниринг","legalName":"ООО «Глобальные Медицинские Технологии»","url":"https://gmt-engineering.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://gmt-engineering.ru/"},{"@type":"ListItem","position":2,"name":"Энергетика и КИПиА","item":"https://gmt-engineering.ru/otrasli/energetika-kipia/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Можно разработать только модуль сбора данных?","acceptedAnswer":{"@type":"Answer","text":"Да. Для отдельного модуля нужно знать параметры каналов, питание, устройство верхнего уровня и условия, при которых будут проверять результат."}},{"@type":"Question","name":"Как сохранить совместимость при замене модуля?","acceptedAnswer":{"@type":"Answer","text":"Сопоставляем разъёмы, электрические параметры, форматы данных и предусмотренные сценарии обмена. Перечень согласованных проверок совместимости фиксируем до разработки."}},{"@type":"Question","name":"Какой архив данных потребуется?","acceptedAnswer":{"@type":"Answer","text":"Глубина архива зависит от числа каналов, частоты записей, состава каждой записи и максимально допустимого перерыва связи. Достаточность хранения проверяем по исходным условиям."}},{"@type":"Question","name":"Как учесть требования к точности измерений?","acceptedAnswer":{"@type":"Answer","text":"Уточним измеряемую величину, рабочий диапазон, допустимое отклонение и метод сравнения. Отдельно стоит проверить, относится ли прибор к средствам измерений и какие требования применимы к его назначению."}},{"@type":"Question","name":"От чего зависит стоимость разработки электроники КИПиА?","acceptedAnswer":{"@type":"Answer","text":"От количества и типов каналов, интерфейсов, готовности документации, требований к корпусу, состава прошивки и объёма проверок. Нужен хотя бы краткий бриф."}}]}]}
+</script>
+<script src="/assets/cookie-consent.js" defer></script>
+<script src="/assets/sticky-header.js?v=20261228a11y" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="navpill">
+      <a class="logo" href="/" aria-label="ГМТ Инжиниринг — на главную"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <nav aria-label="Основное меню"><ul>
+        <li><a href="/#services">Направления</a></li>
+        <li><a href="/#industries">Отрасли</a></li>
+        <li><a href="/#steps">Этапы работы</a></li>
+        <li><a href="/blog/">Блог</a></li>
+        <li><a href="/kontakty/">Контакты</a></li>
+      </ul></nav>
+      <button class="menu-btn" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false" onclick="document.querySelector('.shell').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="contactpill">
+      <a class="tel" href="tel:+79853169104">+7 985 316-91-04</a>
+      <a class="ic ic-max" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener" aria-label="Написать в MAX" title="Написать в MAX"><img src="/assets/max.png" width="26" height="26" alt=""></a>
+      <a class="ic" href="mailto:info@gmt-engineering.ru" aria-label="Написать на почту" title="info@gmt-engineering.ru">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+    <a class="btn btn-cta" href="#contact">Оценить проект</a>
+  </div>
+  <nav class="mnav" id="site-menu" aria-label="Разделы сайта">
+    <div class="mnav-shortcuts"><a href="/">Главная</a><a href="/blog/">Блог</a><a href="/kontakty/">Контакты</a></div>
+    <div class="mnav-groups">
+      <details class="mnav-group"><summary class="mnav-label">Услуги</summary><ul><li><a href="/uslugi/razrabotka-pribora/">Разработка приборов</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и платы</a></li><li><a href="/uslugi/proshivki/">Прошивки</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li><li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Отрасли</summary><ul><li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/" aria-current="page">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Приборы</summary><ul><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li></ul></details>
+      <details class="mnav-group"><summary class="mnav-label">Информация</summary><ul><li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/materialy/">Материалы</a></li></ul></details>
+    </div>
+  </nav>
+  <div class="pagehead">
+    <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><span>Энергетика и КИПиА</span></nav>
+    <h1>Разработка приборов для энергетики и КИПиА</h1>
+    <p class="lead">Разрабатываем электронику для контрольно-измерительных приборов и автоматики: модули ввода сигналов, контроллеры сбора данных, архивы и телеметрию. Учитываем существующий шкаф, подключение датчиков и обмен с диспетчерской системой.</p>
+    <div class="acts"><a class="btn btn-cta" href="#contact">Оценить проект</a><a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">Написать в MAX</a></div>
+  </div>
+</div>
+
+<main id="main-content" tabindex="-1" class="wrap page">
+  <section class="sec" aria-labelledby="work-h2">
+    <h2 class="h2s" id="work-h2">Какие узлы можно заказать</h2>
+    <p class="subs">Если шкаф или система сбора данных уже существуют, по возможности согласуем отдельный узел, а не переработку всего оборудования.</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Узел или задача</th><th scope="col">Что согласуем в ТЗ</th><th scope="col">Результат этапа</th></tr></thead>
+      <tbody>
+        <tr><td>Модуль ввода</td><td>Список каналов, типы сигналов, диапазоны, требования к данным</td><td>Электронная плата и проверка входных каналов</td></tr>
+        <tr><td>Контроллер сбора данных</td><td>Период опроса, расчётные величины, сценарии отказа датчика</td><td>Согласованные аппаратная часть и прошивка</td></tr>
+        <tr><td>Модуль обмена</td><td>Интерфейс верхнего уровня, форматы значений и карта регистров, если применима</td><td>Описание обмена и проверка совместимости</td></tr>
+        <tr><td>Архив и отображение</td><td>Глубина истории, метки времени, экспорт и признаки качества</td><td>Локальный журнал или согласованный интерфейс к ПО</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Профильные направления: <a href="/pribory/kontrollery/">разработка контроллеров</a>, <a href="/pribory/datchiki/">разработка датчиков</a>, <a href="/uslugi/skhemotekhnika/">схемотехника и платы</a>, <a href="/uslugi/proshivki/">прошивки</a>.</p>
+  </section>
+  <section class="sec" aria-labelledby="criteria-h2">
+    <h2 class="h2s" id="criteria-h2">Критерии при выборе решения для КИПиА</h2>
+    <div class="cards"><div class="card"><h3>Входные данные</h3><p>Для каждого канала описываем измеряемую величину, диапазон, единицы, тип сигнала и допустимую погрешность, если она задана.</p></div><div class="card"><h3>Интеграция</h3><p>Согласуем способ монтажа, параметры питания, доступные интерфейсы, смысл значений и признак качества данных.</p></div><div class="card"><h3>Приёмочные проверки</h3><p>Закладываем тесты согласованных диапазонов, корректной обработки отсутствующего или устаревшего сигнала, сохранения данных и обмена со стендом.</p></div></div>
+  </section>
+  <section class="sec" aria-labelledby="example-h2">
+    <h2 class="h2s" id="example-h2">Условный пример: нулевое показание и отсутствующий сигнал</h2>
+    <p class="subs">Для канала давления нулевое показание и обрыв линии означают разные состояния. При согласовании индикации отдельно задаём значение величины, признак качества данных и время последнего сообщения. На стенде проверяем, что оператор различает действительный ноль, отсутствие сигнала и устаревшее значение. Этот пример относится к отображению и учёту данных, а не к проектированию защит технологического объекта.</p>
+  </section>
+  <section class="sec" aria-labelledby="stages-h2">
+    <h2 class="h2s" id="stages-h2">Этапы разработки</h2>
+    <p class="subs">Разработка начинается с проверки совместимости с существующим оборудованием. Если изменились только требования к одному модулю, объём работ уточняем отдельно.</p>
+    <div class="cards"><div class="card"><h3>1. Интерфейсы и ТЗ</h3><p>Сопоставим используемые сигналы, питание и монтаж, обмен с системой заказчика.</p></div><div class="card"><h3>2. Плата и прошивка</h3><p>Согласуем проектные файлы и прототип узла, включая диагностические сценарии.</p></div><div class="card"><h3>3. Стендовые проверки</h3><p>Проверяем выбранные критерии, документируем результаты и состав передачи.</p></div></div>
+    <div class="acts"><a class="btn btn-cta" href="#contact">Обсудить проект</a><a class="btn btn-navy" href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ</a></div>
+  </section>
+  <section class="sec" aria-labelledby="brief-h2">
+    <h2 class="h2s" id="brief-h2">Что прислать для оценки стоимости и сроков</h2>
+    <div class="split">
+      <div class="box"><h3>Исходные данные</h3><ul><li>Назначение модуля и перечень входных/выходных каналов</li><li>Типы сигналов, единицы, диапазоны и заданная точность</li><li>Схема компоновки, условия питания и размеры места установки</li><li>Описание протокола или пример обмена с верхним уровнем</li><li>Что нужно сохранить при замене или доработке</li></ul></div>
+      <div class="box"><h3>Результат оценки</h3><p>По исходным данным выделим этапы разработки и перечень проверок. Если есть прежняя плата, сначала сравним совместимость и необходимый объём изменений. Сроки и стоимость согласуем после определения границ проекта.</p><p class="subs">Для первого разговора можно передать только описание без конфиденциальных материалов. NDA подписываем до передачи технической информации.</p></div>
+    </div>
+    <p class="note">Не всё определено? Скачайте <a download href="/assets/materialy/brief-dannye.txt">короткий бриф в TXT</a> и заполните известные сведения. <a href="/materialy/#brief-dannye">Как заполнять бриф</a>.</p>
+    <div class="acts"><a class="btn btn-cta" href="#contact">Отправить краткий бриф</a><a class="btn btn-navy" href="/stoimost/?device=controller#estimate">Подобрать этапы проекта</a></div>
+  </section>
+  <section class="sec" aria-labelledby="faq-h2">
+    <h2 class="h2s" id="faq-h2">Частые вопросы</h2>
+    <div class="faq">
+      <details><summary>Можно разработать только модуль сбора данных?</summary><p>Да. Для отдельного модуля нужно знать параметры каналов, питание, устройство верхнего уровня и условия, при которых будут проверять результат.</p></details>
+      <details><summary>Как сохранить совместимость при замене модуля?</summary><p>Сопоставляем разъёмы, электрические параметры, форматы данных и предусмотренные сценарии обмена. Перечень согласованных проверок совместимости фиксируем до разработки.</p></details>
+      <details><summary>Какой архив данных потребуется?</summary><p>Глубина архива зависит от числа каналов, частоты записей, состава каждой записи и максимально допустимого перерыва связи. Достаточность хранения проверяем по исходным условиям.</p></details>
+      <details><summary>Как учесть требования к точности измерений?</summary><p>Уточним измеряемую величину, рабочий диапазон, допустимое отклонение и метод сравнения. Отдельно стоит проверить, относится ли прибор к средствам измерений и какие требования применимы к его назначению.</p></details>
+      <details><summary>От чего зависит стоимость разработки электроники КИПиА?</summary><p>От количества и типов каналов, интерфейсов, готовности документации, требований к корпусу, состава прошивки и объёма проверок. Нужен хотя бы краткий бриф.</p></details>
+    </div>
+  </section>
+  <section class="sec"><h2 class="h2s">Подготовка проекта</h2><div class="rel" style="margin-top:24px"><a href="/stoimost/?device=controller#estimate">Подобрать этапы работ<span>Расчёт бюджета</span></a><a href="/materialy/">Подготовить задание<span>Шаблоны и чек-листы</span></a><a href="/blog/pribor-sredstvo-izmereniy-ili-net/">Прибор или средство измерений<span>Разобраться в назначении</span></a></div></section>
+</main>
+
+<section class="formblk" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 class="h2s">Оценим ваш проект</h2>
+      <p class="subs">Опишите, что должен делать прибор и на каком этапе проект. Свяжемся, уточним детали и предложим следующий шаг. NDA подписываем до передачи технической информации.</p>
+      <div class="cinfo">
+        <a href="tel:+79853169104"><small>Телефон</small><strong>+7 985 316-91-04</strong></a>
+        <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener"><small>MAX</small><strong>Написать в MAX</strong></a>
+        <a href="mailto:info@gmt-engineering.ru"><small>Почта</small><strong>info@gmt-engineering.ru</strong></a>
+      </div>
+    </div>
+    <form class="frm" action="https://functions.yandexcloud.net/d4epoq54usbmohm89fic" method="POST" data-lead>
+      <input type="hidden" name="_subject" value="Заявка с gmt-engineering.ru">
+      <input type="hidden" name="source" value="gmt-engineering.ru">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div><label class="l" for="f-name">Имя и компания</label><input type="text" id="f-name" name="name" required autocomplete="organization" placeholder="Иван, ООО «Прибор»"></div>
+      <div data-lead-phone><label class="l" for="f-phone">Телефон</label><input type="tel" id="f-phone" name="phone" required autocomplete="tel" placeholder="+7 ..."></div>
+      <div data-lead-email><label class="l" for="f-email">Электронная почта</label><input type="email" id="f-email" name="email" autocomplete="email" maxlength="254" placeholder="name@company.ru"></div>
+      <fieldset>
+        <legend>Как удобнее связаться</legend>
+        <div class="ways">
+          <label><input type="radio" name="contact_way" value="Звонок" checked><span>Звонок</span></label>
+          <label><input type="radio" name="contact_way" value="MAX"><span>MAX</span></label>
+          <label><input type="radio" name="contact_way" value="Почта"><span>Почта</span></label>
+        </div>
+      </fieldset>
+      <div><label class="l" for="f-task">Задача</label><textarea id="f-task" name="task" placeholder="Нужен модуль опроса восьми токовых каналов по RS-485"></textarea></div>
+      <div class="agree"><input type="checkbox" id="f-agree" name="consent_pd" value="on" required><label for="f-agree">Даю согласие на обработку персональных данных в соответствии с <a href="/privacy/">Политикой конфиденциальности</a></label></div>
+      <button class="btn btn-cta" type="submit">Получить оценку</button>
+      <div class="ok" role="status">Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:420px;display:flex;flex-direction:column;gap:14px">
+      <a class="logo" href="/"><b>ГМТ</b><i></i><span>ИНЖИНИРИНГ</span></a>
+      <span>Разработка приборов и электроники под ключ</span>
+      <span>ООО «Глобальные Медицинские Технологии»<br>ОГРН 1247700287834 · ИНН 9710131540</span>
+    </div>
+    <nav aria-label="Услуги"><ul>
+      <li><a href="/uslugi/razrabotka-pribora/">Разработка прибора под ключ</a></li><li><a href="/uslugi/skhemotekhnika/">Схемотехника и печатные платы</a></li><li><a href="/uslugi/proshivki/">Разработка прошивок</a></li><li><a href="/uslugi/prikladnoe-po/">Прикладное ПО к прибору</a></li><li><a href="/uslugi/korpusa-prototipy/">Корпуса и прототипы</a></li>
+    <li><a href="/uslugi/dorabotka-pribora/">Доработка прибора</a></li></ul></nav>
+    <nav aria-label="Направления"><ul>
+      <li><a href="/otrasli/medicinskie-pribory/">Медицинские приборы</a></li><li><a href="/otrasli/promyshlennost/">Промышленность и АСУ ТП</a></li><li><a href="/pribory/kontrollery/">Контроллеры</a></li><li><a href="/pribory/analizatory/">Анализаторы</a></li><li><a href="/pribory/datchiki/">Датчики</a></li>
+    <li><a href="/otrasli/laboratornoe-oborudovanie/">Лабораторное оборудование</a></li><li><a href="/otrasli/energetika-kipia/" aria-current="page">Энергетика и КИПиА</a></li><li><a href="/otrasli/iot/">IoT и умные устройства</a></li><li><a href="/otrasli/agro-ekologiya/">Агро и экология</a></li><li><a href="/otrasli/spetstehnika/">Спецтехника и безопасность</a></li></ul></nav>
+    <nav aria-label="Меню в подвале"><ul>
+      <li><a href="/stoimost/">Стоимость и сроки</a></li><li><a href="/marshrut/">Маршрут сертификации</a></li><li><a href="/glossarij/">Глоссарий</a></li><li><a href="/blog/">Блог</a></li><li><a href="/kontakty/">Контакты</a></li>
+    <li><a href="/materialy/">Материалы</a></li></ul></nav>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <a href="tel:+79853169104" style="color:#fff;font-weight:600;font-size:17px">+7 985 316-91-04</a>
+      <a href="https://max.ru/u/f9LHodD0cOLDvyS7TfGCuqMQTcuMpF-2LxGuF5nNyXHgZFoFnYUC0KjLnaQ" target="_blank" rel="noopener">MAX: написать</a>
+      <a href="mailto:info@gmt-engineering.ru">info@gmt-engineering.ru</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Настройки cookie</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/leads.js?v=20261215" defer></script>
+<script>
+document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.shell').classList.remove('open')})});
+</script>
+</body>
+</html>
